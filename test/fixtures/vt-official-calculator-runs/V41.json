@@ -1,0 +1,63 @@
+{
+ "id": "V41",
+ "inputs": {
+  "id": "V41",
+  "note": "sole, custodial parent with additional dependents and insurance; payer pays preexisting support and spousal support",
+  "pctA": 100,
+  "kids": 3,
+  "A": {
+   "gross": 3200,
+   "deps": 1,
+   "health": 180
+  },
+  "B": {
+   "gross": 9000,
+   "preexisting": 500,
+   "spousal": 600
+  }
+ },
+ "result": {
+  "custody": "sole",
+  "kids": 3,
+  "ssr": 1596,
+  "A": {
+   "pct": 100,
+   "monthlyGross": 3200,
+   "adjGross": 3200,
+   "afterTax": 3584,
+   "addlSeSp": 0,
+   "unadjAvail": 3404,
+   "addlDepAdj": 783,
+   "avail": 2621,
+   "share": 0.31792433376596596,
+   "expenses": 0,
+   "availForSupport": 1808
+  },
+  "B": {
+   "pct": 0,
+   "monthlyGross": 9000,
+   "adjGross": 8400,
+   "afterTax": 6169,
+   "addlSeSp": 45.9,
+   "unadjAvail": 5623.1,
+   "addlDepAdj": null,
+   "avail": 5623.1,
+   "share": 0.682075666234034,
+   "expenses": 0,
+   "availForSupport": 4027.1000000000004
+  },
+  "combined": 8244.1,
+  "guidelineAmount": 2542,
+  "familyExp": 2542,
+  "oblA": 808.1636564330855,
+  "oblB": 1733.8363435669146,
+  "creditTime": 0,
+  "partialAdj": 0,
+  "adjOblB": 1733.8363435669146,
+  "parentAPayable": false,
+  "payableA": 1733.8363435669146,
+  "payableB": 1733.8363435669146
+ },
+ "stable": true,
+ "html_sha1": "4a15220cfbea9f339dc4126136fe5d0c2b3fb218"
+}

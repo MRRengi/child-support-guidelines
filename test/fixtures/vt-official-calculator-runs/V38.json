@@ -1,0 +1,59 @@
+{
+ "id": "V38",
+ "inputs": {
+  "id": "V38",
+  "note": "shared, 26% with B, B much higher income: the no-adjustment amount is lower (657(c) note)",
+  "pctA": 74,
+  "kids": 2,
+  "A": {
+   "gross": 1200
+  },
+  "B": {
+   "gross": 8000
+  }
+ },
+ "result": {
+  "custody": "shared",
+  "kids": 2,
+  "ssr": 1596,
+  "A": {
+   "pct": "74",
+   "monthlyGross": 1200,
+   "adjGross": 1200,
+   "afterTax": 1884,
+   "addlSeSp": 0,
+   "unadjAvail": 1884,
+   "addlDepAdj": null,
+   "avail": 1884,
+   "share": 0.22830828889966068,
+   "expenses": 0,
+   "availForSupport": 288
+  },
+  "B": {
+   "pct": 26,
+   "monthlyGross": 8000,
+   "adjGross": 8000,
+   "afterTax": 6368,
+   "addlSeSp": 0,
+   "unadjAvail": 6368,
+   "addlDepAdj": null,
+   "avail": 6368,
+   "share": 0.7716917111003393,
+   "expenses": 0,
+   "availForSupport": 4772
+  },
+  "combined": 8252,
+  "guidelineAmount": 2164,
+  "familyExp": 3246,
+  "oblA": 741.0887057682986,
+  "oblB": 2504.9112942317015,
+  "creditTime": 843.96,
+  "partialAdj": 67.5168,
+  "adjOblB": 1728.4680942317016,
+  "parentAPayable": false,
+  "payableA": 288,
+  "payableB": 1728.4680942317016
+ },
+ "stable": true,
+ "html_sha1": "e7ef42c266b081332adb9e66e830fff370cbc443"
+}

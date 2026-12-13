@@ -1,0 +1,59 @@
+{
+ "id": "V40",
+ "inputs": {
+  "id": "V40",
+  "note": "sole, payer just above the reserve",
+  "pctA": 100,
+  "kids": 1,
+  "A": {
+   "gross": 2500
+  },
+  "B": {
+   "gross": 2150
+  }
+ },
+ "result": {
+  "custody": "sole",
+  "kids": 1,
+  "ssr": 1596,
+  "A": {
+   "pct": 100,
+   "monthlyGross": 2500,
+   "adjGross": 2500,
+   "afterTax": 2596,
+   "addlSeSp": 0,
+   "unadjAvail": 2596,
+   "addlDepAdj": null,
+   "avail": 2596,
+   "share": 0.5857400722021661,
+   "expenses": 0,
+   "availForSupport": 1000
+  },
+  "B": {
+   "pct": 0,
+   "monthlyGross": 2150,
+   "adjGross": 2150,
+   "afterTax": 1836,
+   "addlSeSp": 0,
+   "unadjAvail": 1836,
+   "addlDepAdj": null,
+   "avail": 1836,
+   "share": 0.41425992779783394,
+   "expenses": 0,
+   "availForSupport": 240
+  },
+  "combined": 4432,
+  "guidelineAmount": 999,
+  "familyExp": 999,
+  "oblA": 585.1543321299639,
+  "oblB": 413.8456678700361,
+  "creditTime": 0,
+  "partialAdj": 0,
+  "adjOblB": 413.8456678700361,
+  "parentAPayable": false,
+  "payableA": 413.8456678700361,
+  "payableB": 240
+ },
+ "stable": true,
+ "html_sha1": "0236f6113b7ae9c214a834f3dbfc98ecbc1cd54d"
+}

@@ -1,0 +1,59 @@
+{
+ "id": "V29",
+ "inputs": {
+  "id": "V29",
+  "note": "shared 50/50, equal incomes",
+  "pctA": 50,
+  "kids": 2,
+  "A": {
+   "gross": 4000
+  },
+  "B": {
+   "gross": 4000
+  }
+ },
+ "result": {
+  "custody": "shared",
+  "kids": 2,
+  "ssr": 1596,
+  "A": {
+   "pct": "50",
+   "monthlyGross": 4000,
+   "adjGross": 4000,
+   "afterTax": 3550,
+   "addlSeSp": 0,
+   "unadjAvail": 3550,
+   "addlDepAdj": null,
+   "avail": 3550,
+   "share": 0.5,
+   "expenses": 0,
+   "availForSupport": 1954
+  },
+  "B": {
+   "pct": 50,
+   "monthlyGross": 4000,
+   "adjGross": 4000,
+   "afterTax": 3550,
+   "addlSeSp": 0,
+   "unadjAvail": 3550,
+   "addlDepAdj": null,
+   "avail": 3550,
+   "share": 0.5,
+   "expenses": 0,
+   "availForSupport": 1954
+  },
+  "combined": 7100,
+  "guidelineAmount": 1913,
+  "familyExp": 2869.5,
+  "oblA": 1434.75,
+  "oblB": 1434.75,
+  "creditTime": 1434.75,
+  "partialAdj": 0,
+  "adjOblB": 0,
+  "parentAPayable": false,
+  "payableA": 0,
+  "payableB": "0.00"
+ },
+ "stable": true,
+ "html_sha1": "c96f522566d4f816386e456908512baef4c3940c"
+}

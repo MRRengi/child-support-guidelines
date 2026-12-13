@@ -1,0 +1,59 @@
+{
+ "id": "V35",
+ "inputs": {
+  "id": "V35",
+  "note": "income with cents between rows",
+  "pctA": 100,
+  "kids": 1,
+  "A": {
+   "gross": 3024.995
+  },
+  "B": {
+   "gross": 4999.995
+  }
+ },
+ "result": {
+  "custody": "sole",
+  "kids": 1,
+  "ssr": 1596,
+  "A": {
+   "pct": 100,
+   "monthlyGross": 3024.995,
+   "adjGross": 3024.995,
+   "afterTax": 0,
+   "addlSeSp": 0,
+   "unadjAvail": 0,
+   "addlDepAdj": null,
+   "avail": 0,
+   "share": 0,
+   "expenses": 0,
+   "availForSupport": -1596
+  },
+  "B": {
+   "pct": 0,
+   "monthlyGross": 4999.995,
+   "adjGross": 4999.995,
+   "afterTax": 4001,
+   "addlSeSp": 0,
+   "unadjAvail": 4001,
+   "addlDepAdj": null,
+   "avail": 4001,
+   "share": 1,
+   "expenses": 0,
+   "availForSupport": 2405
+  },
+  "combined": 4001,
+  "guidelineAmount": 915,
+  "familyExp": 915,
+  "oblA": 0,
+  "oblB": 915,
+  "creditTime": 0,
+  "partialAdj": 0,
+  "adjOblB": 915,
+  "parentAPayable": false,
+  "payableA": 0,
+  "payableB": 915
+ },
+ "stable": true,
+ "html_sha1": "40e593b2b12901eeee2cb74328e2cbdd65d0ae7d"
+}

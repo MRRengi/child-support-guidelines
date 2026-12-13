@@ -1,0 +1,59 @@
+{
+ "id": "V11",
+ "inputs": {
+  "id": "V11",
+  "note": "payer above the tax table top",
+  "pctA": 100,
+  "kids": 2,
+  "A": {
+   "gross": 8000
+  },
+  "B": {
+   "gross": 40000
+  }
+ },
+ "result": {
+  "custody": "sole",
+  "kids": 2,
+  "ssr": 1596,
+  "A": {
+   "pct": 100,
+   "monthlyGross": 8000,
+   "adjGross": 8000,
+   "afterTax": 6535,
+   "addlSeSp": 0,
+   "unadjAvail": 6535,
+   "addlDepAdj": null,
+   "avail": 6535,
+   "share": 1,
+   "expenses": 0,
+   "availForSupport": 4939
+  },
+  "B": {
+   "pct": 0,
+   "monthlyGross": 40000,
+   "adjGross": 40000,
+   "afterTax": 0,
+   "addlSeSp": 0,
+   "unadjAvail": 0,
+   "addlDepAdj": null,
+   "avail": 0,
+   "share": 0,
+   "expenses": 0,
+   "availForSupport": -1596
+  },
+  "combined": 6535,
+  "guidelineAmount": 1839,
+  "familyExp": 1839,
+  "oblA": 1839,
+  "oblB": 0,
+  "creditTime": 0,
+  "partialAdj": 0,
+  "adjOblB": 0,
+  "parentAPayable": false,
+  "payableA": 0,
+  "payableB": "DBC"
+ },
+ "stable": true,
+ "html_sha1": "6c306fddfdbe5432f44bd7947944cf6983501ae2"
+}

@@ -1,0 +1,59 @@
+{
+ "id": "V08",
+ "inputs": {
+  "id": "V08",
+  "note": "low income: reserve limits the amount",
+  "pctA": 100,
+  "kids": 2,
+  "A": {
+   "gross": 3000
+  },
+  "B": {
+   "gross": 2600
+  }
+ },
+ "result": {
+  "custody": "sole",
+  "kids": 2,
+  "ssr": 1596,
+  "A": {
+   "pct": 100,
+   "monthlyGross": 3000,
+   "adjGross": 3000,
+   "afterTax": 3233,
+   "addlSeSp": 0,
+   "unadjAvail": 3233,
+   "addlDepAdj": null,
+   "avail": 3233,
+   "share": 0.5970452446906741,
+   "expenses": 0,
+   "availForSupport": 1637
+  },
+  "B": {
+   "pct": 0,
+   "monthlyGross": 2600,
+   "adjGross": 2600,
+   "afterTax": 2182,
+   "addlSeSp": 0,
+   "unadjAvail": 2182,
+   "addlDepAdj": null,
+   "avail": 2182,
+   "share": 0.40295475530932595,
+   "expenses": 0,
+   "availForSupport": 586
+  },
+  "combined": 5415,
+  "guidelineAmount": 1665,
+  "familyExp": 1665,
+  "oblA": 994.0803324099724,
+  "oblB": 670.9196675900278,
+  "creditTime": 0,
+  "partialAdj": 0,
+  "adjOblB": 670.9196675900278,
+  "parentAPayable": false,
+  "payableA": 670.9196675900278,
+  "payableB": 586
+ },
+ "stable": true,
+ "html_sha1": "2893ce7a84a6336094764daff49401b8068ed3ed"
+}

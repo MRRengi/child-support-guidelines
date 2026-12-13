@@ -1,0 +1,60 @@
+{
+ "id": "V43",
+ "inputs": {
+  "id": "V43",
+  "note": "custodial parent's preexisting support larger than income: combined below $0",
+  "pctA": 100,
+  "kids": 1,
+  "A": {
+   "gross": 3000,
+   "preexisting": 9000
+  },
+  "B": {
+   "gross": 5000
+  }
+ },
+ "result": {
+  "custody": "sole",
+  "kids": 1,
+  "ssr": 1596,
+  "A": {
+   "pct": 100,
+   "monthlyGross": 3000,
+   "adjGross": 3000,
+   "afterTax": 2882,
+   "addlSeSp": 0,
+   "unadjAvail": -6118,
+   "addlDepAdj": null,
+   "avail": -6118,
+   "share": 2.889938592347662,
+   "expenses": 0,
+   "availForSupport": -7714
+  },
+  "B": {
+   "pct": 0,
+   "monthlyGross": 5000,
+   "adjGross": 5000,
+   "afterTax": 4001,
+   "addlSeSp": 0,
+   "unadjAvail": 4001,
+   "addlDepAdj": null,
+   "avail": 4001,
+   "share": -1.8899385923476617,
+   "expenses": 0,
+   "availForSupport": 2405
+  },
+  "combined": -2117,
+  "guidelineAmount": null,
+  "familyExp": null,
+  "oblA": null,
+  "oblB": null,
+  "creditTime": null,
+  "partialAdj": null,
+  "adjOblB": null,
+  "parentAPayable": false,
+  "payableA": "DBC",
+  "payableB": "DBC"
+ },
+ "stable": true,
+ "html_sha1": "581db48b1652427f6988b7edc1df608da13e1c0a"
+}

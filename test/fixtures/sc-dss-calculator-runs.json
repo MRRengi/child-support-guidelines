@@ -1,0 +1,421 @@
+{
+ "note": "South Carolina DSS online calculator (https://dss.sc.gov/child-support/calculator/), 20 runs saved 2026-11-11 by supportkept.com. Inputs from the run folder README; results read from each saved result page (Father/Mother panel and amount).",
+ "runs": [
+  {
+   "id": "S1",
+   "inp": {
+    "Custody": "Mother",
+    "n": 1,
+    "F": 1300,
+    "M": 5000
+   },
+   "readme": "$184.37",
+   "sha1OfSavedPage": "ff2744f95ce21ae1fc0ad77d34cdace4612436c4"
+  },
+  {
+   "id": "S2",
+   "inp": {
+    "Custody": "Mother",
+    "n": 1,
+    "F": 1301,
+    "M": 5000
+   },
+   "readme": "$184.37",
+   "sha1OfSavedPage": "fc61632bbe41617f491ae7e9c8019871d50b18da"
+  },
+  {
+   "id": "S3",
+   "inp": {
+    "Custody": "Mother",
+    "n": 1,
+    "F": 1000,
+    "M": 4000
+   },
+   "readme": "$162.80",
+   "sha1OfSavedPage": "6a0d641d21d9b6bf34a000d7d7b8845a608a5569"
+  },
+  {
+   "id": "S4",
+   "inp": {
+    "Custody": "Shared",
+    "n": 1,
+    "F": 5000,
+    "M": 3000,
+    "Fn": 110,
+    "Mn": 255
+   },
+   "readme": "$638.84",
+   "sha1OfSavedPage": "b627e5db4997de863bd4359b65ab9c1d803f2f13"
+  },
+  {
+   "id": "S5",
+   "inp": {
+    "Custody": "Shared",
+    "n": 1,
+    "F": 5000,
+    "M": 3000,
+    "Fn": 127,
+    "Mn": 238
+   },
+   "readme": "$429.99",
+   "sha1OfSavedPage": "33061428c91d2afd33d7a8bf367ab174934c9886"
+  },
+  {
+   "id": "S6",
+   "inp": {
+    "Custody": "Mother",
+    "n": 1,
+    "F": 5010,
+    "M": 3000
+   },
+   "readme": "$646.88",
+   "sha1OfSavedPage": "8057e2973044038c448552572c30d5e61a660b6b"
+  },
+  {
+   "id": "S7",
+   "inp": {
+    "Custody": "Shared",
+    "n": 1,
+    "F": 5000,
+    "M": 3000,
+    "Fn": 128,
+    "Mn": 237
+   },
+   "readme": "$413.45",
+   "sha1OfSavedPage": "9ddda46fda6767f50c7a45d6041f9df47bd7fc7d"
+  },
+  {
+   "id": "S8",
+   "inp": {
+    "Custody": "Mother",
+    "n": 1,
+    "F": 5000,
+    "M": 3000
+   },
+   "readme": "$646.88",
+   "sha1OfSavedPage": "0fb71a1345481f393207019daa1d0ce25ca55e72"
+  },
+  {
+   "id": "S9",
+   "inp": {
+    "Custody": "Mother",
+    "n": 1,
+    "F": 1000,
+    "M": 1000
+   },
+   "readme": "$206.00",
+   "sha1OfSavedPage": "a8e6180d6476075393feab43b64506de33208687"
+  },
+  {
+   "id": "S10",
+   "inp": {
+    "Custody": "Mother",
+    "n": 1,
+    "F": 1200,
+    "M": 600
+   },
+   "readme": "(no amount shown)",
+   "sha1OfSavedPage": "7c29c85e785a4ea75d86f48e4b46b36aecf2cf55"
+  },
+  {
+   "id": "S11",
+   "inp": {
+    "Custody": "Mother",
+    "n": 1,
+    "F": 1000,
+    "M": 200
+   },
+   "readme": "$199.09",
+   "sha1OfSavedPage": "0c16bbe9c4f365a8f3a523f51522f8210f51391b"
+  },
+  {
+   "id": "S12",
+   "inp": {
+    "Custody": "Mother",
+    "n": 1,
+    "F": 5030,
+    "M": 3000
+   },
+   "readme": "$649.79",
+   "sha1OfSavedPage": "d7b267d46402852914d9505d188d07df6f0891d5"
+  },
+  {
+   "id": "S13",
+   "inp": {
+    "Custody": "Shared",
+    "n": 1,
+    "F": 5000,
+    "M": 3000,
+    "Fn": 115,
+    "Mn": 250
+   },
+   "readme": "$591.59",
+   "sha1OfSavedPage": "b936637499a3d1809e8252065d0ba518b3474b21"
+  },
+  {
+   "id": "S14",
+   "inp": {
+    "Custody": "Shared",
+    "n": 1,
+    "F": 5000,
+    "M": 3000,
+    "Fn": 120,
+    "Mn": 245
+   },
+   "readme": "$532.52",
+   "sha1OfSavedPage": "6d78ec1ea0a40a890b5c060eea3f80a673af890a"
+  },
+  {
+   "id": "S15",
+   "inp": {
+    "Custody": "Shared",
+    "n": 1,
+    "F": 5000,
+    "M": 3000,
+    "Fn": 109,
+    "Mn": 256
+   },
+   "readme": "$506.53",
+   "sha1OfSavedPage": "b9f89302187cafa193a1475cfabd763f0c044356"
+  },
+  {
+   "id": "S16",
+   "inp": {
+    "Custody": "Split",
+    "n": 3,
+    "F": 4000,
+    "M": 3000,
+    "Fk": 1,
+    "Mk": 2
+   },
+   "readme": "$391.38",
+   "sha1OfSavedPage": "92ab9f892aababff7761a5339be551694b7c83f9"
+  },
+  {
+   "id": "S17",
+   "inp": {
+    "Custody": "Mother",
+    "n": 2,
+    "F": 1500,
+    "M": 6000
+   },
+   "readme": "$297.60",
+   "sha1OfSavedPage": "efdbd5d795f04127176cdf3166653956fae86fcd"
+  },
+  {
+   "id": "S18",
+   "inp": {
+    "Custody": "Mother",
+    "n": 2,
+    "F": 6000,
+    "M": 5000,
+    "extra": {
+     "#Mother_ActualChildCarePaidMonthly": 500,
+     "#Mother_ChildrenInChildCare": 2,
+     "#Father_HealthInsurancePremium": 200
+    }
+   },
+   "readme": "$1,103.10",
+   "sha1OfSavedPage": "d3685f0176923d15b220b91857e97e90f46c8455"
+  },
+  {
+   "id": "S19",
+   "inp": {
+    "Custody": "Mother",
+    "n": 1,
+    "F": 5025,
+    "M": 3000
+   },
+   "readme": "$647.91",
+   "sha1OfSavedPage": "ac69810ad64a07dba193fe14d18e4c1f7a4dddc5"
+  },
+  {
+   "id": "SC-D3",
+   "inp": {
+    "Custody": "Mother",
+    "n": 1,
+    "F": 1200,
+    "M": 3000
+   },
+   "readme": "$211.35",
+   "sha1OfSavedPage": "c6e14b79c9563549e182a660f8f8a74365ad2c9c"
+  }
+ ],
+ "pages": {
+  "S1": {
+   "results": [
+    {
+     "who": "Father",
+     "amount": 184.37
+    }
+   ],
+   "hasPanel": true
+  },
+  "S2": {
+   "results": [
+    {
+     "who": "Father",
+     "amount": 184.37
+    }
+   ],
+   "hasPanel": true
+  },
+  "S3": {
+   "results": [
+    {
+     "who": "Father",
+     "amount": 162.8
+    }
+   ],
+   "hasPanel": true
+  },
+  "S4": {
+   "results": [
+    {
+     "who": "Father",
+     "amount": 638.84
+    }
+   ],
+   "hasPanel": true
+  },
+  "S5": {
+   "results": [
+    {
+     "who": "Father",
+     "amount": 429.99
+    }
+   ],
+   "hasPanel": true
+  },
+  "S6": {
+   "results": [
+    {
+     "who": "Father",
+     "amount": 646.88
+    }
+   ],
+   "hasPanel": true
+  },
+  "S7": {
+   "results": [
+    {
+     "who": "Father",
+     "amount": 413.45
+    }
+   ],
+   "hasPanel": true
+  },
+  "S8": {
+   "results": [
+    {
+     "who": "Father",
+     "amount": 646.88
+    }
+   ],
+   "hasPanel": true
+  },
+  "S9": {
+   "results": [
+    {
+     "who": "Father",
+     "amount": 206
+    }
+   ],
+   "hasPanel": true
+  },
+  "S10": {
+   "results": [],
+   "hasPanel": false
+  },
+  "S11": {
+   "results": [
+    {
+     "who": "Father",
+     "amount": 199.09
+    }
+   ],
+   "hasPanel": true
+  },
+  "S12": {
+   "results": [
+    {
+     "who": "Father",
+     "amount": 649.79
+    }
+   ],
+   "hasPanel": true
+  },
+  "S13": {
+   "results": [
+    {
+     "who": "Father",
+     "amount": 591.59
+    }
+   ],
+   "hasPanel": true
+  },
+  "S14": {
+   "results": [
+    {
+     "who": "Father",
+     "amount": 532.52
+    }
+   ],
+   "hasPanel": true
+  },
+  "S15": {
+   "results": [
+    {
+     "who": "Father",
+     "amount": 506.53
+    }
+   ],
+   "hasPanel": true
+  },
+  "S16": {
+   "results": [
+    {
+     "who": "Father",
+     "amount": 391.38
+    }
+   ],
+   "hasPanel": true
+  },
+  "S17": {
+   "results": [
+    {
+     "who": "Father",
+     "amount": 297.6
+    }
+   ],
+   "hasPanel": true
+  },
+  "S18": {
+   "results": [
+    {
+     "who": "Father",
+     "amount": 1103.1
+    }
+   ],
+   "hasPanel": true
+  },
+  "S19": {
+   "results": [
+    {
+     "who": "Father",
+     "amount": 647.91
+    }
+   ],
+   "hasPanel": true
+  },
+  "SC-D3": {
+   "results": [
+    {
+     "who": "Father",
+     "amount": 211.35
+    }
+   ],
+   "hasPanel": true
+  }
+ }
+}

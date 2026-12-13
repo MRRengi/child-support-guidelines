@@ -1,0 +1,61 @@
+{
+ "id": "V36",
+ "inputs": {
+  "id": "V36",
+  "note": "shared, 45% with B, add-ons and insurance",
+  "pctA": 55,
+  "kids": 1,
+  "A": {
+   "gross": 4500,
+   "health": 150
+  },
+  "B": {
+   "gross": 3800,
+   "med": 40
+  }
+ },
+ "result": {
+  "custody": "shared",
+  "kids": 1,
+  "ssr": 1596,
+  "A": {
+   "pct": "55",
+   "monthlyGross": 4500,
+   "adjGross": 4500,
+   "afterTax": 3819,
+   "addlSeSp": 0,
+   "unadjAvail": 3669,
+   "addlDepAdj": null,
+   "avail": 3669,
+   "share": 0.5279896387969492,
+   "expenses": 0,
+   "availForSupport": 2073
+  },
+  "B": {
+   "pct": 45,
+   "monthlyGross": 3800,
+   "adjGross": 3800,
+   "afterTax": 3280,
+   "addlSeSp": 0,
+   "unadjAvail": 3280,
+   "addlDepAdj": null,
+   "avail": 3280,
+   "share": 0.4720103612030508,
+   "expenses": 40,
+   "availForSupport": 1684
+  },
+  "combined": 6949,
+  "guidelineAmount": 1273,
+  "familyExp": 1949.5,
+  "oblA": 1029.3158008346525,
+  "oblB": 920.1841991653475,
+  "creditTime": 859.275,
+  "partialAdj": 0,
+  "adjOblB": 20.90919916534756,
+  "parentAPayable": false,
+  "payableA": 20.90919916534756,
+  "payableB": 20.90919916534756
+ },
+ "stable": true,
+ "html_sha1": "8e56fb49cfdd6df14c5ddbcd183deeb72ebd08e0"
+}

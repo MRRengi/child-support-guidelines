@@ -1,0 +1,59 @@
+{
+ "id": "V07",
+ "inputs": {
+  "id": "V07",
+  "note": "low income: payer below the reserve",
+  "pctA": 100,
+  "kids": 1,
+  "A": {
+   "gross": 3000
+  },
+  "B": {
+   "gross": 1800
+  }
+ },
+ "result": {
+  "custody": "sole",
+  "kids": 1,
+  "ssr": 1596,
+  "A": {
+   "pct": 100,
+   "monthlyGross": 3000,
+   "adjGross": 3000,
+   "afterTax": 2882,
+   "addlSeSp": 0,
+   "unadjAvail": 2882,
+   "addlDepAdj": null,
+   "avail": 2882,
+   "share": 0.6486608147647985,
+   "expenses": 0,
+   "availForSupport": 1286
+  },
+  "B": {
+   "pct": 0,
+   "monthlyGross": 1800,
+   "adjGross": 1800,
+   "afterTax": 1561,
+   "addlSeSp": 0,
+   "unadjAvail": 1561,
+   "addlDepAdj": null,
+   "avail": 1561,
+   "share": 0.35133918523520147,
+   "expenses": 0,
+   "availForSupport": -35
+  },
+  "combined": 4443,
+  "guidelineAmount": 999,
+  "familyExp": 999,
+  "oblA": 648.0121539500337,
+  "oblB": 350.98784604996627,
+  "creditTime": 0,
+  "partialAdj": 0,
+  "adjOblB": 350.98784604996627,
+  "parentAPayable": false,
+  "payableA": 350.98784604996627,
+  "payableB": "DBC"
+ },
+ "stable": true,
+ "html_sha1": "4f68268dde77ee64fcdd4229e7c6435040b4ebde"
+}

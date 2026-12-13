@@ -1,0 +1,59 @@
+{
+ "id": "V28",
+ "inputs": {
+  "id": "V28",
+  "note": "shared, A owes B (A higher income)",
+  "pctA": 60,
+  "kids": 1,
+  "A": {
+   "gross": 8000
+  },
+  "B": {
+   "gross": 3000
+  }
+ },
+ "result": {
+  "custody": "shared",
+  "kids": 1,
+  "ssr": 1596,
+  "A": {
+   "pct": "60",
+   "monthlyGross": 8000,
+   "adjGross": 8000,
+   "afterTax": 6285,
+   "addlSeSp": 0,
+   "unadjAvail": 6285,
+   "addlDepAdj": null,
+   "avail": 6285,
+   "share": 0.6918758256274768,
+   "expenses": 0,
+   "availForSupport": 4689
+  },
+  "B": {
+   "pct": 40,
+   "monthlyGross": 3000,
+   "adjGross": 3000,
+   "afterTax": 2799,
+   "addlSeSp": 0,
+   "unadjAvail": 2799,
+   "addlDepAdj": null,
+   "avail": 2799,
+   "share": 0.3081241743725231,
+   "expenses": 0,
+   "availForSupport": 1203
+  },
+  "combined": 9084,
+  "guidelineAmount": 1551,
+  "familyExp": 2326.5,
+  "oblA": 1609.649108322325,
+  "oblB": 716.850891677675,
+  "creditTime": 930.6,
+  "partialAdj": 0,
+  "adjOblB": -213.74910832232501,
+  "parentAPayable": true,
+  "payableA": 213.74910832232501,
+  "payableB": "DBC"
+ },
+ "stable": true,
+ "html_sha1": "b3e0f151fafd7dc5ab8e1c8dc12a5db8346d413c"
+}

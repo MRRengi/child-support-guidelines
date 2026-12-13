@@ -1,0 +1,60 @@
+{
+ "id": "V19",
+ "inputs": {
+  "id": "V19",
+  "note": "custodial parent pays insurance",
+  "pctA": 100,
+  "kids": 1,
+  "A": {
+   "gross": 4000,
+   "health": 300
+  },
+  "B": {
+   "gross": 4000
+  }
+ },
+ "result": {
+  "custody": "sole",
+  "kids": 1,
+  "ssr": 1596,
+  "A": {
+   "pct": 100,
+   "monthlyGross": 4000,
+   "adjGross": 4000,
+   "afterTax": 3518,
+   "addlSeSp": 0,
+   "unadjAvail": 3218,
+   "addlDepAdj": null,
+   "avail": 3218,
+   "share": 0.4967582587218277,
+   "expenses": 0,
+   "availForSupport": 1622
+  },
+  "B": {
+   "pct": 0,
+   "monthlyGross": 4000,
+   "adjGross": 4000,
+   "afterTax": 3260,
+   "addlSeSp": 0,
+   "unadjAvail": 3260,
+   "addlDepAdj": null,
+   "avail": 3260,
+   "share": 0.5032417412781722,
+   "expenses": 0,
+   "availForSupport": 1664
+  },
+  "combined": 6478,
+  "guidelineAmount": 1228,
+  "familyExp": 1228,
+  "oblA": 610.0191417104045,
+  "oblB": 617.9808582895955,
+  "creditTime": 0,
+  "partialAdj": 0,
+  "adjOblB": 617.9808582895955,
+  "parentAPayable": false,
+  "payableA": 617.9808582895955,
+  "payableB": 617.9808582895955
+ },
+ "stable": true,
+ "html_sha1": "30ed9eab200f19adc8ac01882a3efaa721abdb8f"
+}

@@ -1,0 +1,57 @@
+{
+ "id": "V10",
+ "inputs": {
+  "id": "V10",
+  "note": "custodial parent income 0",
+  "pctA": 100,
+  "kids": 2,
+  "A": {},
+  "B": {
+   "gross": 4500
+  }
+ },
+ "result": {
+  "custody": "sole",
+  "kids": 2,
+  "ssr": 1596,
+  "A": {
+   "pct": 100,
+   "monthlyGross": 0,
+   "adjGross": null,
+   "afterTax": 0,
+   "addlSeSp": 0,
+   "unadjAvail": 0,
+   "addlDepAdj": null,
+   "avail": 0,
+   "share": 0,
+   "expenses": 0,
+   "availForSupport": -1596
+  },
+  "B": {
+   "pct": 0,
+   "monthlyGross": 4500,
+   "adjGross": 4500,
+   "afterTax": 3644,
+   "addlSeSp": 0,
+   "unadjAvail": 3644,
+   "addlDepAdj": null,
+   "avail": 3644,
+   "share": 1,
+   "expenses": 0,
+   "availForSupport": 2048
+  },
+  "combined": 3644,
+  "guidelineAmount": 1260,
+  "familyExp": 1260,
+  "oblA": 0,
+  "oblB": 1260,
+  "creditTime": 0,
+  "partialAdj": 0,
+  "adjOblB": 1260,
+  "parentAPayable": false,
+  "payableA": 0,
+  "payableB": 1260
+ },
+ "stable": true,
+ "html_sha1": "47da4f700b76c990715ef23e46b3d84eb9dddf9d"
+}

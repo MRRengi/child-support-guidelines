@@ -1,0 +1,59 @@
+{
+ "id": "V42",
+ "inputs": {
+  "id": "V42",
+  "note": "custodial parent with $0 income pays $250 health insurance: negative available income",
+  "pctA": 100,
+  "kids": 2,
+  "A": {
+   "health": 250
+  },
+  "B": {
+   "gross": 4500
+  }
+ },
+ "result": {
+  "custody": "sole",
+  "kids": 2,
+  "ssr": 1596,
+  "A": {
+   "pct": 100,
+   "monthlyGross": 0,
+   "adjGross": null,
+   "afterTax": 0,
+   "addlSeSp": 0,
+   "unadjAvail": -250,
+   "addlDepAdj": null,
+   "avail": -250,
+   "share": -0.07365939893930465,
+   "expenses": 0,
+   "availForSupport": -1846
+  },
+  "B": {
+   "pct": 0,
+   "monthlyGross": 4500,
+   "adjGross": 4500,
+   "afterTax": 3644,
+   "addlSeSp": 0,
+   "unadjAvail": 3644,
+   "addlDepAdj": null,
+   "avail": 3644,
+   "share": 1.0736593989393046,
+   "expenses": 0,
+   "availForSupport": 2048
+  },
+  "combined": 3394,
+  "guidelineAmount": 1184,
+  "familyExp": 1184,
+  "oblA": -87.2127283441367,
+  "oblB": 1271.2127283441366,
+  "creditTime": 0,
+  "partialAdj": 0,
+  "adjOblB": 1271.2127283441366,
+  "parentAPayable": false,
+  "payableA": 0,
+  "payableB": 1271.2127283441366
+ },
+ "stable": true,
+ "html_sha1": "91f9076c768cdf6aa91092d61d87534c3899518c"
+}

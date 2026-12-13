@@ -1,0 +1,61 @@
+{
+ "id": "V16",
+ "inputs": {
+  "id": "V16",
+  "note": "two additional dependents for each parent",
+  "pctA": 100,
+  "kids": 2,
+  "A": {
+   "gross": 4000,
+   "deps": 2
+  },
+  "B": {
+   "gross": 6000,
+   "deps": 2
+  }
+ },
+ "result": {
+  "custody": "sole",
+  "kids": 2,
+  "ssr": 1596,
+  "A": {
+   "pct": 100,
+   "monthlyGross": 4000,
+   "adjGross": 4000,
+   "afterTax": 3717,
+   "addlSeSp": 0,
+   "unadjAvail": 3717,
+   "addlDepAdj": 1275,
+   "avail": 2442,
+   "share": 0.44215100488864745,
+   "expenses": 0,
+   "availForSupport": 2121
+  },
+  "B": {
+   "pct": 0,
+   "monthlyGross": 6000,
+   "adjGross": 6000,
+   "afterTax": 4639,
+   "addlSeSp": 0,
+   "unadjAvail": 4639,
+   "addlDepAdj": 1558,
+   "avail": 3081,
+   "share": 0.5578489951113526,
+   "expenses": 0,
+   "availForSupport": 3043
+  },
+  "combined": 5523,
+  "guidelineAmount": 1676,
+  "familyExp": 1676,
+  "oblA": 741.0450841933731,
+  "oblB": 934.9549158066269,
+  "creditTime": 0,
+  "partialAdj": 0,
+  "adjOblB": 934.9549158066269,
+  "parentAPayable": false,
+  "payableA": 934.9549158066269,
+  "payableB": 934.9549158066269
+ },
+ "stable": true,
+ "html_sha1": "9c3d6ee82cb9fb71ca4bae226eadc246daa67324"
+}

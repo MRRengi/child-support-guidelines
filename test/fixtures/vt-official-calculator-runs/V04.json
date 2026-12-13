@@ -1,0 +1,59 @@
+{
+ "id": "V04",
+ "inputs": {
+  "id": "V04",
+  "note": "four children, sole",
+  "pctA": 100,
+  "kids": 4,
+  "A": {
+   "gross": 3500
+  },
+  "B": {
+   "gross": 7000
+  }
+ },
+ "result": {
+  "custody": "sole",
+  "kids": 4,
+  "ssr": 1596,
+  "A": {
+   "pct": 100,
+   "monthlyGross": 3500,
+   "adjGross": 3500,
+   "afterTax": 3896,
+   "addlSeSp": 0,
+   "unadjAvail": 3896,
+   "addlDepAdj": null,
+   "avail": 3896,
+   "share": 0.4247710423026603,
+   "expenses": 0,
+   "availForSupport": 2300
+  },
+  "B": {
+   "pct": 0,
+   "monthlyGross": 7000,
+   "adjGross": 7000,
+   "afterTax": 5276,
+   "addlSeSp": 0,
+   "unadjAvail": 5276,
+   "addlDepAdj": null,
+   "avail": 5276,
+   "share": 0.5752289576973397,
+   "expenses": 0,
+   "availForSupport": 3680
+  },
+  "combined": 9172,
+  "guidelineAmount": 3032,
+  "familyExp": 3032,
+  "oblA": 1287.905800261666,
+  "oblB": 1744.094199738334,
+  "creditTime": 0,
+  "partialAdj": 0,
+  "adjOblB": 1744.094199738334,
+  "parentAPayable": false,
+  "payableA": 1744.094199738334,
+  "payableB": 1744.094199738334
+ },
+ "stable": true,
+ "html_sha1": "3c80ee9684e15f6f5650e663eee8727dfd812638"
+}

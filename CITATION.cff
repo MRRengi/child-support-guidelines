@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: If you use this package, you can cite it as below. Cite each state's guideline for the rules.
+title: "child-support-guidelines: US state child support guideline calculations, tested against the states' own worked examples"
+abstract: >-
+  JavaScript engines for the child support guidelines of 20 US states, taken unchanged from the calculators on
+  supportkept.com, with the schedules and their sources, and tests that reproduce 124 worked examples printed by the
+  states and 64 saved runs of state online calculators.
+type: software
+authors:
+  - given-names: Maksym
+    family-names: Zhuk
+repository-code: https://github.com/MRRengi/child-support-guidelines
+url: https://supportkept.com/
+license: MIT
+version: 1.0.0
+date-released: 2026-12-13
+keywords:
+  - child support
+  - child support guidelines
+  - income shares
+  - family law
+  - court forms

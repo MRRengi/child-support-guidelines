@@ -1,0 +1,59 @@
+{
+ "id": "V34",
+ "inputs": {
+  "id": "V34",
+  "note": "sole, combined above the intact table",
+  "pctA": 100,
+  "kids": 3,
+  "A": {
+   "gross": 20000
+  },
+  "B": {
+   "gross": 28000
+  }
+ },
+ "result": {
+  "custody": "sole",
+  "kids": 3,
+  "ssr": 1596,
+  "A": {
+   "pct": 100,
+   "monthlyGross": 20000,
+   "adjGross": 20000,
+   "afterTax": 14016,
+   "addlSeSp": 0,
+   "unadjAvail": 14016,
+   "addlDepAdj": null,
+   "avail": 14016,
+   "share": 0.4425359939378631,
+   "expenses": 0,
+   "availForSupport": 12420
+  },
+  "B": {
+   "pct": 0,
+   "monthlyGross": 28000,
+   "adjGross": 28000,
+   "afterTax": 17656,
+   "addlSeSp": 0,
+   "unadjAvail": 17656,
+   "addlDepAdj": null,
+   "avail": 17656,
+   "share": 0.5574640060621369,
+   "expenses": 0,
+   "availForSupport": 16060
+  },
+  "combined": 31672,
+  "guidelineAmount": null,
+  "familyExp": null,
+  "oblA": null,
+  "oblB": null,
+  "creditTime": null,
+  "partialAdj": null,
+  "adjOblB": null,
+  "parentAPayable": false,
+  "payableA": "DBC",
+  "payableB": "DBC"
+ },
+ "stable": true,
+ "html_sha1": "d90ae25f260686e38f636b7aa554b4ec8669cdce"
+}

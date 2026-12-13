@@ -1,0 +1,57 @@
+{
+ "id": "V09",
+ "inputs": {
+  "id": "V09",
+  "note": "payer income 0",
+  "pctA": 100,
+  "kids": 1,
+  "A": {
+   "gross": 3000
+  },
+  "B": {}
+ },
+ "result": {
+  "custody": "sole",
+  "kids": 1,
+  "ssr": 1596,
+  "A": {
+   "pct": 100,
+   "monthlyGross": 3000,
+   "adjGross": 3000,
+   "afterTax": 2882,
+   "addlSeSp": 0,
+   "unadjAvail": 2882,
+   "addlDepAdj": null,
+   "avail": 2882,
+   "share": 1,
+   "expenses": 0,
+   "availForSupport": 1286
+  },
+  "B": {
+   "pct": 0,
+   "monthlyGross": 0,
+   "adjGross": null,
+   "afterTax": 0,
+   "addlSeSp": 0,
+   "unadjAvail": 0,
+   "addlDepAdj": null,
+   "avail": 0,
+   "share": 0,
+   "expenses": 0,
+   "availForSupport": -1596
+  },
+  "combined": 2882,
+  "guidelineAmount": 668,
+  "familyExp": 668,
+  "oblA": 668,
+  "oblB": 0,
+  "creditTime": 0,
+  "partialAdj": 0,
+  "adjOblB": 0,
+  "parentAPayable": false,
+  "payableA": 0,
+  "payableB": "DBC"
+ },
+ "stable": true,
+ "html_sha1": "e3a602f5ad0157f9d487e7330ff8d004509816cb"
+}

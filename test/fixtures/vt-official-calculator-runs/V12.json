@@ -1,0 +1,59 @@
+{
+ "id": "V12",
+ "inputs": {
+  "id": "V12",
+  "note": "high incomes inside the tax table",
+  "pctA": 100,
+  "kids": 1,
+  "A": {
+   "gross": 15000
+  },
+  "B": {
+   "gross": 25000
+  }
+ },
+ "result": {
+  "custody": "sole",
+  "kids": 1,
+  "ssr": 1596,
+  "A": {
+   "pct": 100,
+   "monthlyGross": 15000,
+   "adjGross": 15000,
+   "afterTax": 10780,
+   "addlSeSp": 0,
+   "unadjAvail": 10780,
+   "addlDepAdj": null,
+   "avail": 10780,
+   "share": 0.4019538386964466,
+   "expenses": 0,
+   "availForSupport": 9184
+  },
+  "B": {
+   "pct": 0,
+   "monthlyGross": 25000,
+   "adjGross": 25000,
+   "afterTax": 16039,
+   "addlSeSp": 0,
+   "unadjAvail": 16039,
+   "addlDepAdj": null,
+   "avail": 16039,
+   "share": 0.5980461613035535,
+   "expenses": 0,
+   "availForSupport": 14443
+  },
+  "combined": 26819,
+  "guidelineAmount": 3417,
+  "familyExp": 3417,
+  "oblA": 1373.4762668257579,
+  "oblB": 2043.5237331742424,
+  "creditTime": 0,
+  "partialAdj": 0,
+  "adjOblB": 2043.5237331742424,
+  "parentAPayable": false,
+  "payableA": 2043.5237331742424,
+  "payableB": 2043.5237331742424
+ },
+ "stable": true,
+ "html_sha1": "7b0b239eca601877a52d1c88955dcd8b80bb39ea"
+}

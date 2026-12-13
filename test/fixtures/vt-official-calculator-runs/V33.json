@@ -1,0 +1,59 @@
+{
+ "id": "V33",
+ "inputs": {
+  "id": "V33",
+  "note": "split custody, second worksheet of V02's family: B's parent (here entered as Parent A, custodial) has one child",
+  "pctA": 100,
+  "kids": 1,
+  "A": {
+   "gross": 6000
+  },
+  "B": {
+   "gross": 4000
+  }
+ },
+ "result": {
+  "custody": "sole",
+  "kids": 1,
+  "ssr": 1596,
+  "A": {
+   "pct": 100,
+   "monthlyGross": 6000,
+   "adjGross": 6000,
+   "afterTax": 5021,
+   "addlSeSp": 0,
+   "unadjAvail": 5021,
+   "addlDepAdj": null,
+   "avail": 5021,
+   "share": 0.60632773819587,
+   "expenses": 0,
+   "availForSupport": 3425
+  },
+  "B": {
+   "pct": 0,
+   "monthlyGross": 4000,
+   "adjGross": 4000,
+   "afterTax": 3260,
+   "addlSeSp": 0,
+   "unadjAvail": 3260,
+   "addlDepAdj": null,
+   "avail": 3260,
+   "share": 0.39367226180412995,
+   "expenses": 0,
+   "availForSupport": 1664
+  },
+  "combined": 8281,
+  "guidelineAmount": 1467,
+  "familyExp": 1467,
+  "oblA": 889.4827919333413,
+  "oblB": 577.5172080666587,
+  "creditTime": 0,
+  "partialAdj": 0,
+  "adjOblB": 577.5172080666587,
+  "parentAPayable": false,
+  "payableA": 577.5172080666587,
+  "payableB": 577.5172080666587
+ },
+ "stable": true,
+ "html_sha1": "b910fd3cd41d6deca366659d96b34d09df7593ae"
+}

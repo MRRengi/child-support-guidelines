@@ -1,0 +1,9 @@
+{
+  "cap": 11700,
+  "capEffective": "2025-09-01",
+  "lowIncome": 1000,
+  "standardDeduction": 16100,
+  "ssWageBase": 184500,
+  "source": "Office of the Attorney General of Texas, 2026 Tax Charts, https://csapps.oag.texas.gov/system/files/2026-01/final_2026_taxcharts.pdf",
+  "fetched": "2026-11-08"
+}

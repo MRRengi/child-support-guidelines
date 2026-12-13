@@ -1,0 +1,61 @@
+{
+ "id": "V18",
+ "inputs": {
+  "id": "V18",
+  "note": "extraordinary medical and educational",
+  "pctA": 100,
+  "kids": 2,
+  "A": {
+   "gross": 3000,
+   "edu": 60
+  },
+  "B": {
+   "gross": 5000,
+   "med": 120
+  }
+ },
+ "result": {
+  "custody": "sole",
+  "kids": 2,
+  "ssr": 1596,
+  "A": {
+   "pct": 100,
+   "monthlyGross": 3000,
+   "adjGross": 3000,
+   "afterTax": 3233,
+   "addlSeSp": 0,
+   "unadjAvail": 3233,
+   "addlDepAdj": null,
+   "avail": 3233,
+   "share": 0.4469173348078518,
+   "expenses": 60,
+   "availForSupport": 1637
+  },
+  "B": {
+   "pct": 0,
+   "monthlyGross": 5000,
+   "adjGross": 5000,
+   "afterTax": 4001,
+   "addlSeSp": 0,
+   "unadjAvail": 4001,
+   "addlDepAdj": null,
+   "avail": 4001,
+   "share": 0.5530826651921482,
+   "expenses": 120,
+   "availForSupport": 2405
+  },
+  "combined": 7234,
+  "guidelineAmount": 1944,
+  "familyExp": 2124,
+  "oblA": 949.2524191318772,
+  "oblB": 1174.747580868123,
+  "creditTime": 0,
+  "partialAdj": 0,
+  "adjOblB": 1174.747580868123,
+  "parentAPayable": false,
+  "payableA": 1174.747580868123,
+  "payableB": 1174.747580868123
+ },
+ "stable": true,
+ "html_sha1": "1ae0d92f212df7c4d491c8d20a66b7850e9d11b3"
+}

@@ -1,0 +1,60 @@
+{
+ "id": "V17",
+ "inputs": {
+  "id": "V17",
+  "note": "spousal support paid by the payer",
+  "pctA": 100,
+  "kids": 1,
+  "A": {
+   "gross": 2000
+  },
+  "B": {
+   "gross": 7000,
+   "spousal": 1000
+  }
+ },
+ "result": {
+  "custody": "sole",
+  "kids": 1,
+  "ssr": 1596,
+  "A": {
+   "pct": 100,
+   "monthlyGross": 2000,
+   "adjGross": 2000,
+   "afterTax": 2294,
+   "addlSeSp": 0,
+   "unadjAvail": 2294,
+   "addlDepAdj": null,
+   "avail": 2294,
+   "share": 0.3345730328885,
+   "expenses": 0,
+   "availForSupport": 698
+  },
+  "B": {
+   "pct": 0,
+   "monthlyGross": 7000,
+   "adjGross": 6000,
+   "afterTax": 4639,
+   "addlSeSp": 76.5,
+   "unadjAvail": 4562.5,
+   "addlDepAdj": null,
+   "avail": 4562.5,
+   "share": 0.6654269671115001,
+   "expenses": 0,
+   "availForSupport": 2966.5
+  },
+  "combined": 6856.5,
+  "guidelineAmount": 1262,
+  "familyExp": 1262,
+  "oblA": 422.231167505287,
+  "oblB": 839.7688324947131,
+  "creditTime": 0,
+  "partialAdj": 0,
+  "adjOblB": 839.7688324947131,
+  "parentAPayable": false,
+  "payableA": 698,
+  "payableB": 839.7688324947131
+ },
+ "stable": true,
+ "html_sha1": "4ca2a846bcc2585e477c9d9a99472e4908d671f8"
+}

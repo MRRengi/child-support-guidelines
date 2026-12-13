@@ -1,0 +1,30 @@
+{
+  "name": "child-support-guidelines",
+  "version": "1.0.0",
+  "description": "US state child support guideline calculations (20 states), each tested against the state's own worked examples and equal to the supportkept.com calculators. Zero dependencies.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./data/*.json": "./data/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "data", "docs", "index.d.ts", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["child support", "child support calculator", "child support guidelines", "income shares", "family law", "legal aid", "court forms"],
+  "author": "Maksym Zhuk",
+  "license": "MIT",
+  "homepage": "https://github.com/MRRengi/child-support-guidelines#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/MRRengi/child-support-guidelines.git" },
+  "bugs": { "url": "https://github.com/MRRengi/child-support-guidelines/issues" }
+}

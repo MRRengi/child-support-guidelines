@@ -1,0 +1,59 @@
+{
+ "id": "V30",
+ "inputs": {
+  "id": "V30",
+  "note": "shared, low-income payer",
+  "pctA": 65,
+  "kids": 2,
+  "A": {
+   "gross": 4000
+  },
+  "B": {
+   "gross": 2200
+  }
+ },
+ "result": {
+  "custody": "shared",
+  "kids": 2,
+  "ssr": 1596,
+  "A": {
+   "pct": "65",
+   "monthlyGross": 4000,
+   "adjGross": 4000,
+   "afterTax": 3550,
+   "addlSeSp": 0,
+   "unadjAvail": 3550,
+   "addlDepAdj": null,
+   "avail": 3550,
+   "share": 0.5713825849026235,
+   "expenses": 0,
+   "availForSupport": 1954
+  },
+  "B": {
+   "pct": 35,
+   "monthlyGross": 2200,
+   "adjGross": 2200,
+   "afterTax": 2663,
+   "addlSeSp": 0,
+   "unadjAvail": 2663,
+   "addlDepAdj": null,
+   "avail": 2663,
+   "share": 0.42861741509737644,
+   "expenses": 0,
+   "availForSupport": 1067
+  },
+  "combined": 6213,
+  "guidelineAmount": 1806,
+  "familyExp": 2709,
+  "oblA": 1547.8754225012071,
+  "oblB": 1161.1245774987929,
+  "creditTime": 948.15,
+  "partialAdj": 0,
+  "adjOblB": 212.97457749879288,
+  "parentAPayable": false,
+  "payableA": 212.97457749879288,
+  "payableB": 212.97457749879288
+ },
+ "stable": true,
+ "html_sha1": "58ab03f46dfd1795d9f11108b753ac2f7472ea81"
+}

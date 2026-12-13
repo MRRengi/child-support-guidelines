@@ -1,0 +1,59 @@
+{
+ "id": "V37",
+ "inputs": {
+  "id": "V37",
+  "note": "shared 60/40, line 15 slightly negative: Parent A owes (instructions: at least $50)",
+  "pctA": 60,
+  "kids": 1,
+  "A": {
+   "gross": 5000
+  },
+  "B": {
+   "gross": 2900
+  }
+ },
+ "result": {
+  "custody": "shared",
+  "kids": 1,
+  "ssr": 1596,
+  "A": {
+   "pct": "60",
+   "monthlyGross": 5000,
+   "adjGross": 5000,
+   "afterTax": 4201,
+   "addlSeSp": 0,
+   "unadjAvail": 4201,
+   "addlDepAdj": null,
+   "avail": 4201,
+   "share": 0.6051570152693748,
+   "expenses": 0,
+   "availForSupport": 2605
+  },
+  "B": {
+   "pct": 40,
+   "monthlyGross": 2900,
+   "adjGross": 2900,
+   "afterTax": 2741,
+   "addlSeSp": 0,
+   "unadjAvail": 2741,
+   "addlDepAdj": null,
+   "avail": 2741,
+   "share": 0.3948429847306252,
+   "expenses": 0,
+   "availForSupport": 1145
+  },
+  "combined": 6942,
+  "guidelineAmount": 1273,
+  "familyExp": 1909.5,
+  "oblA": 1155.5473206568713,
+  "oblB": 753.9526793431288,
+  "creditTime": 763.8,
+  "partialAdj": 0,
+  "adjOblB": -9.847320656871148,
+  "parentAPayable": true,
+  "payableA": 9.847320656871148,
+  "payableB": "DBC"
+ },
+ "stable": true,
+ "html_sha1": "2e8ba8a72500277da6f9ae200bff6606cc9dc05b"
+}
