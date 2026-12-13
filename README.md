@@ -136,7 +136,7 @@ node --test
   the site's own HTML pages and on its saved source files' SHA-1 hashes (`scripts/port-suites.mjs` lists each edit).
 - 8,000 cases (400 a state) written by `scripts/make-site-cases.cjs` from a checkout of the site: every input the
   site's suites send to each engine, plus variations with other incomes and numbers of children. For each case the
-  package's headline figures, and the SHA-256 of its whole result, equal the site's. Both builds are checked.
+  package's headline figures, and the SHA-256 of its whole result (numbers to 10 significant digits), equal the site's. Both builds are checked.
 - Each engine file has the SHA-256 recorded in `engines/MANIFEST.json`. `node scripts/sync.mjs --live` compares them
   with the files supportkept.com serves.
 - `dist/`, `data/` and `docs/INPUTS.md` are generated (`npm run build`), and CI fails if the committed files differ.

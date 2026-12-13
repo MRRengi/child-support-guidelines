@@ -3,7 +3,7 @@
 // The inputs: every input the site's own test suite sends to the state's calc(), plus variations of them with other
 // incomes and numbers of children (a seeded random generator, so the file is the same on every run).
 // Each case stores the headline figures (amount, payer, error where the engine has them) and the SHA-256 of the whole
-// result object as JSON, so every intermediate line must match too.
+// result object as JSON (numbers to 10 significant digits), so every intermediate line must match too.
 // Run: node scripts/make-site-cases.cjs <path-to-supportkept-checkout>
 'use strict';
 const path = require('path');
@@ -71,6 +71,9 @@ function vary(input, rand) {
 
 fs.mkdirSync(OUT, { recursive: true });
 let total = 0;
+// Numbers to 10 significant digits before hashing: Math.pow and similar give different last bits in different Node
+// versions (Georgia's parenting time formula uses x^2.5), and those bits never reach a figure the worksheet shows.
+const canon = (k, v) => (typeof v === 'number' && isFinite(v) && v !== 0 ? Number(v.toPrecision(10)) : v);
 const sha = (x) => crypto.createHash('sha256').update(x).digest('hex');
 for (const s of STATES) {
   const rand = rng(STATES.indexOf(s) + 1);
@@ -94,7 +97,7 @@ for (const s of STATES) {
   for (const inp of inputs.values()) {
     let r;
     try { r = originals[s].call(engines[s], fromJson(inp)); } catch (e) { cases.push({ input: inp, throws: String(e.message) }); continue; }
-    const full = JSON.stringify(r);
+    const full = JSON.stringify(r, canon);
     const head = {};
     for (const k of [...META[s].headline, 'error']) if (r && r[k] !== undefined) head[k] = r[k];
     cases.push({ input: inp, result: head, sha256: sha(full === undefined ? 'undefined' : full) });

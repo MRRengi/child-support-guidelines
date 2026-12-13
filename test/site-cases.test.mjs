@@ -1,6 +1,6 @@
 // The package gives the same result as the supportkept.com calculator code in every case of test/fixtures/site-cases/
 // (written by scripts/make-site-cases.cjs from a checkout of the site): the headline figures, and the SHA-256 of the whole
-// result object, so every worksheet line matches too. Both builds (ES module and CommonJS) are checked.
+// result object (numbers to 10 significant digits), so every worksheet line matches too. Both builds (ES module and CommonJS) are checked.
 import { test } from 'node:test';
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
@@ -10,6 +10,8 @@ import * as esm from '../dist/index.mjs';
 import { STATES, STATE_CODES } from '../src/states.mjs';
 
 const cjs = createRequire(import.meta.url)('../dist/index.cjs');
+// Numbers to 10 significant digits, as scripts/make-site-cases.cjs hashes them (last-bit differences between Node versions).
+const canon = (k, v) => (typeof v === 'number' && isFinite(v) && v !== 0 ? Number(v.toPrecision(10)) : v);
 const sha = (x) => createHash('sha256').update(x === undefined ? 'undefined' : x).digest('hex');
 function fromJson(v) {
   if (Array.isArray(v)) return v.map(fromJson);
@@ -31,8 +33,8 @@ for (const s of STATE_CODES) {
       for (const lib of [esm, cjs]) {
         if (c.throws) { assert.throws(() => lib.calculate(s, fromJson(c.input)), undefined, `${s} case ${k}`); continue; }
         const r = lib.calculate(s, fromJson(c.input));
-        for (const f of Object.keys(c.result)) assert.deepStrictEqual(r[f], c.result[f], `${s} case ${k}: ${f} ${JSON.stringify(c.input)}`);
-        assert.strictEqual(sha(JSON.stringify(r)), c.sha256, `${s} case ${k}: full result ${JSON.stringify(c.input)}`);
+        for (const f of Object.keys(c.result)) assert.deepStrictEqual(canon(f, r[f]), canon(f, c.result[f]), `${s} case ${k}: ${f} ${JSON.stringify(c.input)}`);
+        assert.strictEqual(sha(JSON.stringify(r, canon)), c.sha256, `${s} case ${k}: full result ${JSON.stringify(c.input)}`);
       }
     }
     total += cases.length;
