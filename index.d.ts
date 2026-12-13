@@ -3,8 +3,9 @@
 
 /** Two-letter codes of the states in this release (lower case). */
 export type StateCode =
-  | 'ak' | 'ar' | 'az' | 'ca' | 'ga' | 'id' | 'in' | 'me' | 'mo' | 'nd'
-  | 'ne' | 'ny' | 'pa' | 'ri' | 'sc' | 'tn' | 'tx' | 'vt' | 'wa' | 'wi';
+  | 'ak' | 'al' | 'ar' | 'az' | 'ca' | 'dc' | 'de' | 'ga' | 'ia' | 'id'
+  | 'in' | 'ky' | 'me' | 'mo' | 'nd' | 'ne' | 'nm' | 'ny' | 'pa' | 'ri'
+  | 'sc' | 'sd' | 'tn' | 'tx' | 'ut' | 'vt' | 'wa' | 'wi' | 'wy';
 
 export interface StateSource { title: string; url: string; }
 

@@ -1,4 +1,4 @@
-// Ported from supportkept.com tests/tn.test.js at commit e056432 by scripts/port-suites.mjs.
+// Ported from supportkept.com tests/tn.test.js at commit 6307133 by scripts/port-suites.mjs.
 // Runs against this package (dist/index.cjs). Run all suites with: node --test
 // Tennessee calculator tests. Run: node tests/tn.test.js
 // Sources: Tenn. Comp. R. & Regs. ch. 1240-02-04 (October, 2021 (Revised), effective October 1, 2021), saved in

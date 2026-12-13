@@ -1,4 +1,4 @@
-// Ported from supportkept.com tests/pa.test.js at commit e056432 by scripts/port-suites.mjs.
+// Ported from supportkept.com tests/pa.test.js at commit 6307133 by scripts/port-suites.mjs.
 // Runs against this package (dist/index.cjs). Run all suites with: node --test
 // Pennsylvania tests. Run: node tests/pa.test.js
 // Expected values come from Pa.R.Civ.P. 1910.16-1 to 1910.16-7 (231 Pa. Code ch. 1910, effective January 1, 2026), the

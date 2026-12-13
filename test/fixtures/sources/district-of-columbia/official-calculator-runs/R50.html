@@ -1,0 +1,793 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+    
+   
+   
+   
+  
+    
+<script async="" src="//www.google-analytics.com/analytics.js"></script><script type="text/javascript" src="../include/csgc_scripts.js"></script>
+<script type="text/javascript" src="../include/calendar/popcalendar.js"></script></head><body style=""><div id="calendar" style="position:absolute;visibility:hidden;"><table width="250" style="font-family:arial;font-size:11px;border-width:1;border-style:solid;border-color:#a0a0a0;font-family:arial; font-size:11px}" bgcolor="#ffffff"><tbody><tr bgcolor="#0000aa"><td><table width="248"><tbody><tr><td style="padding:2px;font-family:arial; font-size:11px;"><font color="#ffffff"><b><span id="caption"><span id="spanLeft" style="border-style:solid;border-width:1;border-color:#3366FF;cursor:pointer" onmouseover="swapImage(&quot;changeLeft&quot;,&quot;left2.gif&quot;);this.style.borderColor=&quot;#88AAFF&quot;;window.status=&quot;Click to scroll to previous month. Hold mouse button to scroll automatically.&quot;" onclick="javascript:decMonth()" onmouseout="clearInterval(intervalID1);swapImage(&quot;changeLeft&quot;,&quot;left1.gif&quot;);this.style.borderColor=&quot;#3366FF&quot;;window.status=&quot;&quot;" onmousedown="clearTimeout(timeoutID1);timeoutID1=setTimeout(&quot;StartDecMonth()&quot;,500)" onmouseup="clearTimeout(timeoutID1);clearInterval(intervalID1)">&nbsp;<img id="changeLeft" src="../images/datepicker/left1.gif" width="10" height="11" border="0">&nbsp;</span>&nbsp;<span id="spanRight" style="border-style:solid;border-width:1;border-color:#3366FF;cursor:pointer" onmouseover="swapImage(&quot;changeRight&quot;,&quot;right2.gif&quot;);this.style.borderColor=&quot;#88AAFF&quot;;window.status=&quot;Click to scroll to next month. Hold mouse button to scroll automatically.&quot;" onmouseout="clearInterval(intervalID1);swapImage(&quot;changeRight&quot;,&quot;right1.gif&quot;);this.style.borderColor=&quot;#3366FF&quot;;window.status=&quot;&quot;" onclick="incMonth()" onmousedown="clearTimeout(timeoutID1);timeoutID1=setTimeout(&quot;StartIncMonth()&quot;,500)" onmouseup="clearTimeout(timeoutID1);clearInterval(intervalID1)">&nbsp;<img id="changeRight" src="../images/datepicker/right1.gif" width="10" height="11" border="0">&nbsp;</span>&nbsp;<span id="spanMonth" style="border-style:solid;border-width:1;border-color:#3366FF;cursor:pointer" onmouseover="swapImage(&quot;changeMonth&quot;,&quot;drop2.gif&quot;);this.style.borderColor=&quot;#88AAFF&quot;;window.status=&quot;Click to select a month.&quot;" onmouseout="swapImage(&quot;changeMonth&quot;,&quot;drop1.gif&quot;);this.style.borderColor=&quot;#3366FF&quot;;window.status=&quot;&quot;" onclick="popUpMonth()"></span>&nbsp;<span id="spanYear" style="border-style:solid;border-width:1;border-color:#3366FF;cursor:pointer" onmouseover="swapImage(&quot;changeYear&quot;,&quot;drop2.gif&quot;);this.style.borderColor=&quot;#88AAFF&quot;;window.status=&quot;Click to select a year.&quot;" onmouseout="swapImage(&quot;changeYear&quot;,&quot;drop1.gif&quot;);this.style.borderColor=&quot;#3366FF&quot;;window.status=&quot;&quot;" onclick="popUpYear()"></span>&nbsp;<span id="spanYear" style="border-style:solid;border-width:1;border-color:#3366FF;cursor:pointer" onmouseover="this.style.borderColor=&quot;#88AAFF&quot;;window.status=&quot;Click to clear date&quot;" onmouseout="this.style.borderColor=&quot;#3366FF&quot;;window.status=&quot;&quot;" onclick="clearDate()">&nbsp;&nbsp;Clear&nbsp;</span>&nbsp;</span></b></font></td><td align="right"><a href="javascript:hideCalendar()"><img src="../images/datepicker/close.gif" width="15" height="13" border="0" alt="Close the Calendar"></a></td></tr></tbody></table></td></tr><tr><td style="padding:5px" bgcolor="#ffffff"><span id="content"></span></td></tr><tr bgcolor="#f0f0f0"><td style="padding:5px" align="center"><span id="lblToday">Today is <a onmousemove="window.status=&quot;Go To Current Month&quot;" onmouseout="window.status=&quot;&quot;" title="Go To Current Month" style="text-decoration:none;color:black;" href="javascript:monthSelected=monthNow;yearSelected=yearNow;constructCalendar();">Sun, 15 Nov	2026</a></span></td></tr></tbody></table></div><div id="selectMonth" style="position:absolute;visibility:hidden;"></div><div id="selectYear" style="position:absolute;visibility:hidden;"></div>
+<script type="text/javascript" src="../include/display.js"></script>
+
+
+
+<title>
+	CS Guideline Calculator
+</title><link rel="shortcut icon" href="../Images/favicon_0.ico" type="image/vnd.microsoft.icon"><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">    
+    <!-- jQuery library -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    
+
+    <!-- Latest compiled JavaScript -->
+    <script type="text/javascript" src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Cache-Control" content="no-cache,no-Store"><link href="../css/ruiDcGovRemoteCSS.css" rel="stylesheet">
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script type="text/javascript" src="Https://ajax.googleapis.com/ajax/libs/jquery/2.0.0/jquery.min.js"></script>
+    <script type="text/javascript" src="../Scripts/ruiDcGov.js"></script>
+    <style type="text/css">
+        .region-branding-inner {
+            height: 64px;
+        }
+    </style>
+     <style>
+        <!--
+        .drop-shadow {
+            -webkit-box-shadow: 0 0 30px black;
+            box-shadow: 0 0 30px black;
+            border-radius: 15px;
+        }
+
+        hr {
+            display: block;
+            margin-top: 0.5em;
+            margin-bottom: 0.5em;
+            margin-left: auto;
+            margin-right: auto;
+            border-style: inset;
+            border-width: 1px;
+        }
+        -->
+    </style>
+    <script type="text/javascript" language="javascript">
+        if (top.frames.length != 0)
+            top.location = self.document.location;
+</script>
+    <!-- include IF Vox before closing HEAD tag -->
+
+
+
+
+
+<ruiheader>
+	<header id="dcrui-header" class="section section-header">
+		<div id="dcrui-header-top">  	
+	   			<div class="dots"></div>
+		</div>
+		<div id="dcrui-header-branding-wrapper" class="zone-wrapper zone-branding-wrapper clearfix">  	
+	  		<div class="region-inner region-branding-inner ">
+	            <div class="logo-img">
+					<a title="DC.Gov Home" href="http://dc.gov">
+					<img title="DC.Gov Home" alt="DC.Gov Home" src="../images/dcgov_logo.jpg"></a>
+	      		</div>
+				<div class="header-title">
+					<h1 class="agency-title">
+		 Child Support Services Division
+					</h1>
+				</div>
+				
+	        </div>  
+		</div>
+        <nav class="navbar navbar-inverse" style="background-color:#2B4888">
+  <div class="container-fluid">    
+    <ul class="nav navbar-nav">
+      
+      <li><a href="https://oag.dc.gov/child-support-services" target="_blank">CSSD Home</a></li>
+      <li><a href="https://oag.dc.gov/child-support-services/services" target="_blank">Services</a></li>
+      <li><a href="https://oag.dc.gov/child-support-services/receiving-support" target="_blank">Receiving Support</a></li>
+      <li><a href="https://oag.dc.gov/child-support-services/paying-support" target="_blank">Paying Support</a></li>
+      <li><a href="https://oag.dc.gov/child-support-services/employers" target="_blank">Employers</a></li>
+      <li><a href="https://oag.dc.gov/child-support-services/resources" target="_blank">Resources</a></li>
+      <li><a href="https://oag.dc.gov/child-support-services/about-cssd" target="_blank">About CSSD</a></li>
+     
+    </ul>
+  </div>
+</nav>
+	</header>
+</ruiheader>
+
+     <div id="main-wrapper" class="clearfix">
+                        <div id="main" class="clearfix">
+                          
+                                        <div id="block-views-agency-information-block" class="block block-views">
+                                            <div class="container drop-shadow">
+                                                
+
+    <script type="text/javascript">
+        var imgDir="../images/datepicker/"
+     
+    </script>
+
+    <form name="aspnetForm" method="post" action="./reviewso.aspx" id="aspnetForm">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="">
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="">
+<input type="hidden" name="__LASTFOCUS" id="__LASTFOCUS" value="">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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LDM3Mi4wMGRkAgsPZBYGAgEPZBYCAgEPZBYCZg8PFgIfCQUJJDMsODQyLjUyZGQCAg9kFgICAQ9kFgJmDw8WAh8JBQkkNSw1MjkuNDhkZAIDD2QWAgIBD2QWAmYPDxYCHwkFCSQ5LDM3Mi4wMGRkAgwPZBYGAgEPZBYCAgEPZBYCZg8PFgIfCQUFJDAuMDBkZAICD2QWAgIBD2QWAmYPDxYCHwkFBSQwLjAwZGQCAw9kFgICAQ9kFgJmDw8WAh8JBQUkMC4wMGRkAg0PZBYGAgEPZBYCAgEPZBYCZg8PFgIfCQUFJDAuMDBkZAICD2QWAgIBD2QWAmYPDxYCHwkFBSQwLjAwZGQCAw9kFgICAQ9kFgJmDw8WAh8JBQUkMC4wMGRkAg4PZBYGAgEPZBYCAgEPZBYCZg8PFgIfCQUFJDAuMDBkZAICD2QWAgIBD2QWAmYPDxYCHwkFBSQwLjAwZGQCAw9kFgICAQ9kFgJmDw8WAh8JBQUkMC4wMGRkAg8PZBYGAgEPZBYCAgEPZBYCZg8PFgIfCQUFJDAuMDBkZAICD2QWAgIBD2QWAmYPDxYCHwkFBSQwLjAwZGQCAw9kFgQCAQ9kFgJmDw8WAh8JBQUkMC4wMGRkAgMPDxYCHwsFB21mQUVJbWdkZAIQD2QWAgIBD2QWAgIBD2QWAmYPDxYCHwkFBSQwLjAwZGQCEQ9kFgICAQ9kFgICAQ9kFgJmDw8WAh8JBQkkMyw4NDIuNTJkZAISD2QWAgIBD2QWAgIBD2QWAmYPDxYCHwkFCiQyMCw4MTUuMDBkZAITD2QWAgIBD2QWAgIBD2QWAmYPDxYCHwkFByQxODUuMDBkZAIUD2QWAgIBD2QWAgIBD2QWAmYPDxYCHwkFDDxiPiQwLjAwPC9iPmRkAgEPZBYCAgEPZBYEZg9kFgJmD2QWAmYPD2QWAh4Hb25jbGljawVXcmV0dXJuIHByaW50Rk4oKTtpZiAodHlwZW9mKFBhZ2VfQ2xpZW50VmFsaWRhdGUpID09ICdmdW5jdGlvbicpIFBhZ2VfQ2xpZW50VmFsaWRhdGUoKTsgZAICD2QWAmYPZBYCZg8PZBYCHwwFWnJldHVybiBjb25maXJtTmV3KCk7aWYgKHR5cGVvZihQYWdlX0NsaWVudFZhbGlkYXRlKSA9PSAnZnVuY3Rpb24nKSBQYWdlX0NsaWVudFZhbGlkYXRlKCk7IGQYAQUeX19Db250cm9sc1JlcXVpcmVQb3N0QmFja0tleV9fFgUFHF9jdGwwOk1haW5Db250ZW50Om5vQ2hpbGRJbWcFGV9jdGwwOk1haW5Db250ZW50OmRlbW9JbWcFGF9jdGwwOk1haW5Db250ZW50Om1HSUltZwUYX2N0bDA6TWFpbkNvbnRlbnQ6ZkdJSW1nBRlfY3RsMDpNYWluQ29udGVudDptZkFFSW1nWDbzRsmYWv7lENCvDiCxB6ahZKqsf/P/30r8xe+3uzI=">
+
+<script type="text/javascript">
+<!--
+var theForm = document.forms['aspnetForm'];
+if (!theForm) {
+    theForm = document.aspnetForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+// -->
+</script>
+
+
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="BB1093BB">
+<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEdAAykOacU+qZA7SF13cbv6P6YaVPkTFiXXLMUFJ7W3wxFDVh6h054wuB/athcwGnIIMhnmXUj/y8N7ZrqEqNzLa2kJWm7Ft8gOj4ptSE1Ez70a90Jvn37myJ4+Y5WeWtjxHqe3o74Oik53sZxtNRxWWsB1EsL/u1elgH972Al5TS0DOzPIUsRObumREaF8hnnVs8ZTeeFXKVEm86YnFYujjpkYQBthMt7AOEAabAGiS9srpiXxQ42WV6d2SxRY6tHbUd/oMuQam0rJKka1L3wqLv/En3PNP2iaH1CKdC6OaNfeA==">
+    <!--
+        <table width="800"  visible="false" >
+            <tr>
+                <td valign="middle" align="left" style="height: 21px;display:none" >
+                    <span id="_ctl0_MainContent_Label1" class="title">Child Support Guideline Calculator</span>
+                </td>
+            </tr>
+        </table>
+ -->
+    <table width="80%" style="height: 20px">
+        <tbody><tr>
+            <td valign="middle" align="left">
+                <span id="_ctl0_MainContent_Label2" class="title_1">Child Support Sole Custody Guideline</span>
+            </td>
+            <td>
+                <table id="_ctl0_MainContent_tblProgress" class="border1" cellspacing="0" cellpadding="0" border="0" style="height:20px;width:200px;border-collapse:collapse;">
+	<tbody><tr>
+		<td title="Determine Custodian Information" class="borderR_1" align="center" valign="middle" style="color:White;background-color:Green;width:40px;">20%</td><td title="Calculate the Mother's Adjusted Gross Income" class="borderR_1" align="center" valign="middle" style="color:White;background-color:Green;width:40px;">40%</td><td title="Calculate the Father's Adjusted Gross Income" class="borderR_1" align="center" valign="middle" style="color:White;background-color:Green;width:40px;">60%</td><td title="Calculate the Credit for Additional Costs" class="borderR_1" align="center" valign="middle" style="color:White;background-color:Green;width:40px;">80%</td><td title="Demographics" class="borderR_2" align="center" valign="middle" style="color:White;background-color:Green;width:40px;">100%</td>
+	</tr>
+</tbody></table>
+            </td>
+        </tr>
+    </tbody></table>
+    <table style="width: 800px; height: 75px">
+        <tbody><tr>
+            <td>
+                <table id="_ctl0_MainContent_tblHeader" class="border1" style="width: 540px">
+	<tbody><tr class="stdtextSmall">
+		<td width="150">
+                            <strong>Parent A:</strong>
+                        </td>
+		<td width="200">
+                            <span id="_ctl0_MainContent_motherName_C" class="stdtext">Parent A</span>
+                        </td>
+		<td width="10">
+                            &nbsp;&nbsp;
+                        </td>
+		<td width="100">
+                            <strong>Parent B:</strong>
+                        </td>
+		<td width="190">
+                            <span id="_ctl0_MainContent_fatherName_C" class="stdtext">Parent B</span>
+                        </td>
+	</tr>
+	<tr class="stdtextSmall">
+		<td>
+                            <strong>Docket #:</strong>
+                        </td>
+		<td>
+                            <span id="_ctl0_MainContent_docketNo_C" class="stdtext"></span>
+                        </td>
+		<td>
+                            &nbsp;&nbsp;
+                        </td>
+		<td>
+                            <strong>IV-D #:</strong>
+                        </td>
+		<td>
+                            <span id="_ctl0_MainContent_ivdNo_C" class="stdtext"></span>
+                        </td>
+	</tr>
+	<tr id="_ctl0_MainContent_sole_row" class="stdtextSmall">
+		<td>
+                            <strong>Custodial Parent:</strong>
+                        </td>
+		<td>
+                            <span id="_ctl0_MainContent_custodialParent_C" class="stdtext">Parent B</span>
+                        </td>
+	</tr>
+	<tr class="stdtextSmall">
+		<td>
+                            <strong>Guideline date:</strong>
+                        </td>
+		<td>
+                            <span id="_ctl0_MainContent_guidelineDt_C" class="stdtext">November 15, 2026</span> <input type="image" name="_ctl0:MainContent:noChildImg" id="_ctl0_MainContent_noChildImg" title="Update Demographics Information" src="../images/edit_bravo.gif" alt="Update Demographics Information" align="absmiddle" style="border-width:0px;">
+                        </td>
+		<td>
+                            &nbsp;&nbsp;
+                        </td>
+		<td>
+                            <strong>Prepared by:</strong>&nbsp;
+                        </td>
+		<td>
+                            <span id="_ctl0_MainContent_reviewerName_C" class="stdtext"> </span>
+                            <input type="image" name="_ctl0:MainContent:demoImg" id="_ctl0_MainContent_demoImg" title="Update Demographics Information" src="../images/edit_bravo.gif" alt="Update Demographics Information" align="absmiddle" style="border-width:0px;">
+                        </td>
+	</tr>
+	<tr class="stdtextSmall">
+		<td width="150">
+                            <strong># of minor Children:</strong>
+                        </td>
+		<td width="150">
+                            <span id="_ctl0_MainContent_noMinorChildren_C" class="stdtext">1</span>
+                           
+                        </td>
+	</tr>
+	<tr class="stdtextSmall">
+		<td width="150">
+                            <strong>Comments:</strong>
+                        </td>
+		<td colspan="3">
+                            <span id="_ctl0_MainContent_glComments_C" class="stdtext"></span>
+                            </td>
+	</tr>
+</tbody></table>
+
+            </td>
+            <td style="display: none">
+                <table id="_ctl0_MainContent_tblSize" width="200" style="vertical-align: middle">
+	<tbody><tr>
+		<td>
+                            <label class="subtitle">
+                                Not clear?
+                            </label>
+                            <br>
+                            <label class="stdtextSmall">
+                                Change Text Size:</label>&nbsp;<select name="_ctl0:MainContent:textSize" onchange="javascript:setTimeout('__doPostBack(\'_ctl0$MainContent$textSize\',\'\')', 0)" language="javascript" id="_ctl0_MainContent_textSize" class="stdtextSmall">
+			<option selected="selected" value=""></option>
+			<option value="p1">13</option>
+			<option value="p2">14</option>
+
+		</select>
+                            <br>
+                            <br>
+                        </td>
+	</tr>
+</tbody></table>
+
+            </td>
+        </tr>
+    </tbody></table>
+    <table id="_ctl0_MainContent_tblDetails" style="width: 790px; height: 400px" cellpadding="1" cellspacing="1">
+	<tbody><tr>
+		<td>
+                <table id="_ctl0_MainContent_tblMain" class="border1" style="width: 700px; height: 400px" cellpadding="1" cellspacing="1">
+			<tbody><tr class="stdtextHB" style="background-color: #83a0c8">
+				<td class="border2" align="center" width="550" height="33">
+                            Description
+                        </td>
+				<td id="_ctl0_MainContent_motherLbl" class="border2" width="80" height="33">
+                            <span id="_ctl0_MainContent_motherNamelbl_C" class="stdtext">Parent A</span>
+                        </td>
+				<td id="_ctl0_MainContent_fatherLbl" class="border2" width="80" height="33">
+                            <span id="_ctl0_MainContent_fatherNameLbl_C" class="stdtext">Parent B</span>
+                        </td>
+				<td class="border2" align="center" width="72" height="33">
+                            Combined
+                        </td>
+			</tr>
+			<tr class="stdtextSmall">
+				<td class="border2">
+                            1. Gross Income
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_mGI_C" class="stdtext">$15,000.00</span>
+
+                            <input type="image" name="_ctl0:MainContent:mGIImg" id="_ctl0_MainContent_mGIImg" title="Update Parent A Adjusted Gross Income" src="../images/edit_bravo.gif" alt="Update Parent A Adjusted Gross Income" align="absmiddle" style="border-width:0px;">
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_fGI_C" class="stdtext">$30,000.00</span>
+
+                            <input type="image" name="_ctl0:MainContent:fGIImg" id="_ctl0_MainContent_fGIImg" title="Update Parent B Adjusted Gross Income" src="../images/edit_bravo.gif" alt="Update Parent B Adjusted Gross Income" align="absmiddle" style="border-width:0px;">
+                        </td>
+				<td class="border2">
+                            &nbsp;
+                        </td>
+			</tr>
+			<tr class="stdtextSmall" style="background-color: #e1ecf2">
+				<td class="border2">
+                            &nbsp; &nbsp;&nbsp; a. Minus 1/2 Self-employment taxes actually 
+                             paid
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_mSETotal_C" class="stdtext">$0.00</span>
+
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_fSETotal_C" class="stdtext">$0.00</span>
+
+                        </td>
+				<td class="border2">
+                            &nbsp;
+                        </td>
+			</tr>
+			<tr class="stdtextSmall">
+				<td class="border2">
+                            &nbsp; &nbsp;&nbsp; b. Plus or Minus alimony actually paid or 
+                             received
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_mAlimony_C" class="stdtext">$0.00</span>
+
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_fAlimony_C" class="stdtext">$0.00</span>
+
+                        </td>
+				<td class="border2">
+                            &nbsp;
+                        </td>
+			</tr>
+			<tr class="stdtextSmall" style="background-color: #e1ecf2">
+				<td class="border2">
+                            &nbsp; &nbsp;&nbsp; c. Minus child support orders actually paid
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_mPayorCSOA_C" class="stdtext">$0.00</span>
+
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_fPayorCSOA_C" class="stdtext">$0.00</span>
+
+                        </td>
+				<td class="border2">
+                            &nbsp;
+                        </td>
+			</tr>
+			<tr class="stdtextSmall">
+				<td class="border2">
+                            &nbsp; &nbsp;&nbsp; d. Plus SSDI derivative benefits
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_mSSDIA_C" class="stdtext">$6,000.00</span>
+
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_fSSDIA_C" class="stdtext">$0.00</span>
+
+                        </td>
+				<td class="border2">
+                            &nbsp;
+                        </td>
+			</tr>
+			<tr class="stdtextSmall" style="background-color: #e1ecf2">
+				<td class="border2">
+                            &nbsp; &nbsp;&nbsp; e. Adjustment for additional children living in the<br>
+                             &nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;home
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_mLDSTotal_C" class="stdtext">$0.00</span>
+
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_fLDSTotal_C" class="stdtext">$0.00</span>
+
+                        </td>
+				<td class="border2">
+                            &nbsp;
+                        </td>
+			</tr>
+			<tr class="stdtextSmall">
+				<td class="border2">
+                            &nbsp; &nbsp;&nbsp; f. Number of additional children living in the
+                            home
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_mLDSN_C" class="stdtext"></span>
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_fLDSN_C" class="stdtext"></span>
+                        </td>
+				<td class="border2">
+                            &nbsp;
+                        </td>
+			</tr>
+			<tr class="stdtextSmall" style="background-color: #e1ecf2">
+				<td class="border2">
+                            2. Adjusted Gross Income
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_mAGI_C" class="stdtext">$21,000.00</span>
+
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_fAGI_C" class="stdtext">$30,000.00</span>
+
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_combAGI_C" class="stdtext">$51,000.00</span>
+
+                        </td>
+			</tr>
+			<tr class="stdtextSmall">
+				<td class="border2">
+                            3. Percentage Share of Adjusted Gross Income
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_mShareOfAGI_C" class="stdtext">41%</span>
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_fShareOfAGI_C" class="stdtext">59%</span>
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_combShareOfAGI_C" class="stdtext">100%</span>
+                        </td>
+			</tr>
+			<tr class="stdtextSmall" style="background-color: #e1ecf2">
+				<td class="border2">
+                            4. Basic Obligation
+                        </td>
+				<td class="border2">
+                            &nbsp;
+                        </td>
+				<td class="border2">
+                            &nbsp;
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_basicObligation_C" class="stdtext">$9,372.00</span>
+
+                        </td>
+			</tr>
+			<tr class="stdtextSmall">
+				<td class="border2">
+                            5. Each Parent's Share of the Basic Child Support<br>
+                            &nbsp;&nbsp;&nbsp; Obligation
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_mObligation_C" class="stdtext">$3,842.52</span>
+
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_fObligation_C" class="stdtext">$5,529.48</span>
+
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_basicObligation2_C" class="stdtext">$9,372.00</span>
+                        </td>
+			</tr>
+			<tr class="stdtextSmall" style="background-color: #e1ecf2">
+				<td class="border2">
+                            6. Adjustment for Additional Expenses<br>
+                            &nbsp; &nbsp;&nbsp; a. Children's portion of health insurance<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; premium actually paid
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_CHIA1_C" class="stdtext">$0.00</span>
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_CHIA2_C" class="stdtext">$0.00</span>
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_combCHIA_C" class="stdtext">$0.00</span>
+                        </td>
+			</tr>
+			<tr class="stdtextSmall">
+				<td class="border2">
+                            &nbsp; &nbsp;&nbsp; b. Extraordinary medical expenses actually paid
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_CME1_C" class="stdtext">$0.00</span>
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_CME2_C" class="stdtext">$0.00</span>
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_combCME_C" class="stdtext">$0.00</span>
+                        </td>
+			</tr>
+			<tr class="stdtextSmall" style="background-color: #e1ecf2">
+				<td class="border2">
+                            &nbsp; &nbsp;&nbsp; c. Reasonable Child care expenses due to<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; employment or education actually
+                            paid
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_CCC1_C" class="stdtext">$0.00</span>
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_CCC2_C" class="stdtext">$0.00</span>
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_combCCC_C" class="stdtext">$0.00</span>
+                        </td>
+			</tr>
+			<tr class="stdtextSmall">
+				<td class="border2">
+                            &nbsp; &nbsp;&nbsp; d. Total Adjustments
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_TotalAC1_C" class="stdtext">$0.00</span>
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_TotalAC2_C" class="stdtext">$0.00</span>
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_combTotalAC_C" class="stdtext">$0.00</span>
+                            <input type="image" name="_ctl0:MainContent:mfAEImg" id="_ctl0_MainContent_mfAEImg" title="Update Custodian/Non Custodial Parent Additional Expenses" src="../images/edit_bravo.gif" alt="Update Custodian/Non Custodial Parent Additional Expenses" align="absmiddle" style="border-width:0px;">
+                        </td>
+			</tr>
+			<tr class="stdtextSmall" style="background-color: #e1ecf2">
+				<td class="border2">
+                            7. Parent with Legal Duty to Pay Support's Share
+                            <br>
+                            &nbsp;&nbsp;of Additional Expenses
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_mShareOfAC_C" class="stdtext">$0.00</span>
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_fShareOfAC_C" class="stdtext"></span>
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_combShareOfAC_C" class="stdtext"></span>
+                        </td>
+			</tr>
+			<tr class="stdtextSmall">
+				<td class="border2">
+                            8. Parent with Legal Duty to Pay Support's Share
+                            <br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;of Child Support Obligation
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_mLDP_C" class="stdtext">$3,842.52</span>
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_fLDP_C" class="stdtext"></span>
+                        </td>
+				<td class="border2">
+                            &nbsp;
+                        </td>
+			</tr>
+			<tr class="stdtextSmall" style="background-color: #e1ecf2">
+				<td class="border2">
+                            9. Low Income Adjustment for Parent with Legal<br>
+                            &nbsp;&nbsp;&nbsp; Duty to Pay Support<br>
+                            &nbsp; &nbsp;&nbsp; a. Self-support reserve
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_mSelfSupportReserve_C" class="stdtext">$20,815.00</span>
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_fSelfSupportReserve_C" class="stdtext"></span>
+                        </td>
+				<td class="border2">
+                            &nbsp;
+                        </td>
+			</tr>
+			<tr class="stdtextSmall">
+				<td class="border2">
+                            &nbsp; &nbsp;&nbsp; b. Paying parent's income available for support
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_mIncomeAvail4Support_C" class="stdtext">$185.00</span>
+                        </td>
+				<td class="border2">
+                            <span id="_ctl0_MainContent_fIncomeAvail4Support_C" class="stdtext"></span>
+                        </td>
+				<td class="border2">
+                            &nbsp;
+                        </td>
+			</tr>
+			<tr class="stdtextSmall" style="background-color: #e1ecf2">
+				<td class="borderR">
+                            10. Adjusted Presumptive Child Support Obligation
+                            <br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Per Month
+                        </td>
+				<td class="borderR">
+                            <span id="_ctl0_MainContent_mAdjPCSO_C" class="stdtext"><b>$0.00</b></span>
+                        </td>
+				<td class="borderR">
+                            <span id="_ctl0_MainContent_fAdjPCSO_C" class="stdtext"></span>
+                        </td>
+				<td class="borderR">
+                            &nbsp;
+                        </td>
+			</tr>
+		</tbody></table>
+		
+            </td>
+		<td valign="middle">
+                <table id="_ctl0_MainContent_tblButtons" class="border1" border="0" style="height:21px;width:175px;">
+			<tbody><tr id="_ctl0_MainContent_TableRow1" align="center" valign="middle">
+				<td id="_ctl0_MainContent_TableCell1"><input type="submit" name="_ctl0:MainContent:PrintBtn" value="Print Guideline" onclick="return printFN();return printFN();if (typeof(Page_ClientValidate) == 'function') Page_ClientValidate(); ;" language="javascript" id="_ctl0_MainContent_PrintBtn" accesskey="P" title="Print Sole Custody Guideline" class="button" style="width:150px;"></td>
+			</tr><tr id="_ctl0_MainContent_TableRow3" align="center" valign="middle">
+				<td id="_ctl0_MainContent_TableCell3"><input type="submit" name="_ctl0:MainContent:export2ExcelBtn" value="Export to Excel" id="_ctl0_MainContent_export2ExcelBtn" accesskey="E" title="Export to Excel" class="button" style="width:150px;"></td>
+			</tr><tr id="_ctl0_MainContent_TableRow2" align="center" valign="middle">
+				<td id="_ctl0_MainContent_TableCell2"><input type="submit" name="_ctl0:MainContent:StartOverBtn" value="Start a New Guideline" onclick="return confirmNew();return confirmNew();if (typeof(Page_ClientValidate) == 'function') Page_ClientValidate(); ;" language="javascript" id="_ctl0_MainContent_StartOverBtn" accesskey="S" title="Start a New guideline" class="button" style="width:150px;"></td>
+			</tr>
+		</tbody></table>
+                <br>
+                <br>
+                <br>
+                <br>
+                <br>
+                <br>
+                <br>
+                <br>
+                <br>
+                <br>
+                <br>
+                <br>
+            </td>
+	</tr>
+</tbody></table>
+
+    
+    
+    </form>
+
+    <script language="javascript" type="text/javascript">
+        history.forward()
+    </script>
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                          
+
+<ruifooter>
+	<div id="dcrui-footer-wrapper" class="zone-wrapper dcrui-footer-wrapper clearfix">  
+		<div id="zone-postscript" class="zone zone-postscript clearfix container-12">
+			<div id="resource-icon-section">
+				<a alt="Twitter" href="https://dc.gov/twitter" title="Twitter">
+					<div title="Twitter" class="resource-content-block twitter-resource-icon">
+						<div class="resource-icon-text"> Twitter</div>
+					</div></a>
+				<a title="Facebook" href="https://dc.gov/facebook" alt="Facebook">
+					<div title="Facebook" class="resource-content-block facebook-resource-icon">
+						<div class="resource-icon-text"> Facebook</div>
+					</div></a>
+				<a alt="Mobile" href="https://octo.dc.gov/mobile-apps" title="Mobile">
+					<div title="Mobile" class="resource-content-block mobile-resource-icon">
+						<div class="resource-icon-text"> Mobile</div>
+					</div></a>
+				<a alt="Maps" href="https://dc.gov/maps" title="Maps">
+					<div title="Maps" class="resource-content-block maps-resource-icon">
+						<div class="resource-icon-text"> Maps</div>
+					</div>
+				</a>
+				<a alt="Webcasts" href="https://dc.gov/webcasts" title="Webcasts">
+					<div title="Webcasts" class="resource-content-block webcasts-resource-icon">
+						<div class="resource-icon-text"> Webcasts</div>
+					</div>
+				</a>
+				<a alt="RSS" href="https://dc.gov/rss" title="RSS">
+					<div title="RSS" class="resource-content-block rss-resource-icon">
+						<div class="resource-icon-text"> RSS</div>
+					</div></a>
+				<a alt="Data" href="https://octo.dc.gov/external-link/data-catalog" title="Data">
+					<div title="Data" class="resource-content-block data-resource-icon">
+						<div class="resource-icon-text"> Data</div>
+					</div></a>
+				<a alt="Subscribe" href="https://dc.gov/subscribe" title="Subscribe">
+					<div title="Subscribe" class="resource-content-block subscribe-resource-icon">
+						<div class="resource-icon-text"> Subscribe</div>
+					</div></a>
+			</div>
+				<h4 class="more-link"><a class="more-links" href="https://dc.gov/district-resources">More Resources</a></h4>
+		</div>
+	</div>
+
+	<footer id="dcrui-section-footer" class="section dcrui-section-footer">
+		<div id="zone-prefooter-wrapper" class="zone-wrapper zone-prefooter-wrapper clearfix"></div>
+		<div id="zone-footer-wrapper" class="zone-wrapper zone-footer-wrapper clearfix">  
+			<div id="zone-footer" class="zone zone-footer clearfix container-12">
+				<div class="dcFooter">
+					<div class="dcBar">
+						<div class="dcFooterListLower" id="resources-link">
+							<ul>
+								<li class="dcFirstChild"><a title="Resources" href="http://dc.gov/district-resources">Resources</a></li>
+							</ul>
+						</div>
+						<div class="dcFooterList">
+							<div class="footer-icon"><img title="District News" alt="District News" src="../Images/map_icon_footer.png"></div>
+							<div class="dcFooterLabel">District News</div>
+								<ul id="list">
+									<li><a title="Citywide News" href="http://newsroom.dc.gov">Citywide News</a></li>
+									<li><a title="Citywide Calendar" href="http://calendar.dc.gov">Citywide Calendar</a></li>
+									<li><a target="_blank" class="ext" title="Subscribe to Emails" href="https://service.govdelivery.com/service/user.html?code=DCWASH">Subscribe to Receive Emails</a></li>
+									<li><a title="Subscribe to Text Alerts" href="https://textalert.ema.dc.gov/index.php?CCheck=1">Subscribe to Text Alerts</a></li>
+									<li><a target="_blank" class="ext" title="Subscribe to Newsletters" href="https://public.govdelivery.com/accounts/DCWASH/subscriber/new?">Subscribe to Newsletters</a></li>
+									<li><a title="Government Closures" href="http://app.dc.gov/closures/index.asp">Government Closures</a></li>
+								</ul>
+						</div>
+						<div class="dcFooterList">
+							<div class="footer-icon"><img title="District Initiatives" alt="District Initiatives" src="../Images/infoCenter_icon_footer.png"></div>
+							<div class="dcFooterLabel">District Initiatives</div>
+								<ul id="list2">
+									<li><a title="Green DC" href="http://green.dc.gov">Green DC</a></li>
+									<li><a title="Grade DC" href="http://grade.dc.gov">Grade DC</a></li>
+									<li><a title="Age-Friendly DC" href="http://agefriendly.dc.gov">Age-Friendly DC</a></li>
+									<li><a title="Sustainable DC" href="http://sustainable.dc.gov">Sustainable DC</a></li>
+									<li><a title="Connect DC" href="http://connect.dc.gov">Connect DC</a></li>
+									<li><a title="Great Streets" href="http://greatstreets.dc.gov">Great Streets</a></li>
+									<li><a title="72hours Emergency Planning" href="http://72hours.dc.gov/">72hours Emergency Planning</a></li>
+								</ul>
+						</div>
+						<div class="dcFooterList">
+							<div class="footer-icon"><img title="About DC" alt="About DC" src="../Images/community_icon_footer.png"></div>
+							<div class="dcFooterLabel">About DC</div>
+								<ul id="list3">
+									<li><a title="Open DC" href="http://open.dc.gov">Open DC</a></li>
+									<li><a title="Statehood " href="http://statehood.dc.gov">Statehood</a></li>
+									<li><a title="Budget" href="http://budget.dc.gov/">Budget</a></li>
+									<li><a title="Emancipation" href="http://emancipation.dc.gov">Emancipation</a></li>
+									<li><a title="Consumer Protection" href="http://consumer.dc.gov">Consumer Protection</a></li>
+									<li><a title="Contracts" href="http://dc.gov/contracts">Contracts</a></li>
+									<li><a title="Property Quest" href="http://propertyquest.dc.gov">Property Quest</a></li>
+									<li><a title="Track DC" href="http://track.dc.gov">Track DC</a></li>
+								</ul>
+						</div>
+						<div class="dcFooterList">
+							<div class="footer-icon"><img title="Contact Us" alt="Contact Us" src="../Images/contact_footer_icon.png"></div>
+							<div class="dcFooterLabel">Contact Us</div>
+								<ul id="list5">
+									<li><a title="Agency Directory" href="http://directory.dc.gov">Agency Directory</a></li>
+									<li><a title="Call 311" href="http://311.dc.gov/">Call 311</a></li>
+									<li><a title="Contact the Mayor" href="http://app.dc.gov/apps/about.asp?page=atd&amp;type=dsf&amp;referrer=[$DSF_SERVER_NAME$]&amp;agency_id=1075">Contact the Mayor</a></li>
+									<li><a title="Contact Agency Directors" href="http://dc.gov/page/contact-agency-directors">Contact Agency Directors</a></li>
+									<li><a title="Make FOIA Requests" href="http://foia.dc.gov">FOIA Requests</a></li>
+									<li><a title="Send Feedback" href="http://feedback.dc.gov">Send Feedback</a></li>
+									<li><a title="Service Request Center" href="http://311.dc.gov/">Service Request Center</a></li>
+								</ul>
+						</div>
+					</div>
+				</div>			
+			</div>
+		</div>
+
+		<div id="dcrui-second-footer-wrapper" class="zone-wrapper dcrui-second-footer-wrapper">  
+			<div id="zone-second-footer" class="zone zone-second-footer">
+				<div class="dcFooter">
+					<div class="dcBar">
+						<div class="dcFooterListLower">
+							<ul>
+								<li class="dcFirstChild"><a title="Accessibility" href="http://dc.gov/page/dcgov-accessibility-policy">Accessibility</a></li>
+							 	<li><a title="Privacy and Security" href="http://dc.gov/page/privacy-and-security">Privacy and Security</a></li>
+							 	<li><a title="Terms and Conditions" href="http://dc.gov/page/terms-and-conditions-use">Terms and Conditions</a></li>
+								<li><a href="http://dc.gov/page/about-district-government-website" title="About DC.Gov">About DC.Gov</a></li>
+								<li class="last"></li>
+							</ul>
+						</div>
+					</div>
+				</div>			 
+			</div>
+	<script>
+	    (function (i, s, o, g, r, a, m) {
+	        i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+	            (i[r].q = i[r].q || []).push(arguments)
+	        }, i[r].l = 1 * new Date(); a = s.createElement(o),
+            m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+	    })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+	    ga('create', 'UA-2638726-1', 'auto');
+	    ga('send', 'pageview');
+
+</script>
+
+		</div>
+	</footer>
+</ruifooter>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;40173a06e921460ebb3fe70b55ba3d2f&quot;,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+
+
+</body></html>

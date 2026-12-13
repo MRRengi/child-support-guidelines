@@ -1,0 +1,213 @@
+%PDF-1.7%âãÏÓ
+1 0 obj
+<</Extensions<</ADBE<</BaseVersion/1.7/ExtensionLevel 11>>>>/Lang 9 0 R/Metadata 2 0 R/Pages 3 0 R/Type/Catalog/ViewerPreferences<</DisplayDocTitle 10 0 R>>>>
+endobj
+2 0 obj
+<</Length 9822/Subtype/XML/Type/Metadata>>stream
+<?xpacket begin="ï»¿" id="W5M0MpCehiHzreSzNTczkc9d"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Adobe XMP Core 6.2.6">
+   <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+      <rdf:Description rdf:about=""
+            xmlns:xmp="http://ns.adobe.com/xap/1.0/"
+            xmlns:pdf="http://ns.adobe.com/pdf/1.3/"
+            xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/"
+            xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/"
+            xmlns:dc="http://purl.org/dc/elements/1.1/"
+            xmlns:desc="http://ns.adobe.com/xfa/promoted-desc/"
+            xmlns:lcd="http://ns.adobe.com/livecycle/designer/">
+         <xmp:MetadataDate>2026-11-12T00:46:05-07:00</xmp:MetadataDate>
+         <xmp:CreatorTool>Designer 6.5</xmp:CreatorTool>
+         <xmp:ModifyDate>2026-11-12T00:46:05-07:00</xmp:ModifyDate>
+         <xmp:CreateDate>2026-11-12T00:46:04-07:00</xmp:CreateDate>
+         <pdf:Producer>Adobe Experience Manager forms output</pdf:Producer>
+         <xmpMM:DocumentID>uuid:62ce416c-16b8-47d0-9442-77b07b484e48</xmpMM:DocumentID>
+         <xmpMM:InstanceID>uuid:8ac93dfc-99a2-2b58-722a-4d91877351f6</xmpMM:InstanceID>
+         <pdfuaid:part>1</pdfuaid:part>
+         <dc:format>application/pdf</dc:format>
+         <dc:date>
+            <rdf:Seq>
+               <rdf:li>
+                  <rdf:Description>
+                     <rdf:value>12/13/2016</rdf:value>
+                     <dc:element-refinement>dc:created</dc:element-refinement>
+                  </rdf:Description>
+               </rdf:li>
+            </rdf:Seq>
+         </dc:date>
+         <dc:description>
+            <rdf:Alt>
+               <rdf:li xml:lang="x-default">This document uses ORSIS Guideline calculations to determine the parents' base child support awards. This is part of the guideline driver (GDLN). </rdf:li>
+            </rdf:Alt>
+         </dc:description>
+         <dc:title>
+            <rdf:Alt>
+               <rdf:li xml:lang="x-default">Worksheet: Sole Custody/Paternity</rdf:li>
+            </rdf:Alt>
+         </dc:title>
+         <desc:version>
+            <rdf:Description>
+               <rdf:value>6.2.0.20160331.1.924316.921890</rdf:value>
+               <desc:ref>/template/subform[1]</desc:ref>
+            </rdf:Description>
+         </desc:version>
+         <desc:contact>
+            <rdf:Description>
+               <rdf:value>Liesa Stockdale</rdf:value>
+               <desc:ref>/template/subform[1]</desc:ref>
+            </rdf:Description>
+         </desc:contact>
+         <desc:department>
+            <rdf:Description>
+               <rdf:value>CIC/CSS</rdf:value>
+               <desc:ref>/template/subform[1]</desc:ref>
+            </rdf:Description>
+         </desc:department>
+         <lcd:fragmentCatalog>
+            <rdf:Seq>
+               <rdf:li>
+                  <rdf:Description>
+                     <dc:identifier>$template.FORM.subBody.frgGlHeader</dc:identifier>
+                     <lcd:fragmentRole>Subform</lcd:fragmentRole>
+                     <dc:title>
+                        <rdf:Alt>
+                           <rdf:li xml:lang="x-default">frgGlHeader</rdf:li>
+                        </rdf:Alt>
+                     </dc:title>
+                     <dc:description>
+                        <rdf:Alt>
+                           <rdf:li xml:lang="x-default"/>
+                        </rdf:Alt>
+                     </dc:description>
+                  </rdf:Description>
+               </rdf:li>
+               <rdf:li>
+                  <rdf:Description>
+                     <dc:identifier>$template.FORM.subBody.subCourtCaption.frgParties</dc:identifier>
+                     <lcd:fragmentRole>Subform</lcd:fragmentRole>
+                     <dc:title>
+                        <rdf:Alt>
+                           <rdf:li xml:lang="x-default">frgParties</rdf:li>
+                        </rdf:Alt>
+                     </dc:title>
+                     <dc:description>
+                        <rdf:Alt>
+                           <rdf:li xml:lang="x-default"/>
+                        </rdf:Alt>
+                     </dc:description>
+                  </rdf:Description>
+               </rdf:li>
+               <rdf:li>
+                  <rdf:Description>
+                     <dc:identifier>$template.FORM.subBody.subCourtCaption.subCaptionTitle.frgTableCite</dc:identifier>
+                     <lcd:fragmentRole>Subform</lcd:fragmentRole>
+                     <dc:title>
+                        <rdf:Alt>
+                           <rdf:li xml:lang="x-default">frgTableCite</rdf:li>
+                        </rdf:Alt>
+                     </dc:title>
+                     <dc:description>
+                        <rdf:Alt>
+                           <rdf:li xml:lang="x-default"/>
+                        </rdf:Alt>
+                     </dc:description>
+                  </rdf:Description>
+               </rdf:li>
+               <rdf:li>
+                  <rdf:Description>
+                     <dc:identifier>$template.FORM.subBody.frgWebDisclaimer</dc:identifier>
+                     <lcd:fragmentRole>Subform</lcd:fragmentRole>
+                     <dc:title>
+                        <rdf:Alt>
+                           <rdf:li xml:lang="x-default">frgWebDisclaimer</rdf:li>
+                        </rdf:Alt>
+                     </dc:title>
+                     <dc:description>
+                        <rdf:Alt>
+                           <rdf:li xml:lang="x-default"/>
+                        </rdf:Alt>
+                     </dc:description>
+                  </rdf:Description>
+               </rdf:li>
+            </rdf:Seq>
+         </lcd:fragmentCatalog>
+      </rdf:Description>
+   </rdf:RDF>
+</x:xmpmeta>
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                           
+<?xpacket end="w"?>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+endstream
+endobj
+11 0 obj
+<</Filter/FlateDecode/Length 631>>stream
+H‰œSïoÓ0ı‰ÿá}õb'N“}mX3Ú´$.„²Ö]mSœlĞÿÛ+[÷‰Drrgßó½»{.\ıæ§‹
+.áøç8—«²­®e¯^ÕªZËVU3¨Êù	jSxœpÊáy$è†˜­ã^;Üg$"ı¿r
+çƒóVØêÒ¡úçXĞo&^,œĞn„ªp0t#±vhÄÂw1âíVÕ×rL¯ë©Àø0—F8F.¯«FÎ_‹ïÎÌÊ˜NŞ…˜ïmÿEó‘Ó>Æg2¤7õ–Õjâj»­U‹óZıh–R¶·çöL:^€%Ì"•›«RíÀ¨É•ñ»Û¢gòyæùwàËæ“Œ:(ê•Äd¹kªY¹Bïªiëùî!Æ‰ïshJ®gÁ&å¥C½ 3GéMSõG3ïz¡´k;w/mJÂGsY6õ¦Á¢V˜W‹…Tr3“'ö|ÇÜÖÑºÜöSŸíúzX¶Rµ;4²mWr-7ís°/ÁÈß3Ù4zø1—mc8·K‰u©TeªğåEcX¨Ôó¼‡œÙÚWºÛR—¡50‰°Bd8ÃÚ¸ˆutâ‡zëø4$nÀnwÃI¤%p¸şaHàÿP¡V˜w-åÑ3w…ZÊôo[ïªuúêäÑtu\=0Z
+œxü¦4b 7H‡}ÓÉdœôÆ™ˆÓ,é#Í ióqş¾$‰€6âI!ÒQ,Œ³á'‚¸'¦ñ—WÃ8ñh<ÍDaSĞÅñÙ]?ŠA<Úh¼M0Šû‰¾(OO8›öÓ^ëİq”fi!òX¤ô‘äÚ£­qFö½ø#À ‚´3
+endstream
+endobj
+14 0 obj
+<</Filter/FlateDecode/Length 2516>>stream
+H‰”—ëoÛ8À¿Èÿ0Àõ°)³©g¿,òèîfÑM²±‹bq>dKµ•E¯1òßßmYOÇœÊ93¿yĞ ÿ=ÿ:1 ƒØ°‡É§ç(	Šø5ºå	ÏâmTdñ
+²xò˜RÜfÛ´1â¸¬¶ñóvb[”8ÿO&³ÉŸ“›¹|a@ö21qƒÉ§¹ù?±~¾xò…'T¹”×§0ßN.MŸz¿\Ãõn—ñ×(„üŞ.£¨}Ô0}øÏÑkœGáÇùß“Kß”âá˜‡Õ³5øØúQ~Äoâ„¦:áåí&NB˜•»Ï
+øÎ³ù&ŠŠƒ\eÉ”905	•š~Ò2ÈŞ€šâ¬Ô>îæ÷œ§ç3¾pø±Ó¢)ÌxÁÓæ-WA·e^ğğ­aµ‰eÙ€&L*{
+^"|Å×@M_ücú1<
+.sˆK™ŒdŸa
+gdjÚ„:è]J<Oeqy¿†7^B!›(ÙÁ:N’8}^PlâÖ<Û^AÂùÄOÜ§y‘•«"æ©|·‹‹±³‰³ÇÀ6zÁk'ÁEq—ı~OÊbÅË¬ÈÉı”+ÍdñQ(Ò´[®GL—æ›ÒI³UÂŸÏ°âa¤"fvÜ·à€¨Çì0âí—ùäŸ‰ƒÎ6LÛ4©ØòÄ£á{XgÏpÃ‘Éùé~kÀÇ„Y~šÆ®å¢´UOcCrtHb™»¾\ä#Ù˜ü6Ç°‰c«”ıÅE$=Û(¤ˆ‡]Ei‘Ç6-b¡Yh­¹.“DÊ†§ëç/s0•³ê|m0‰iY‰B#<¦Q—¸¨xz”ìÒO»ô[´­¾ç2jÄô-qfª×·ÜÜ?|¹«â İ‰Ùoc8-dŸa8¨#,Ì"ôö\í˜Ú‰–IĞã¶çV¹Ğ$ÇŒ7‰S¥ñ—´ÀÂ'|ù/áÔ4(ÊÒ‚ï
+Ì• O]9=?¸]‚¾ßğmå
+MÀTAº–Èï>ÈÂ($Ú,¤‚Aıë7C?I;]<—0ÃT¦2aëºrÅÌL9Ã¢¾|1¦kTnVÙ6éHÛ÷eZCŸ1„šåÚ
+×&¾ï Å1ìÚ
+ôîáá­%¸‰cĞñ%­¶§£nc—²˜ˆ»uH³Éf£i;G–Ø)L‚JêIM4AHqñS/ÏsØò´Ø$o§+¾öÔµäÕR ¶¸hrÔ.=ıE*	£uœÆB© µÚ´n|­.¡qX˜tèöD¡2;¢Y‡Å¥ş9ÑÔ¬Š7Î,¬}OfcÁu”Ûáƒu3g©Ùn+–œˆ}Ú®|Ô4êmt†¤·òhTn&©£Xäë¢®å
+?ÑA[á·Ào—áÀÆËqãXj2¬[A#oHf KQ°*Ê A]‡—wR^@$¥S¡õ@_c­N«ÈÉi`äQÕ…ûI«œóÒp…e8g“6&ŞKÃZÊÃ0ı€•§‡¶*€ï¡m@õ qÕV£ÄõÉIâ,‡UóİÀ¨ÌS“®Şœl” ç²&`|™Ä/ªyã´R›pœÂ×8Åi¹Bî†Á«|ôğ(:Âcgƒ7&Şw¥£àUq|wš‡¸«vÃ®OLQçàLç¹ïÅÎò¶|_avb÷ø4¿|¸şú7Øò§Éu†3˜¤ÂÕ“ñ#~U}UPó”áÜ†’HÏâBÂg«vÀOºyÿ†}³ÖrQ,Õ©ş~ÒSÚæ3B¤ƒ]—¾QwäÏ×«Cß«w0îÕ>£ï“S‘Ç#èÈããYQ·]B}W–¼–Ë"Ã6%c™]^]]Éaœ†*Ê4P	V˜‹.$fmŒâõâ"ü‡",
+zŒò¯r*»—ƒ‘ÔrR°`Wf;G9ë0¬_¯~Â«@¥SvíAM[rÚAdÄZ}“ÑŒ
+#T!Œ%†BÛg†e“'å6mSUù³Š~Í¥İDaô™«G›f59­s†}¤k¼2Öão1÷¤Ô1o²}¥tdA/ÄÃ¦S9¨Â±ÏA¢˜¨mD+.g®P¨f4GXC7õ¾êîBüˆN¿_Ê,:4,&i¹]Š†¸nu5$ËµĞËôm`,¼M|ËÕ~…x
+¾ÁnygN)3ğT¿ÄÕ78¤5©½åÛ%n4?Zô)®XûpÃ{YY…E9¶um
+-.ªù±¦K”z2}ïé¾û@ûª³ ÔÙâBÜwÊ;¯?Án—àúş#öúÊ÷:İ•Ó†ª¡È9M@•sGÖÇ¼ì•™)J4ücºFåfdö‘ùCF!üÂß‘´®M|_•åfâ6îÑ›çcKzËºÎ5æû˜köP®aÙòœ®1¡#Õîî25ĞØÃÁ]ü#øµ¶€üPµñŞRlpP•ÕT±®ååòMÒÒ5ü<MäŒT‡ûüT¬°ØÙé¨x»ƒà	Ğ»Ìvˆë*/‹ı»k&©âvÖHb#¬_íĞHRm36‘ô‰É„™>±­#bg$ŒYÄ2åaNÒş(“"Ş!2ä–€GşÏnÎ%¢àñe §X_~òÊê"&+÷@©nÒnö®q”1äŞòûòõüó5ë^> y0şÕN£ ôÉa1Ækìe±¡¶êlìƒ,.]U1·†›ëÙ¸ıíşëÌ¾===>Ïáúûõóİg¸ÉâôB¾Ok•Åe¾øX»­8À[3j\njk-M5şJ7:?5ì¦VÑ†^áY÷âVŞopÁe5W´š'ÎÙQ{ôUX«SîñšÄKœ¤u^Uı¹Bù0îì‚7µ¢fç…ú%H’æ&Uu7×zŞ¢ ka¯ƒÜÑGû°§(K=İ¦X7ôïĞ«¡ïÕ;„¼Ş§B¹5/ŒÊuğlªGü£ˆ¦ÂpÜVÌ#Še×÷*š¿o8l1b"<§w£Ÿ›!i=ËÏä÷T49C)ıÆqíTş0²lsÃ‹®¦ÂŒ)%®¡$ı–u÷ê‚¨o{Á>ÈÔhœˆx Ş¾”8F$"7«kVoùèş,­ÀVæØ­ÓñOÃâØÖ˜«Fü…÷Æ“x§·M¬EÇŸpÿëËì
+Şx	¢Y„)òO\*sÈ£Õ¡7HE¶qX÷ğxÍ*ƒ…(Äq=”óú.ãrš¯³(Èu…Ïa¼Æ¥‹‹¢ZJ zL<ı4dZ¬ÀI‹ÀYaS[Wå¤ÎöHÅïõ¹ÊÄ9Ã5q$Á±‡§k·s˜ªt¦ÂeØç=pÑ5j6iÃwz öD§wvÿ/À C-T
+endstream
+endobj
+15 0 obj
+<</BitsPerComponent 1/ColorSpace/DeviceGray/Decode[0.0 1.0]/Filter/FlateDecode/Height 200/Length 311/Subtype/Image/Type/XObject/Width 275>>stream
+H‰ì–AÊÄ …Sfá²Gğ&Ó‹	-x±ÎM<‚Ke2‰vñ/ÒşÛWÈÅâG!ú’Èìr¹\®¿*Dô*k¢&KBGdd¦÷œK[Æ'4ÒhÎÜ¹ö–Ø€Òİç m©)>‘!ÈTW¾µ
+Ò³±u{ß&,rrç«M(¤ğwŞhpD«}G@ˆœıAa§DáK)¢#4Uí$|Äğ1öÑ¹ f"GX‚Ù¢ØûĞi3³IUî~¡0ï’…aŸ(«Õ$ÍÆÈêlá²é ¤È±¿”ëµÎn6@ÈÉi³æ‹Z‡„œ}z©£Y›?@Bx¼†Õ*ÒÍˆşÆgØÌˆĞ¯Ú“™pôI<U»z#!ÜıBRğäî,…ôlºTäú‘¸\.—ëı 8ê°¬
+endstream
+endobj
+17 0 obj
+<</Filter/FlateDecode/First 68/Length    1390/N 10/Type/ObjStm>>stream
+xÚÕWÛnÛFı•y‹ô`sï$ƒÀ€/qj4NË­$BA‹‰­D
+äªÿ¾g–”-+N›ô¡E–ÜİÙ93sf–Ö$È’QäHIA)IjÊHY­)'åRI˜Ç˜“T3ƒ-¤r¡H:ÒR)zñ"9m6u •üX•İ‹3¯p~§ÉõİÚ'ïŠ¹ïúuğuèHŞ\ú²*NšÏÄ¡ '~Ó¿S(¶ØL:n½ò]³ig¾Ã1ç8Ãµüqøñxt”¼k›ÙÄ‡É»³óäÚÉÅ
+N¦Éû··¿úë^¬IÛ+@åhó¤è<I.ïÚª(qàÁ•Ÿo–E›¼¬gMYÕóä¦ªë®º?¯Ú.œ.Š–Dxæ»Y[­CÓrÌäëbØ ¬M&›ÛÀFÙ²ìíG‹7U£@jşCQœo-Hë”L’…H9aIf ¨ÀbD›ƒ?"%‰£Ñqÿ·ˆtøŒ­á(…],Øi3¤ÙaöM†yãÈYÆ—“NEÜcRE™0˜ÏÈe9Y­†1ƒ>8;XÏ oAmk VG?4yŒà¿†˜¶]NÆd±&°¬Å¹ÖÂ>b _ö(í(Ã;Ï[“G=ë4i…xàL­Ù–Ä™à)ö¬`0jˆ%|ÙÚWl—cƒ1ÆÏÚ:”âN‚ ”ÖEï@(ÊrÓkÚAsĞ±&J\gE1œàdáÅ\¯È84[
+|‘2@µ¬Çú)§ ğÎĞ™fXÓ2ëç¤Ä»sÎJ5Ğ43ÌFÔ>S€Óÿ”¤ ŸÍlO‡‰!Üî^[:ìãŠÏ&}$‘œ*¤œÓÿ”¤è‘†÷‚»é°#=½:ìÓŒG+	S"R.•Ó¯¶¢“fYş³>¤ş}HÄ{$åÚ1 ÷ƒuÃ¤ÂMÂbìP;ÄSªõ€oŞÏò¨‹dÃªÌ	>ß’ã5N.êÚe}QLFÜ‡ÅÈıÅå¸Æ$0s½óˆ*µFDbE=î ²CA95.$ö…{®|Ü‡,dB2IxïÜ¯¸lŸS.—±ª”YÄy>“õ·FÌpkÇ˜`v¸Ğ¸­ê{ÛUXÛÚ×ècl¸P¡Ó÷!e¢Ä>Ä`ï¢•ëA“=Â¸Õfá,±ÄõG}Èöğø€ÌõJ‰C³¥À)c7œ|èC)ëô×S€¡Æ>dûtj\Úô}'†Î40èÌEı´Ù
+S ¦ÿ	aœ–iÉtØÆ®¤|-tØÆÅcO¥aJ0Í·éB2ì‰”Ø›tØË²¥Ã¾äÃ<ÇrW@‰H¥§ûŸnòßüt›î}œ|}ğÓdL¡İx†uÜÍØPåÉi±şÁWóE LÂmW”E\ó¤ˆæOõÄmÇk /r	ıi\</VÕònÔ7[œqœ~S¬ü~æùIh}˜-’7M»*–qê¦Ç
+‘\„bYÍëùÒ£O‚_ıŒNõĞezsò~Àn²¼øÖ3ìÿNÏl:x&•cıïñlû™û×Î™¯8—eã›ÈÔú"TM}V?:{
+wh…0è³"}&Ä³q¿«iG8©š×¾%whÇÉeS>¥fïÕàF¹™ùvt\6·^~^û¶òõÌÓeQƒE-}‚C5›°Ş„1ß€üOÁèzQuT6³ÍŠ£»é|Go¯&zµ©J¿¬jO³b9CxzG¡¡Òß®x%,<­#é»gt‹;›f‹jYR·Y¯›6PñGÑ–İ!E#øÃŞ@Í§¨7¿?¿l«ßïãèÕÙë7Ç‡4N®«°ô£›¦ı­[xÓ¤AÀO7]hÊ;T ÔU¸#°OhKÇ
+endstream
+endobj
+23 0 obj
+<</Length    86/Type/XRef/Root 1 0 R/Info 16 0 R/ID[<A2D4E98B91C03641B12762C6B83B4D11><3AD3BA410FF59DF5C2A231D136698426>]/Size 24/Index[0 24]/W[1 2 1]/DecodeParms<</Columns 4/Predictor 12>>/Filter/FlateDecode>>stream
+xÚcb``øÏÄÈ ÀÈÄÀ°È
+f`úÇğş?ƒ 300b%ş«‡ıbb¼¹ŠÊÕüÁÄÀ%	4àÌ5N¦ÿf|ß™şŸzø$Ë€N0Z¿g f­\
+endstream
+endobj
+startxref
+15343
+%%EOF

@@ -1,4 +1,4 @@
-// Ported from supportkept.com tests/mo.test.js at commit e056432 by scripts/port-suites.mjs.
+// Ported from supportkept.com tests/mo.test.js at commit 6307133 by scripts/port-suites.mjs.
 // Runs against this package (dist/index.cjs). Run all suites with: node --test
 // Missouri calculator tests. Run: node tests/mo.test.js
 // Sources (sources/missouri/): Supreme Court of Missouri order of March 4, 2025, effective January 1, 2026, adopting Civil

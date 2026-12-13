@@ -40,4 +40,4 @@ for (const s of STATE_CODES) {
     total += cases.length;
   });
 }
-test('8,000 site cases in all', () => assert.strictEqual(total, 8000));
+test('11,600 site cases in all', () => assert.strictEqual(total, 11600));

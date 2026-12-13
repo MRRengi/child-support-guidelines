@@ -1,7 +1,7 @@
 {
   "name": "child-support-guidelines",
-  "version": "1.0.0",
-  "description": "US state child support guideline calculations (20 states), each tested against the state's own worked examples and equal to the supportkept.com calculators. Zero dependencies.",
+  "version": "1.1.0",
+  "description": "US child support guideline calculations (28 states and the District of Columbia), each tested against the state's own worked examples or saved runs of its official calculator, and equal to the supportkept.com calculators. Zero dependencies.",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",

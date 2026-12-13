@@ -14,6 +14,18 @@ export const STATES = {
     model: 'percentage of the obligor\'s adjusted annual income',
     headline: ['amount', 'payer'],
   },
+  al: {
+    name: 'Alabama',
+    rule: 'Rule 32, Alabama Rules of Judicial Administration, and the Schedule of Basic Child-Support Obligations',
+    effective: '2023-06-01 (schedule 2022-05-01)',
+    sources: [
+      ['Rule 32, Ala. R. Jud. Admin., as amended effective June 1, 2023', 'https://judicial.alabama.gov/docs/library/rules/ja32.pdf'],
+      ['Schedule of Basic Child-Support Obligations, effective May 1, 2022', 'https://www.alacourt.gov/docs/ChildSupportObligations.512022.pdf?v=0.1'],
+      ['Forms CS-42 and CS-42-S, with the Excel worksheets', 'https://eforms.alacourt.gov/child-support-forms/'],
+    ],
+    model: 'income shares',
+    headline: ['amount', 'payer'],
+  },
   ar: {
     name: 'Arkansas',
     rule: 'Administrative Order No. 10 (2022 Ark. 185) and the Family Support Chart',
@@ -48,6 +60,30 @@ export const STATES = {
     model: 'statewide formula (CS = K[HN - (H%)(TN)])',
     headline: ['basic', 'total', 'payer', 'totalPayer'],
   },
+  dc: {
+    name: 'District of Columbia',
+    rule: 'D.C. Code 16-916.01 and its Appendix I (Child Support Guideline)',
+    effective: '2007-04-01 (schedule); reserve 2025-04-01',
+    sources: [
+      ['D.C. Code 16-916.01', 'https://code.dccouncil.gov/us/dc/council/code/sections/16-916.01'],
+      ['D.C. Code 16-916.01a, Appendix I schedule', 'https://code.dccouncil.gov/us/dc/council/code/sections/16-916.01a'],
+      ['OAG DC Guideline Calculator', 'https://csgc.oag.dc.gov/application/main/intro.aspx'],
+    ],
+    model: 'income shares (yearly)',
+    headline: ['amount', 'payer'],
+  },
+  de: {
+    name: 'Delaware',
+    rule: 'Delaware Child Support Formula, Family Court Civil Rules 500 to 510',
+    effective: '2026-02-01 (Rules amended 2023-02-01)',
+    sources: [
+      ['Family Court Civil Rules', 'https://courts.delaware.gov/forms/download.aspx?id=39308'],
+      ['Form 509i, Instructions for Child Support Calculation (2026)', 'https://courts.delaware.gov/forms/download.aspx?id=109568'],
+      ['Family Court child support calculation, Excel (2026)', 'https://courts.delaware.gov/forms/download.aspx?id=231628'],
+    ],
+    model: 'Melson formula',
+    headline: ['amount', 'payer'],
+  },
   ga: {
     name: 'Georgia',
     rule: 'O.C.G.A. 19-6-15',
@@ -57,6 +93,18 @@ export const STATES = {
       ['Georgia Child Support Commission', 'https://csc.georgiacourts.gov/'],
     ],
     model: 'income shares',
+    headline: ['amount', 'payer'],
+  },
+  ia: {
+    name: 'Iowa',
+    rule: 'Iowa Court Rules chapter 9 (Child Support Guidelines)',
+    effective: '2026-01-01',
+    sources: [
+      ['Iowa Court Rules chapter 9, July 2026 edition', 'https://www.legis.iowa.gov/docs/ACO/CR/LINC/10-30-2026.chapter.9.pdf'],
+      ['Chapter 9 amendments with the schedule, effective January 1, 2026', 'https://www.iowacourts.gov/collections/953/files/2105/embedDocument/'],
+      ['Child Support Services estimator', 'https://secureapp.dhs.state.ia.us/Estimator/'],
+    ],
+    model: 'income shares (net income)',
     headline: ['amount', 'payer'],
   },
   id: {
@@ -78,6 +126,18 @@ export const STATES = {
       ['Indiana child support calculator', 'https://www.in.gov/courts/services/child-support-calculator/'],
     ],
     model: 'income shares (weekly)',
+    headline: ['amount', 'payer'],
+  },
+  ky: {
+    name: 'Kentucky',
+    rule: 'KRS 403.212 and 403.2122',
+    effective: '2025-07-01 (table 2021-06-29)',
+    sources: [
+      ['KRS 403.212', 'https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55832'],
+      ['KRS 403.2122 (shared parenting time credit)', 'https://apps.legislature.ky.gov/law/Statutes/statute.aspx?id=55603'],
+      ['Child support estimator', 'https://kentuckychildsupport.ky.gov/ObCalc/EstimateChildSupport'],
+    ],
+    model: 'income shares',
     headline: ['amount', 'payer'],
   },
   me: {
@@ -118,6 +178,18 @@ export const STATES = {
     sources: [
       ['Nebraska Child Support Guidelines', 'https://nebraskajudicial.gov/supreme-court-rules/chapter-4-children-and-families/article-2-child-support-guidelines'],
       ['Table 1', 'https://nebraskajudicial.gov/sites/default/files/childsup_table.pdf'],
+    ],
+    model: 'income shares',
+    headline: ['amount', 'payer'],
+  },
+  nm: {
+    name: 'New Mexico',
+    rule: 'NMSA 1978 40-4-11.1 and 8.50.108 NMAC Appendix 1',
+    effective: '2024-01-01',
+    sources: [
+      ['NMSA 1978 chapter 40, official compilation', 'https://nmonesource.com/nmos/nmsa/en/4375/1/document.do'],
+      ['2024 New Mexico Child Support Guidelines and Schedule', 'https://nmcourts.gov/wp-content/uploads/sites/21/2024/03/2024NMChildSupportGuidelinesandSchedule.pdf'],
+      ['New Mexico courts child support calculator', 'https://csw.nmcourts.gov/'],
     ],
     model: 'income shares',
     headline: ['amount', 'payer'],
@@ -167,6 +239,18 @@ export const STATES = {
     model: 'income shares',
     headline: ['amount', 'payer'],
   },
+  sd: {
+    name: 'South Dakota',
+    rule: 'SDCL 25-7-6.2 to 25-7-6.29',
+    effective: '2022-07-01',
+    sources: [
+      ['SDCL 25-7-6.2 (schedule)', 'https://sdlegislature.gov/Statutes/25-7-6.2'],
+      ['DSS worksheet SE481A', 'https://dss.sd.gov/formsandpubs/docs/CS/SE481A.pdf'],
+      ['DSS child support obligation calculator', 'https://dss.sd.gov/childsupport/services/obligationcalculator.aspx'],
+    ],
+    model: 'income shares (net income)',
+    headline: ['amount', 'payer'],
+  },
   tn: {
     name: 'Tennessee',
     rule: 'Tenn. Comp. R. & Regs. ch. 1240-02-04',
@@ -188,6 +272,17 @@ export const STATES = {
     ],
     model: 'percentage of the obligor\'s net resources',
     headline: ['support', 'total'],
+  },
+  ut: {
+    name: 'Utah',
+    rule: 'Utah Code Title 81, Chapter 6 (tables in 81-6-304 and 81-6-305)',
+    effective: '2023-01-01 (tables); Code 2024-09-01',
+    sources: [
+      ['Utah Code Title 81, Chapter 6, effective September 1, 2024', 'https://le.utah.gov/xcode/Title81/Chapter6/C81-6_2024090120240501.pdf'],
+      ['Office of Recovery Services child support calculator', 'https://ors.utah.gov/child-support/calculate-child-support/'],
+    ],
+    model: 'income shares',
+    headline: ['amount', 'payer'],
   },
   vt: {
     name: 'Vermont',
@@ -220,6 +315,18 @@ export const STATES = {
       ['DCF guidelines page', 'https://dcf.wisconsin.gov/cs/order/guidelines'],
     ],
     model: 'percentage of income',
+    headline: ['amount', 'payer'],
+  },
+  wy: {
+    name: 'Wyoming',
+    rule: 'W.S. 20-2-303 and 20-2-304',
+    effective: '2023-07-01 (tables); reserve 2026-01-13',
+    sources: [
+      ['Wyoming Statutes Title 20', 'https://wyoleg.gov/statutes/compress/title20.pdf'],
+      ['DIVCP 13 Child Support Computation Form', 'https://www.wyocourts.gov/app/uploads/2025/12/DIVCP-13-Child-Support-Computation-Net-Income-Calc-05-25.pdf'],
+      ['Department of Family Services child support calculator', 'https://childsupport.wyoming.gov/calculator/'],
+    ],
+    model: 'income shares (net income)',
     headline: ['amount', 'payer'],
   },
 };

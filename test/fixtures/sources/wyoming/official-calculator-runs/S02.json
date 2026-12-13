@@ -1,0 +1,45 @@
+{
+ "id": "S02",
+ "inputs": "inputs: Parent One (receiving) net 3000; Parent Two (providing) net 5000; custody Shared; children 2; days with Parent One 92",
+ "run": "2026-11-15 12:28",
+ "url": "https://childsupport.wyoming.gov/calculator/api/v1/calculator/calculate",
+ "status": 200,
+ "request": {
+  "selectedNumberOfChildren": "2",
+  "selectedCustodyType": "Shared",
+  "kidsWithParentOne": 1,
+  "kidsWithParentTwo": 1,
+  "parentOneMonthlyIncome": "3000",
+  "parentTwoMonthlyIncome": "5000",
+  "daysSpentWithParentOne": 92,
+  "daysSpentWithParentTwo": 273,
+  "percentTimeSpentWithParentOne": "25.21",
+  "percentTimeSpentWithParentTwo": "74.79"
+ },
+ "response": {
+  "totalObligationAsPerStatutes": null,
+  "parentOneBasicSupport": null,
+  "parentTwoBasicSupport": null,
+  "parentTwoBasicObligationBeforeSSR": 1280.0,
+  "errors": null,
+  "ssrAppliedAgainst": "",
+  "parentTwoObligationAfterSSR": 3670.0,
+  "sharedCustodyResponse": {
+   "parentOneSharedObligation": 861.58,
+   "parentTwoSharedObligation": 484.03,
+   "totalSharedObligation": 3072.0,
+   "currentSharedSupport": 377.55,
+   "currentSharedSupportPaidBy": "Parent One",
+   "sharedCustodyParentTwoObligationAfterSSR": 1280.0
+  },
+  "splitCustodyResponse": {
+   "parentOneSplitObligation": null,
+   "parentTwoSplitObligation": null,
+   "jointSplitCustodyObligationPerChild": null,
+   "currentSplitSupport": null,
+   "currentSplitSupportPaidBy": null,
+   "jointSplitCustodyObligation": null,
+   "ssrSupportAmount": null
+  }
+ }
+}

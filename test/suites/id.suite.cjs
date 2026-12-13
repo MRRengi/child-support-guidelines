@@ -1,4 +1,4 @@
-// Ported from supportkept.com tests/id.test.js at commit e056432 by scripts/port-suites.mjs.
+// Ported from supportkept.com tests/id.test.js at commit 6307133 by scripts/port-suites.mjs.
 // Runs against this package (dist/index.cjs). Run all suites with: node --test
 // Idaho calculator tests. Run: node tests/id.test.js
 // Sources (sources/idaho/, see its README): Idaho Rules of Family Law Procedure Rule 120 (Idaho Child Support Guidelines), read

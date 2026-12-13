@@ -1,4 +1,4 @@
-// Ported from supportkept.com tests/nd.test.js at commit e056432 by scripts/port-suites.mjs.
+// Ported from supportkept.com tests/nd.test.js at commit 6307133 by scripts/port-suites.mjs.
 // Runs against this package (dist/index.cjs). Run all suites with: node --test
 // North Dakota calculator tests. Run: node tests/nd.test.js
 // Sources (sources/north-dakota/, see its README; ndlegis.gov and hhs.nd.gov time out from here, so every file is a labelled

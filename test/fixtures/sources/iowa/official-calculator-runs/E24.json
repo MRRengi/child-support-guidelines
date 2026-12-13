@@ -1,0 +1,38 @@
+{
+ "case": {
+  "id": "E24",
+  "kids": 2,
+  "custody": "NCP",
+  "my": {
+   "gross": 4123.45
+  },
+  "other": {
+   "gross": 2876.55
+  }
+ },
+ "calls": [
+  {
+   "method": "PUT",
+   "url": "https://secureapp.dhs.state.ia.us/Estimator/api/taxes",
+   "request": "{\"allowances\":1,\"childrenCount\":2,\"federalTaxAnnual\":0,\"federalTaxMonthly\":0,\"ficaTaxAnnual\":0,\"ficaTaxMonthly\":0,\"filingStatus\":0,\"grossIncome\":4123.45,\"parentType\":\"NCP\",\"stateTaxAnnual\":0,\"stateTaxMonthly\":0,\"taxFor\":\"self\",\"taxYear\":2026,\"useTaxes\":false}",
+   "status": 200,
+   "response": ")]}',\n{\"federalTaxMonthly\":313.15,\"federalTaxAnnual\":3757.77,\"stateTaxMonthly\":112.19,\"stateTaxAnnual\":1346.29,\"ficaTaxMonthly\":315.44,\"ficaTaxAnnual\":3785.33}"
+  },
+  {
+   "method": "PUT",
+   "url": "https://secureapp.dhs.state.ia.us/Estimator/api/taxes",
+   "request": "{\"allowances\":3,\"childrenCount\":2,\"federalTaxAnnual\":0,\"federalTaxMonthly\":0,\"ficaTaxAnnual\":0,\"ficaTaxMonthly\":0,\"filingStatus\":2,\"grossIncome\":2876.55,\"parentType\":\"NCP\",\"stateTaxAnnual\":0,\"stateTaxMonthly\":0,\"taxFor\":\"other\",\"taxYear\":2026,\"useTaxes\":false}",
+   "status": 200,
+   "response": ")]}',\n{\"federalTaxMonthly\":86.41,\"federalTaxAnnual\":1036.86,\"stateTaxMonthly\":37.56,\"stateTaxAnnual\":450.71,\"ficaTaxMonthly\":220.06,\"ficaTaxAnnual\":2640.67}"
+  },
+  {
+   "method": "PUT",
+   "url": "https://secureapp.dhs.state.ia.us/Estimator/api/calculateChildSupportEstimate",
+   "request": "{\"childrenCount\":2,\"parentType\":\"NCP\",\"existingOrderPmt\":0,\"existingOrder\":false,\"existingOrderPmtFreq\":1,\"extraordinaryVisitation\":0,\"myQADD\":{\"hasQADD\":false,\"count\":null},\"myMedicalSupport\":{\"hasHealthInsurance\":false,\"familyPremium\":null,\"individualPremium\":null},\"myIncome\":{\"grossIncome\":4123.45,\"federalTax\":313.15,\"stateTax\":112.19,\"ficaTax\":315.44,\"pension\":null,\"licenceFees\":null,\"unionDues\":null,\"medicalSupport\":null,\"priorCourtOrderedSupport\":null,\"childCareSupport\":null},\"otherQADD\":{\"hasQADD\":false,\"count\":null},\"otherMedicalSupport\":{\"hasHealthInsurance\":false,\"familyPremium\":null,\"individualPremium\":null},\"otherIncome\":{\"grossIncome\":2876.55,\"federalTax\":86.41,\"stateTax\":37.56,\"ficaTax\":220.06,\"pension\":null,\"licenceFees\":null,\"unionDues\":null,\"medicalSupport\":null,\"priorCourtOrderedSupport\":null,\"childCareSupport\":null},\"childCareExpenses\":{\"underAge\":false}}",
+   "status": 200,
+   "response": ")]}',\n{\"recommendedAmountOfSupport\":969.0,\"variance\":\"\",\"ncpProvidesHealthInsurance\":false,\"cpProvidesHealthInsurance\":false,\"ncpCashMedical\":true,\"ncpCashMedicalSupport\":206.0}"
+  }
+ ],
+ "result_text": "Your Child Support Estimate\nBased on this calculation, the noncustodial parent may be ordered to pay this monthly child support amount  Help\n$969.00\nBased on this calculation, the noncustodial parent may be ordered to pay this monthly cash medical support amount  Help\n$206.00\nIowa Court rule 9.11A allows for an add-on for child care expenses meeting certain criteria. For additional information, see Iowa Court rule 9.11A effective January 1st 2026.\nMy Worksheet\nPoliciesContact UsAdobe\n[worksheet: worksheet not requested]",
+ "run": "2026-11-12 09:33:56"
+}

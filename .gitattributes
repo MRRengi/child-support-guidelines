@@ -1,1 +1,3 @@
 * text=auto eol=lf
+# Saved official calculator runs: kept byte for byte, so their SHA-1 matches the list in each README.
+test/fixtures/sources/** -text

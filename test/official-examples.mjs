@@ -15,6 +15,8 @@ export const OFFICIAL = [
   { state: 'ak', id: 'AK-6', kind: 'printed', source: 'Prior Child Deduction chart, Example 1 (non-custodial parent)', result: '$5,000', from: '// Example 1, non-custodial parent', to: '// Prior children with the parent less than 30%' },
   { state: 'ak', id: 'AK-7', kind: 'printed', source: 'Child Support Services Division FAQ (percentage step)', result: '$200 a month', from: "---------- Official: the division's FAQ", to: "---------- Official: the division's Guideline Calculator" },
   { state: 'ak', id: 'AK-R', kind: 'calculator', runs: 1, source: "Division's former Guideline Calculator, tax year 2018 (saved result page)", result: '$15,591.78 and $21,048.91 a year', from: "---------- Official: the division's Guideline Calculator", to: '---------- Hand-worked: the page' },
+  // Alabama
+  { state: 'al', id: 'AL-R', kind: 'calculator', runs: 2, source: 'AOC Excel worksheets for Forms CS-42 and CS-42-S (results saved in the two workbooks, every line reproduced)', result: '$186 (CS-42); $2 (CS-42-S)', from: '---------- AL-O1', to: '---------- Hand-worked cases' },
   // Arkansas
   { state: 'ar', id: 'AR-1', kind: 'printed', source: 'Administrative Order No. 10, Forms Addendum sample calculation', result: '$412', from: '---------- AR-O1', to: '---------- Hand-worked cases' },
   // Arizona
@@ -38,12 +40,18 @@ export const OFFICIAL = [
   { state: 'ca', id: 'CA-1', kind: 'printed', source: 'Cal. Fam. Code 4055(b)(3), the statute\'s K example', result: 'K = 0.21', from: "// The statute's own example", to: '// Judicial Council, Invitation to Comment SP26-01, Exhibit 23' },
   { state: 'ca', id: 'CA-2', kind: 'printed', source: 'Judicial Council, Invitation to Comment SP26-01, Exhibit 23', result: '$1,200', from: '// Judicial Council, Invitation to Comment SP26-01, Exhibit 23', to: '// SP26-01, Exhibit 24' },
   { state: 'ca', id: 'CA-3', kind: 'printed', source: 'Judicial Council, Invitation to Comment SP26-01, Exhibit 24 (low-income adjustment)', result: '$488, less up to $71', from: '// SP26-01, Exhibit 24', to: '// At the threshold exactly' },
+  // District of Columbia
+  { state: 'dc', id: 'DC-R', kind: 'calculator', runs: 56, source: "OAG DC Guideline Calculator, 56 runs saved 2026-11-15 (53 to the dollar; in 3 the guideline's 35% limit applies and the calculator's figure is returned as calcNoCap)", result: 'monthly amount, adjusted gross incomes, schedule amount', from: '---------- Every saved run of the OAG DC Guideline Calculator', to: '---------- Hand-worked cases' },
+  // Delaware
+  { state: 'de', id: 'DE-R', kind: 'calculator', runs: 40, source: "Family Court's Excel calculation (2026 workbook), 40 runs saved 2026-11-15 (every worksheet line for both parents; 2 runs worked from Rule 502(b)(2))", result: 'each worksheet line, both parents', from: "---------- The 40 runs of the Family Court's Excel calculation", to: "---------- The page's inputs" },
   // Georgia
   { state: 'ga', id: 'GA-1', kind: 'printed', source: 'Child Support Commission, Parenting Time Formula Tool V2.0 example', result: '$120.66 adjustment', from: '---------- Official example GA-O1', to: '---------- Official examples GA-O4 and GA-O5' },
   { state: 'ga', id: 'GA-2', kind: 'printed', source: 'Child Support Commission, "Changes to the Georgia Child Support Calculator, effective 01/01/2026", Ex. 1', result: '$414.11', from: '// Ex. 1, p. 1-2', to: '// Ex. 2, p. 3' },
   { state: 'ga', id: 'GA-3', kind: 'printed', source: 'Child Support Commission, same document, Ex. 2 (low-income adjustment)', result: '$152.00 and $239.69', from: '// Ex. 2, p. 3', to: '---------- CSC FAQ examples' },
   { state: 'ga', id: 'GA-4', kind: 'printed', source: 'Child Support Commission FAQ #19', result: '$75.81 and $99.19', from: '// FAQ #19', to: '// FAQ #14' },
   { state: 'ga', id: 'GA-5', kind: 'printed', source: 'Child Support Commission FAQ #14', result: '$100', from: '// FAQ #14', to: '---------- Self-employment tax' },
+  // Iowa
+  { state: 'ia', id: 'IA-R', kind: 'calculator', runs: 51, source: "Iowa HHS Child Support Services estimator, 51 runs saved 2026-11-12 (support, cash medical support and each parent's taxes, all reproduced)", result: 'equal in every run', from: '---------- The 51 estimator runs', to: '---------- Derived examples' },
   // Idaho
   { state: 'id', id: 'ID-1', kind: 'printed', source: 'I.R.F.L.P. 120(i)(3)(B)', result: '$709; the payer pays $506', from: '---------- Official example 1: Rule 120(i)(3)(B)', to: '---------- Official example 2: endnote 3' },
   { state: 'id', id: 'ID-2', kind: 'printed', source: 'I.R.F.L.P. 120, endnote 3 (Bob)', result: '$312; $1,488', from: '---------- Official example 2: endnote 3', to: '---------- Shared custody threshold' },
@@ -51,6 +59,8 @@ export const OFFICIAL = [
   { state: 'in', id: 'IN-1', kind: 'printed', source: 'Guideline 3C commentary (prior-born child)', result: '$68 and $88', from: '// Guideline 3C commentary example', to: '// Guideline 6 official example' },
   { state: 'in', id: 'IN-2', kind: 'printed', source: 'Guideline 6 commentary (parenting time credit at 56, 120 and 180 overnights)', result: '$28.95, $134.94, $206.95', from: '// Guideline 6 official example', to: '// Table PT edges' },
   { state: 'in', id: 'IN-3', kind: 'printed', count: 2, source: 'Guideline 3C commentary (subsequent children credits)', result: '$48.50 and $19.50', from: '// Indiana Guideline 3C commentary', to: '// Note 10' },
+  // Kentucky
+  { state: 'ky', id: 'KY-R', kind: 'calculator', runs: 13, source: 'Kentucky child support estimator, 13 runs saved 2026-11-11 (all reproduced to the cent)', result: 'equal in every run', from: "---------- The state's online estimator, 13 runs", to: 'console.log(`ok:' },
   // Maine
   { state: 'me', id: 'ME-1', kind: 'printed', source: 'Child Support Worksheet FM-040 instructions (table before February 13, 2023)', result: '$108', from: '// FM-040 instructions', to: '// 2022 review' },
   { state: 'me', id: 'ME-2', kind: 'printed', source: 'Department\'s Review of the Maine Child Support Guidelines, November 2022 (table before 2023)', result: '$91 a week', from: '// 2022 review', to: '---------- Hand-worked cases on today' },
@@ -65,6 +75,8 @@ export const OFFICIAL = [
   { state: 'ne', id: 'NE-1', kind: 'printed', source: 'Neb. Ct. R. 4-206 to 4-208', result: '$534 and $178; $431.25 and $290.25', from: '---------- Official example, §§ 4-206 to 4-208', to: '---------- Official example, § 4-203(C)' },
   { state: 'ne', id: 'NE-2', kind: 'printed', source: 'Neb. Ct. R. 4-203(C) (above $20,000; the printed $4,282 has an arithmetic slip, $3,282 tested)', result: '$3,282; 85% = $2,790', from: '---------- Official example, § 4-203(C)', to: '---------- Official example, Worksheet 6' },
   { state: 'ne', id: 'NE-3', kind: 'printed', source: 'Worksheet 6 (child care credit)', result: '$337.50', from: '---------- Official example, Worksheet 6', to: '---------- Tax estimate' },
+  // New Mexico
+  { state: 'nm', id: 'NM-R', kind: 'calculator', runs: 34, source: "New Mexico courts' calculator, 34 runs saved 2026-11-12 (28 to the cent; 6 worked from the statute, the calculator's figure rebuilt in test/official-figures.test.mjs)", result: 'equal, or the difference shown', from: '---------- The 34 official calculator runs', to: '---------- Edges the law names' },
   // New York
   { state: 'ny', id: 'NY-1', kind: 'printed', source: 'OTDA-commissioned 2023 guideline review, Exhibit 21 (an illustration, not law)', result: '$692.63 a month', from: '---------- Exhibit 21, OTDA 2023 guideline review', to: '---------- Low-income boundaries' },
   // Pennsylvania
@@ -92,6 +104,8 @@ export const OFFICIAL = [
   { state: 'ri', id: 'RI-10', kind: 'printed', source: 'Family Court Administrative Order 2012-05 (high-income example, 2007 schedule)', result: '$3,285.60', from: "// AO 2012-05's high-income example", to: '---------- Edges' },
   // South Carolina
   { state: 'sc', id: 'SC-R', kind: 'calculator', runs: 20, source: 'SC DSS online calculator, 20 runs saved 2026-11-11 (each difference from the regulation explained)', result: 'equal, or the difference shown', from: '---------- DSS online calculator runs', to: '---------- SC-D1' },
+  // South Dakota
+  { state: 'sd', id: 'SD-R', kind: 'calculator', runs: 34, source: "DSS child support obligation calculator, 34 runs saved 2026-11-15 (27 equal; 5 worked from the statute, the calculator's figure rebuilt; 2 refused by the calculator)", result: 'equal, or the difference shown', from: '---------- The 34 DSS calculator runs', to: '---------- DERIVED cases' },
   // Tennessee
   { state: 'tn', id: 'TN-1', kind: 'printed', source: 'Tenn. Comp. R. & Regs. 1240-02-04-.04(7)(b)4 (average days)', result: '94', from: '// 1. .04(7)(b)4', to: '// 2. .08(2)(c)4(ii)(I)' },
   { state: 'tn', id: 'TN-2', kind: 'printed', source: '1240-02-04-.08(2)(c)4(ii)(I)', result: '158', from: '// 2. .08(2)(c)4(ii)(I)', to: '// 3. .08(2)(c)4(ii)(II)' },
@@ -115,6 +129,8 @@ export const OFFICIAL = [
   { state: 'tn', id: 'TN-20', kind: 'printed', source: 'DHS Guide: average days', result: '136; 163; 112', from: '// 11. Average days', to: '---------- Parenting time thresholds' },
   // Texas
   { state: 'tx', id: 'TX-1', kind: 'printed', count: 4, source: 'Attorney General, 2026 Tax Charts, footnote examples (employed $72,000 and $132,000 a year; self-employed $72,000 and $201,600)', result: '$584.17, $1,701.17, $687.08 / $160.69 / $490.91, $1,906.50 / $449.93', from: "// The charts' own worked examples", to: '// The minimum-wage row' },
+  // Utah
+  { state: 'ut', id: 'UT-R', kind: 'calculator', runs: 45, source: 'Office of Recovery Services calculator, 45 worksheets saved 2026-11-12 (every line read, all reproduced)', result: 'equal in every run', from: '---------- The 45 official calculator runs', to: '---------- Hand-worked cases' },
   // Vermont
   { state: 'vt', id: 'VT-1', kind: 'printed', source: 'Office of Child Support, "Economic Basis of Updated Child Support Tables for Vermont" (2023), pp. 2-3 (tables before 2024)', result: '$69 a month', from: '---------- Official example 1: the 2023 review', to: '---------- Official example 2' },
   { state: 'vt', id: 'VT-R', kind: 'calculator', runs: 43, source: 'Office of Child Support online calculator, 43 runs saved 2026-11-15 (35 to the cent; 8 differences explained)', result: 'equal, or the difference shown', from: '---------- Official example 2', to: '---------- Hand-worked cases on today' },
@@ -136,4 +152,6 @@ export const OFFICIAL = [
   { state: 'wi', id: 'WI-8', kind: 'printed', source: 'DCF Worksheets and Calculators page, high-income example', result: '$3,075', from: '---------- WI-O8:', to: '---------- WI-O9:' },
   { state: 'wi', id: 'WI-9', kind: 'printed', source: 'DCF Worksheets and Calculators page, serial-family example', result: '$318.75', from: '---------- WI-O9:', to: '---------- WI-O10:' },
   { state: 'wi', id: 'WI-10', kind: 'printed', source: 'DCF Worksheets and Calculators page, split example (it rounds lines to dollars)', result: '$252 printed; $251.42 unrounded', from: '---------- WI-O10:', to: '---------- Derived cases' },
+  // Wyoming
+  { state: 'wy', id: 'WY-R', kind: 'calculator', runs: 30, source: "Department of Family Services calculator, 30 runs saved 2026-11-15 (26 to the cent; 3 worked from the statute with the calculator's figure returned as calcCap or calcNoReserve; 1 server error)", result: 'equal, or the difference shown', from: "---------- Every saved run of the Department's calculator", to: '// Role swap: the same family' },
 ];

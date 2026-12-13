@@ -14,6 +14,18 @@ The tests in `test/suites/` show real calls for every state.
         insurance premium per month paid by you / the other parent } */
 ```
 
+## Alabama (`al`)
+
+```
+/* i: { incA, incB (monthly gross income), kids (1-6), custody ('B': the children live with the other parent, so you are
+        the obligor; 'A': they live with you; 'shared': court-ordered shared 50% physical custody, Form CS-42-S),
+        preA, preB (child support actually paid under an order for other children), otherA, otherB (other children the
+        parent supports at home without an order: the imputed preexisting obligation), alimA, alimB (preexisting periodic
+        alimony actually paid to a former spouse), careA, careB (work-related child care each pays), healthA, healthB
+        (health-care-coverage cost each pays), peopleA, peopleB (people that coverage covers; blank: the cost is for these
+        children only), benA, benB (benefits the children receive on that parent's earnings record) } */
+```
+
 ## Arkansas (`ar`)
 
 ```
@@ -44,6 +56,23 @@ The tests in `test/suites/` show real calls for every state.
         care, careBy ('A'|'B'), uninsured, uninsuredBy ('A'|'B') } */
 ```
 
+## District of Columbia (`dc`)
+
+```
+/* i: { annual (true: every amount is yearly; otherwise monthly, x 12), incY/O (gross income), seY/O (Social Security and
+        Medicare tax due on self-employment income), alimYO (alimony you pay the other parent), alimOY (alimony the other
+        parent pays you), alimRecY/O (alimony received from someone else), csY/O (support paid under other orders),
+        kidsHomeY/O (other children living with the parent whom he or she must support), ssdiY/O (SSDI derivative
+        benefits paid to the children of this case through the parent), healthY/O (cost of adding the children to health
+        insurance), medY/O (extraordinary medical costs), careY/O (child care for work or school), each as paid by that
+        parent; kids; care 'O' (the children live with the other parent), 'Y' (with you) or 'shared' (nightsY = days a
+        year with you, of 365); exactShares (true: unrounded income shares, for the page's other figure) } */
+```
+
+## Delaware (`de`)
+
+Fields read by the engine: `incO`, `incY`, `kids`, `layout`, `nights`, `place`, `splitY`. See `engines/de.js` and `test/suites/de.suite.cjs` for their meaning.
+
 ## Georgia (`ga`)
 
 ```
@@ -52,6 +81,20 @@ The tests in `test/suites/` show real calls for every state.
         qkA, qkB (other qualified children living with that parent, if the court allows the adjustment),
         health, healthBy, care, careBy ('A'|'B': who pays the children's premium / work-related child care),
         benefit, benefitBy (Social Security or VA benefit the children get on a parent's record) } */
+```
+
+## Iowa (`ia`)
+
+```
+/* i: { incY, incO (monthly gross income), kids (1-6), care: 'O' (the children live with the other parent: you are the
+        noncustodial parent), 'Y' (they live with you) or 'joint' (joint, equally shared, physical care); nights (court-ordered
+        overnights a year with the noncustodial parent); marY, marO (married to someone else); taxMode 'estimate' | 'enter',
+        fedY, stateY, ficaY, fedO, stateO, ficaO (entered monthly taxes); spRecY, spPaidY, spRecO, spPaidO (spousal support,
+        not taxable); licY, unionY, licO, unionO; hiOtherY, hiOtherO (the other children's portion of a premium, before the
+        rule's one-half); priorY, priorO (support and cash medical support paid for other children under an order);
+        qaddY, qaddO (qualified additional dependents); planY, planO: { single, family, others } or null (health insurance
+        available for the children); care$ (monthly child care the custodial parent pays); ssi (the noncustodial parent's only
+        income is SSI) } */
 ```
 
 ## Idaho (`id`)
@@ -71,6 +114,16 @@ The tests in `test/suites/` show real calls for every state.
 /* i: { incA, incB (weekly gross income), kids (1-8), nightsA (0-365), controlled ('A'|'B': at equal time, the parent who
         pays the controlled expenses), care, careBy, health, healthBy (weekly; 'A'|'B'),
         adjA, adjB ({ later, priorOrder, priorKids, maint }, weekly amounts) } */
+```
+
+## Kentucky (`ky`)
+
+```
+/* i: { incY, incO (monthly gross income), kids (1-6, 6 = six or more), daysY (days a year the children spend with you; the
+        other parent has the rest of 365), maintY, maintO (maintenance paid: earlier orders actually paid plus maintenance
+        ordered in this case), supY, supO (child support actually paid for prior-born children), priorY, priorO (prior-born
+        children living with that parent, for the imputed obligation), careY, careO (work-related child care each pays),
+        healthY, healthO (the children's health insurance premium or cash medical support each pays) } */
 ```
 
 ## Maine (`me`)
@@ -112,6 +165,10 @@ Fields read by the engine: `care`, `date`, `incO`, `incY`, `kids`, `okO`, `okY`.
         own health insurance); premY/premO (the increased cost of health insurance for these children, paid by each parent);
         careCost (child care paid by the parent who receives support) } */
 ```
+
+## New Mexico (`nm`)
+
+Fields read by the engine: `daysY`, `incO`, `incY`, `kids`. See `engines/nm.js` and `test/suites/nm.suite.cjs` for their meaning.
 
 ## New York (`ny`)
 
@@ -157,6 +214,10 @@ Fields read by the engine: `care`, `incO`, `incY`, `kids`, `kidsY`, `medCost`, `
         health, healthBy, medical, medicalBy (children's health insurance premium and extraordinary medical, and who pays) } */
 ```
 
+## South Dakota (`sd`)
+
+Fields read by the engine: `abNights`, `abPct`, `ccCredit`, `ccO`, `ccY`, `date`, `incO`, `incY`, `insO`, `insY`, `kids`, `kidsO`, `kidsY`, `lives`, `nights`, `othO`, `othY`, `retO`, `retY`, `seO`, `seY`. See `engines/sd.js` and `test/suites/sd.suite.cjs` for their meaning.
+
 ## Tennessee (`tn`)
 
 ```
@@ -174,6 +235,16 @@ Fields read by the engine: `care`, `incO`, `incY`, `kids`, `kidsY`, `medCost`, `
         must support), union, health, healthBy ('obligor'|'obligee'|'none'), dental, dentalBy ('obligor'|'obligee'|'none') } */
 ```
 
+## Utah (`ut`)
+
+```
+/* i: { incY, incO (monthly gross income), kids (1-6; 6 = six or more), arr ('time' or 'split'), nightsY (overnights a year
+   with you, 'time'; 182.5 = an equal parent-time schedule), kidsY (children living with you, 'split'), alY, alO (alimony
+   previously ordered and paid), csY, csO (child support previously ordered for other children), ocY, ocO (that parent's
+   other children living in his or her home), ocIncY, ocIncO (gross income of those children's other parent), careY, careO
+   (work-related child care each pays), insY, insO (the children's portion of the health insurance premium each pays) } */
+```
+
 ## Vermont (`vt`)
 
 Fields read by the engine: `date`, `holdTop`, `incO`, `incY`, `kids`, `kidsY`, `nightsY`, `rawNeg`, `split`. See `engines/vt.js` and `test/suites/vt.suite.cjs` for their meaning.
@@ -189,3 +260,14 @@ Fields read by the engine: `date`, `holdTop`, `incO`, `incY`, `kids`, `kidsY`, `
 ## Wisconsin (`wi`)
 
 Fields read by the engine: `benefit`, `benefitTo`, `eqA`, `eqB`, `firstA`, `firstB`, `fullA`, `fullB`, `high`, `incA`, `incB`, `intactA`, `intactB`, `kids`, `low`, `nightsA`, `orderA`, `orderB`, `plan`, `today`, `variable`. See `engines/wi.js` and `test/suites/wi.suite.cjs` for their meaning.
+
+## Wyoming (`wy`)
+
+```
+/* i: { incY, incO (monthly), incomeMode 'gross' | 'net' (net: after income taxes, Social Security and Medicare),
+        kids (children this order is for), care 'O' (the children live with the other parent), 'Y' (with you),
+        'shared' (nightsY = overnights a year with you, of 365) or 'split' (splitY = children living with you),
+        contrib (both parents contribute substantially to the children's expenses besides support; shared only),
+        healthY/O (cost of health coverage for all dependent children), priorY/O (support paid under preexisting orders
+        for other children), courtY/O (other court-ordered support currently paid), penY/O (mandatory pension) } */
+```

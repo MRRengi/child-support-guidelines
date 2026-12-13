@@ -1,4 +1,4 @@
-// Ported from supportkept.com tests/ar.test.js at commit e056432 by scripts/port-suites.mjs.
+// Ported from supportkept.com tests/ar.test.js at commit 6307133 by scripts/port-suites.mjs.
 // Runs against this package (dist/index.cjs). Run all suites with: node --test
 // Arkansas calculator tests. Run: node tests/ar.test.js
 // Sources (sources/arkansas/, see its README): Administrative Order No. 10 as revised by In re Amendments to Administrative

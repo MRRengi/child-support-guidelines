@@ -1,4 +1,4 @@
-// Ported from supportkept.com tests/ne.test.js at commit e056432 by scripts/port-suites.mjs.
+// Ported from supportkept.com tests/ne.test.js at commit 6307133 by scripts/port-suites.mjs.
 // Runs against this package (dist/index.cjs). Run all suites with: node --test
 // Nebraska calculator tests. Run: node tests/ne.test.js
 // Sources (saved live in sources/nebraska/, see its README): Neb. Ct. R. §§ 4-201 to 4-222 (Nebraska Child Support Guidelines),

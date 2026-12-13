@@ -1,4 +1,4 @@
-// Ported from supportkept.com tests/calc.test.js (its ca section) at commit e056432 by scripts/port-suites.mjs.
+// Ported from supportkept.com tests/calc.test.js (its ca section) at commit 6307133 by scripts/port-suites.mjs.
 // Runs against this package (dist/index.cjs). Run all suites with: node --test
 // Unit tests for the calculators. Run: node tests/calc.test.js
 // Expected values come from the primary sources cited on each page (statute text, official schedules, worksheets and

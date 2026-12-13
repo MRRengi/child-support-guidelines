@@ -34,7 +34,7 @@ test('the ES module and the CommonJS build export the same API and states', () =
 });
 
 test('a state not included yet throws and names the included ones', () => {
-  assert.throws(() => esm.calculate('oh', {}), /"oh" is not included yet\. Included: ak, ar/);
+  assert.throws(() => esm.calculate('oh', {}), /"oh" is not included yet\. Included: ak, al, ar/);
   assert.throws(() => esm.engine(''), /not included yet/);
 });
 

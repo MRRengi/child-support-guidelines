@@ -1,4 +1,4 @@
-// Ported from supportkept.com tests/ny.test.js at commit e056432 by scripts/port-suites.mjs.
+// Ported from supportkept.com tests/ny.test.js at commit 6307133 by scripts/port-suites.mjs.
 // Runs against this package (dist/index.cjs). Run all suites with: node --test
 // New York child support tests. Run: node tests/ny.test.js
 // Expected values come from the primary sources (DRL 240(1-b) / FCA 413(1), SSL 111-i, the OTDA Child Support Standards

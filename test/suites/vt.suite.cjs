@@ -1,4 +1,4 @@
-// Ported from supportkept.com tests/vt.test.js at commit e056432 by scripts/port-suites.mjs.
+// Ported from supportkept.com tests/vt.test.js at commit 6307133 by scripts/port-suites.mjs.
 // Runs against this package (dist/index.cjs). Run all suites with: node --test
 // Vermont calculator tests. Run: node tests/vt.test.js
 // Sources (sources/vermont/, see its README): 15 V.S.A. sections 650-669 (Vermont Statutes Online, "include the actions of

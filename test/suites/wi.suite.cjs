@@ -1,4 +1,4 @@
-// Ported from supportkept.com tests/wi.test.js at commit e056432 by scripts/port-suites.mjs.
+// Ported from supportkept.com tests/wi.test.js at commit 6307133 by scripts/port-suites.mjs.
 // Runs against this package (dist/index.cjs). Run all suites with: node --test
 // Wisconsin calculator tests. Run: node tests/wi.test.js
 // Sources (saved in sources/wisconsin/): Wis. Admin. Code ch. DCF 150 (Register November 2024 No. 827) with its notes, which

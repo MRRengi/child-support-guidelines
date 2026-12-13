@@ -1,4 +1,4 @@
-// Ported from supportkept.com tests/ga.test.js at commit e056432 by scripts/port-suites.mjs.
+// Ported from supportkept.com tests/ga.test.js at commit 6307133 by scripts/port-suites.mjs.
 // Runs against this package (dist/index.cjs). Run all suites with: node --test
 // Georgia calculator tests. Run: node tests/ga.test.js
 // Sources (saved in sources/georgia/): O.C.G.A. § 19-6-15 "Current through the 2025 Regular Session" (the 2026 text, with the

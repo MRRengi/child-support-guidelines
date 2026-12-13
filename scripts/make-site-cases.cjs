@@ -5,6 +5,8 @@
 // Each case stores the headline figures (amount, payer, error where the engine has them) and the SHA-256 of the whole
 // result object as JSON (numbers to 10 significant digits), so every intermediate line must match too.
 // Run: node scripts/make-site-cases.cjs <path-to-supportkept-checkout>
+// North Dakota's site suite also sends inputs from Math.random(), so a rerun samples other North Dakota inputs (the other
+// states come out the same); the committed test/fixtures/site-cases/nd.json is one such sample, and every case in it holds.
 'use strict';
 const path = require('path');
 const fs = require('fs');
@@ -16,6 +18,10 @@ const OUT = path.join(__dirname, '..', 'test', 'fixtures', 'site-cases');
 const DATE = '2026-12-13';   // engines that read the date (Maine poverty guideline year, Vermont reserve) get this one
 const DATED = ['me', 'vt'];
 const PER_STATE = 400;
+// Each state's generator seed: its place in the order the states were added (the first release's 20, then later ones), so
+// adding a state never changes another state's cases.
+const ADDED = ['ak', 'ar', 'az', 'ca', 'ga', 'id', 'in', 'me', 'mo', 'nd', 'ne', 'ny', 'pa', 'ri', 'sc', 'tn', 'tx', 'vt', 'wa', 'wi',
+  'al', 'dc', 'de', 'ia', 'ky', 'nm', 'sd', 'ut', 'wy'];
 
 import('../src/states.mjs').then(({ STATES: META, STATE_CODES: STATES }) => {
 
@@ -76,7 +82,8 @@ let total = 0;
 const canon = (k, v) => (typeof v === 'number' && isFinite(v) && v !== 0 ? Number(v.toPrecision(10)) : v);
 const sha = (x) => crypto.createHash('sha256').update(x).digest('hex');
 for (const s of STATES) {
-  const rand = rng(STATES.indexOf(s) + 1);
+  if (!ADDED.includes(s)) throw new Error(`${s}: add it to ADDED`);
+  const rand = rng(ADDED.indexOf(s) + 1);
   // Every input the suite sent, or an evenly spaced sample of 200 when the suite sends more (North Dakota's and New York's
   // suites loop over thousands of incomes).
   const all = [...seen[s].values()];

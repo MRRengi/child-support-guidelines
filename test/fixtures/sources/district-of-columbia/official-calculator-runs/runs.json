@@ -1,0 +1,1324 @@
+{
+ "note": "Inputs are annual dollars as entered in the OAG Guideline Calculator (https://csgc.oag.dc.gov/application/main/intro.aspx). Parent A = \"m\" fields, Parent B = \"f\" fields. Parent keys: gi gross income; ss and med = Social Security and Medicare tax due on self-employment income; alimPaid alimony paid to the other parent; alimRec alimony received; csPaid child support actually paid under other orders; ssdi SSDI derivative benefits paid to the children through that parent; kidsHome other children in the home the parent must support. formFields are the expense boxes as filled: on the sole custody form boxes ending 1 are the parent entitled to receive support and boxes ending 2 the parent with the legal duty to pay (whatever the page labels say), on the shared form 1 = Parent A and 2 = Parent B; expensesPaid shows the same amounts by parent, as the result pages print them. monthly = \"Adjusted Presumptive Child Support Obligation Per Month\" on the saved page.",
+ "runs": [
+  {
+   "id": "R01",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 60000
+   },
+   "parentB": {
+    "gi": 36000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 801.0,
+   "sha1": "9fdf5ae19bdbc5d345241a936e4b47ccb346b8cb"
+  },
+  {
+   "id": "R02",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 62700
+   },
+   "parentB": {
+    "gi": 37300
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 842.0,
+   "sha1": "fcc736fadc33e311e1d85fc76562b19ab852e724"
+  },
+  {
+   "id": "R03",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 63500
+   },
+   "parentB": {
+    "gi": 36500
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 856.0,
+   "sha1": "5369bc80ddff84bfeadf1ece3ec0a304bffcf054"
+  },
+  {
+   "id": "R04",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 24000
+   },
+   "parentB": {
+    "gi": 30000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 265.0,
+   "sha1": "30da188d066ccb19de21d9b6bf9016cba3ba300d"
+  },
+  {
+   "id": "R05",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 21000
+   },
+   "parentB": {
+    "gi": 30000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 75.0,
+   "sha1": "6408bc725e3525d4dc23462387c84f77fd924c21"
+  },
+  {
+   "id": "R06",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 15000
+   },
+   "parentB": {
+    "gi": 30000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 75.0,
+   "sha1": "b7e9b1e519b25a5bd41e9e1d0eeba0cceee3eb21"
+  },
+  {
+   "id": "R07",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 0
+   },
+   "parentB": {
+    "gi": 50000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 75.0,
+   "sha1": "c504314766b65185e3decb5d20a442af7b9c1355"
+  },
+  {
+   "id": "R08",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 3,
+   "parentA": {
+    "gi": 50000
+   },
+   "parentB": {
+    "gi": 0
+   },
+   "expensesPaid": {
+    "A": {
+     "childCare": 6000
+    },
+    "B": {}
+   },
+   "formFields": {
+    "CCC2": 6000
+   },
+   "monthly": 1245.0,
+   "sha1": "430edbd8b2c211c025b281fe288f44a9a1c33058"
+  },
+  {
+   "id": "R09",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 2,
+   "parentA": {
+    "gi": 250000
+   },
+   "parentB": {
+    "gi": 50000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 3003.0,
+   "sha1": "a9ba92b0ceb2979adba6ba0cbcc021270900e3c2"
+  },
+  {
+   "id": "R10",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "shared",
+   "custodialParent": null,
+   "daysWithParentA": 146,
+   "children": 2,
+   "parentA": {
+    "gi": 80000
+   },
+   "parentB": {
+    "gi": 40000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 850.0,
+   "sha1": "e23ef39a1a1f51a80171ed09eaf343453079f969"
+  },
+  {
+   "id": "R11",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "shared",
+   "custodialParent": null,
+   "daysWithParentA": 128,
+   "children": 1,
+   "parentA": {
+    "gi": 100000
+   },
+   "parentB": {
+    "gi": 20000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 1121.0,
+   "sha1": "55c4eee8748f3619e1ee26ffdf9641e11eca6c5b"
+  },
+  {
+   "id": "R12",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 60000,
+    "kidsHome": 1
+   },
+   "parentB": {
+    "gi": 36000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 709.0,
+   "sha1": "6150fd2d04f69cb202182d0a49bcf0065264111c"
+  },
+  {
+   "id": "R13",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 60000,
+    "alimPaid": 6000,
+    "csPaid": 3000
+   },
+   "parentB": {
+    "gi": 36000,
+    "alimRec": 6000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 692.0,
+   "sha1": "743f945bcd976ed4cf01d0a8a808e9e77280280d"
+  },
+  {
+   "id": "R14",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 60000,
+    "ss": 3720,
+    "med": 870
+   },
+   "parentB": {
+    "gi": 36000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 789.0,
+   "sha1": "c1f0c4626b47b785e7f0daa77ad6268d00ff6477"
+  },
+  {
+   "id": "R15",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 60000
+   },
+   "parentB": {
+    "gi": 36000
+   },
+   "expensesPaid": {
+    "A": {
+     "medical": 500,
+     "childCare": 6000
+    },
+    "B": {
+     "health": 1200
+    }
+   },
+   "formFields": {
+    "CHIA1": 1200,
+    "CME2": 500,
+    "CCC2": 6000
+   },
+   "monthly": 657.0,
+   "sha1": "f13a89b06cd9ffd709b11870bb0f3562ec2ff49a"
+  },
+  {
+   "id": "R16",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 60000,
+    "ssdi": 3000
+   },
+   "parentB": {
+    "gi": 36000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 598.0,
+   "sha1": "aa8440f481d6b849f9dd53266098a754d07c9109"
+  },
+  {
+   "id": "R17",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 5,
+   "parentA": {
+    "gi": 90000
+   },
+   "parentB": {
+    "gi": 60000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 1902.0,
+   "sha1": "5c45312d230202b46a288d8fd3853bf5bfc09aac"
+  },
+  {
+   "id": "R18",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 60001
+   },
+   "parentB": {
+    "gi": 36000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 818.0,
+   "sha1": "bc263f10778da22b16b566d72bc49c3e2056a6e1"
+  },
+  {
+   "id": "R19",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "A",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 36000
+   },
+   "parentB": {
+    "gi": 60000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 801.0,
+   "sha1": "123cb01f43da41481755e9df66ce59c58f579e83"
+  },
+  {
+   "id": "R20",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "shared",
+   "custodialParent": null,
+   "daysWithParentA": 150,
+   "children": 2,
+   "parentA": {
+    "gi": 26000
+   },
+   "parentB": {
+    "gi": 30000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 87.0,
+   "sha1": "7555d8377c9b82d6609dc941a07e221e504518db"
+  },
+  {
+   "id": "R21",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "shared",
+   "custodialParent": null,
+   "daysWithParentA": 182,
+   "children": 2,
+   "parentA": {
+    "gi": 50000
+   },
+   "parentB": {
+    "gi": 50000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 0.0,
+   "sha1": "76931914cad389c9e6731c978c4b1f73cd737057"
+  },
+  {
+   "id": "R22",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 6000
+   },
+   "parentB": {
+    "gi": 5000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 75.0,
+   "sha1": "52d1aebed6dd56d46e3eee4357b79f806fb3327c"
+  },
+  {
+   "id": "R23",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 2,
+   "parentA": {
+    "gi": 40000
+   },
+   "parentB": {
+    "gi": 20000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {
+     "health": 20000
+    }
+   },
+   "formFields": {
+    "CHIA1": 20000
+   },
+   "monthly": 1599.0,
+   "sha1": "cd6b290acc5b8772780b054000791848a087fbeb"
+  },
+  {
+   "id": "R24",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 2,
+   "parentA": {
+    "gi": 60000
+   },
+   "parentB": {
+    "gi": 36000,
+    "kidsHome": 2
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 1116.0,
+   "sha1": "70df6aa25e5a7a190b8137ab7e0e8f9d20d14329"
+  },
+  {
+   "id": "R25",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "shared",
+   "custodialParent": null,
+   "daysWithParentA": 200,
+   "children": 3,
+   "parentA": {
+    "gi": 90000
+   },
+   "parentB": {
+    "gi": 30000
+   },
+   "expensesPaid": {
+    "A": {
+     "health": 2400
+    },
+    "B": {
+     "childCare": 9000
+    }
+   },
+   "formFields": {
+    "CHIA1": 2400,
+    "CCC2": 9000
+   },
+   "monthly": 1218.0,
+   "sha1": "02dc4915729700dd406136d5b176ceb0ffa97049"
+  },
+  {
+   "id": "R26",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 4,
+   "parentA": {
+    "gi": 240000
+   },
+   "parentB": {
+    "gi": 0
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 4452.0,
+   "sha1": "d8c434e3a2a87615d3f3633543482da3786b45e1"
+  },
+  {
+   "id": "R27",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 0
+   },
+   "parentB": {
+    "gi": 0
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 75.0,
+   "sha1": "75e9b8d4e5c02b089b9616832e888c8b2a4bdcd8"
+  },
+  {
+   "id": "R28",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 30000,
+    "kidsHome": 3
+   },
+   "parentB": {
+    "gi": 30000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 124.0,
+   "sha1": "fb447cc6e4dbd04b5577d5e437d39c085f62fd6d"
+  },
+  {
+   "id": "R29",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 2,
+   "parentA": {
+    "gi": 23000
+   },
+   "parentB": {
+    "gi": 30000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 182.0,
+   "sha1": "53a11152910ea95d4075eb37e1c3253a06095a84"
+  },
+  {
+   "id": "R30",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "shared",
+   "custodialParent": null,
+   "daysWithParentA": 237,
+   "children": 2,
+   "parentA": {
+    "gi": 30000
+   },
+   "parentB": {
+    "gi": 90000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 1259.0,
+   "sha1": "d40041cc59ec2d4fd1f82c5afdac64e376940b86"
+  },
+  {
+   "id": "R31",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 2,
+   "parentA": {
+    "gi": 60000
+   },
+   "parentB": {
+    "gi": 0
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {
+     "childCare": 10000
+    }
+   },
+   "formFields": {
+    "CCC1": 10000
+   },
+   "monthly": 2053.0,
+   "sha1": "3a4150e0ec6f122ed8bc7bbb9ac2583d523b6568"
+  },
+  {
+   "id": "R32",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 30000,
+    "ssdi": 12000
+   },
+   "parentB": {
+    "gi": 30000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 0.0,
+   "sha1": "dd0e8398031e0aa38789b70235ad1cd54a0ba7d9"
+  },
+  {
+   "id": "R33",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 60000
+   },
+   "parentB": {
+    "gi": 36000
+   },
+   "expensesPaid": {
+    "A": {
+     "health": 30000
+    },
+    "B": {}
+   },
+   "formFields": {
+    "CHIA2": 30000
+   },
+   "monthly": 0.0,
+   "sha1": "7dd8cc3c95b5b01b12551698c4d8bbc44bb43805"
+  },
+  {
+   "id": "R34",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 23989
+   },
+   "parentB": {
+    "gi": 30000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 264.0,
+   "sha1": "84a5df5d35632d1d808e9793544eac548afdc0ef"
+  },
+  {
+   "id": "R35",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "shared",
+   "custodialParent": null,
+   "daysWithParentA": 170,
+   "children": 1,
+   "parentA": {
+    "gi": 20000
+   },
+   "parentB": {
+    "gi": 20000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 75.0,
+   "sha1": "6a1380de9dcbd987595975d0c9e53376db336056"
+  },
+  {
+   "id": "R36",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 3000
+   },
+   "parentB": {
+    "gi": 100000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 75.0,
+   "sha1": "61f8026d86b700204af294a1bbf523f702bc79f5"
+  },
+  {
+   "id": "R37",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 2,
+   "parentA": {
+    "gi": 50000,
+    "kidsHome": 5
+   },
+   "parentB": {
+    "gi": 20000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 769.0,
+   "sha1": "5fe38d2520476c81f4efd81e24514b66c3abf497"
+  },
+  {
+   "id": "R38",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "shared",
+   "custodialParent": null,
+   "daysWithParentA": 200,
+   "children": 2,
+   "parentA": {
+    "gi": 100000
+   },
+   "parentB": {
+    "gi": 20000
+   },
+   "expensesPaid": {
+    "A": {
+     "health": 6000,
+     "childCare": 12000
+    },
+    "B": {}
+   },
+   "formFields": {
+    "CHIA1": 6000,
+    "CCC1": 12000
+   },
+   "monthly": 626.0,
+   "sha1": "735126e65405a0fea8d458bde79ce61465c90d9f"
+  },
+  {
+   "id": "R39",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 2,
+   "parentA": {
+    "gi": 120000
+   },
+   "parentB": {
+    "gi": 60000
+   },
+   "expensesPaid": {
+    "A": {
+     "health": 600,
+     "medical": 400,
+     "childCare": 2000
+    },
+    "B": {
+     "health": 3000,
+     "medical": 1000,
+     "childCare": 8000
+    }
+   },
+   "formFields": {
+    "CHIA1": 3000,
+    "CME1": 1000,
+    "CCC1": 8000,
+    "CHIA2": 600,
+    "CME2": 400,
+    "CCC2": 2000
+   },
+   "monthly": 2550.0,
+   "sha1": "3c8a9a4538aa978d7cb8ecbbc9f9dc63d0c68d77"
+  },
+  {
+   "id": "R40",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 4,
+   "parentA": {
+    "gi": 57000
+   },
+   "parentB": {
+    "gi": 30000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 1361.0,
+   "sha1": "2492f05a81e40026ee73b368854519b8e8bc58de"
+  },
+  {
+   "id": "R41",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "shared",
+   "custodialParent": null,
+   "daysWithParentA": 219,
+   "children": 2,
+   "parentA": {
+    "gi": 40000
+   },
+   "parentB": {
+    "gi": 80000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 850.0,
+   "sha1": "63d12cdbc6a8afa807166bd56f39ce86a87d894a"
+  },
+  {
+   "id": "R42",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 3,
+   "parentA": {
+    "gi": 30000
+   },
+   "parentB": {
+    "gi": 13200
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 765.0,
+   "sha1": "ef7d5468c0140881cdf8b87b010cabd1379d7603"
+  },
+  {
+   "id": "R43",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 3,
+   "parentA": {
+    "gi": 33400
+   },
+   "parentB": {
+    "gi": 20000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 811.0,
+   "sha1": "7a15ef72947792c6a4b2e875316f65e6fa535068"
+  },
+  {
+   "id": "R44",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 3,
+   "parentA": {
+    "gi": 100000
+   },
+   "parentB": {
+    "gi": 32000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 1930.0,
+   "sha1": "b2651fb331874993042127a184e1d8eedf75568c"
+  },
+  {
+   "id": "R45",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 4,
+   "parentA": {
+    "gi": 200000
+   },
+   "parentB": {
+    "gi": 36400
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 3744.0,
+   "sha1": "7854153ab4e6fe8f2408a134fe89a77c3a48077b"
+  },
+  {
+   "id": "R46",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 60000,
+    "alimPaid": 10000,
+    "csPaid": 2000,
+    "kidsHome": 1
+   },
+   "parentB": {
+    "gi": 36000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 575.0,
+   "sha1": "5e3ba99968901633c54f8c2f7687ae2a3a63c834"
+  },
+  {
+   "id": "R47",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 60000
+   },
+   "parentB": {
+    "gi": 10000,
+    "kidsHome": 2
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 868.0,
+   "sha1": "d8d1520d77387e18daedbca44c3863b3400b75dc"
+  },
+  {
+   "id": "R48",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "shared",
+   "custodialParent": null,
+   "daysWithParentA": 146,
+   "children": 2,
+   "parentA": {
+    "gi": 90000,
+    "ssdi": 2400
+   },
+   "parentB": {
+    "gi": 30000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 920.0,
+   "sha1": "554cf0d091e0f0600cbdf15ba9e1279ff39a66d9"
+  },
+  {
+   "id": "R49",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 30000,
+    "csPaid": 40000
+   },
+   "parentB": {
+    "gi": 36000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 75.0,
+   "sha1": "aa24d6ee3770dbbfb4954235e16331b03be16797"
+  },
+  {
+   "id": "R50",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 15000,
+    "ssdi": 6000
+   },
+   "parentB": {
+    "gi": 30000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 0.0,
+   "sha1": "e5c3ec2357e0049ded61cf74ba7cc355ade1737d",
+   "note": "second set of runs made the same day with the same runner (file X1.html of that set)"
+  },
+  {
+   "id": "R51",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 20400,
+    "ssdi": 600
+   },
+   "parentB": {
+    "gi": 30000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 75.0,
+   "sha1": "c852d74be729c22bc326cce3cde084c7341d9ca0",
+   "note": "second set of runs made the same day with the same runner (file X5.html of that set)"
+  },
+  {
+   "id": "R52",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 18000
+   },
+   "parentB": {
+    "gi": 30000
+   },
+   "expensesPaid": {
+    "A": {
+     "childCare": 12000
+    },
+    "B": {}
+   },
+   "formFields": {
+    "CCC2": 12000
+   },
+   "monthly": 75.0,
+   "sha1": "bd2749ce7dc698db7a2f25378457bb565ae8b732",
+   "note": "second set of runs made the same day with the same runner (file X2.html of that set)"
+  },
+  {
+   "id": "R53",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 60600,
+    "kidsHome": 1
+   },
+   "parentB": {
+    "gi": 40000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 717.0,
+   "sha1": "b89068e8c15c16c992240dd89b3e9bad88334530",
+   "note": "second set of runs made the same day with the same runner (file X3.html of that set)"
+  },
+  {
+   "id": "R54",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 60601,
+    "kidsHome": 1
+   },
+   "parentB": {
+    "gi": 40000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 717.0,
+   "sha1": "07c90db61c771e7ddfbbb450ddfce1229625b21c",
+   "note": "second set of runs made the same day with the same runner (file X4.html of that set)"
+  },
+  {
+   "id": "R55",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 1,
+   "parentA": {
+    "gi": 20000,
+    "ssdi": 3000
+   },
+   "parentB": {
+    "gi": 30000
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 98.0,
+   "sha1": "0722e04aa8a8e0e2bc9f85bd3a590ab75842a1e3",
+   "note": "second set of runs made the same day with the same runner (file X6.html of that set)"
+  },
+  {
+   "id": "R56",
+   "fetched": "2026-11-15",
+   "url": "https://csgc.oag.dc.gov/application/main/reviewso.aspx",
+   "custody": "sole",
+   "custodialParent": "B",
+   "daysWithParentA": null,
+   "children": 4,
+   "parentA": {
+    "gi": 30000,
+    "ssdi": 3000
+   },
+   "parentB": {
+    "gi": 0
+   },
+   "expensesPaid": {
+    "A": {},
+    "B": {}
+   },
+   "formFields": {},
+   "monthly": 785.0,
+   "sha1": "97bdbd574d2fa11e8046359afb1bc952db7d7800",
+   "note": "second set of runs made the same day with the same runner (file X7.html of that set)"
+  }
+ ]
+}

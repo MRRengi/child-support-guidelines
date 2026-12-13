@@ -1,0 +1,1764 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta id="Meta1" http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="CSE, Kentucky Child support, Child Support, KY Child Support, Child Support KY, Child Support Kentucky, Child Support Enforcement,
+          KY Support Enforcement, Kentucky Support Enforcement, KY Child Support Enforcement, Kentucky Child Support Enforcement, Child Support Payment,
+          Child Support Office, Kentucky Child Support Payment, Kentucky Child Support Office, KY Child Support Payment, KY Child Support Office,
+          KY Child Support Application, Kentucky Child Support Application">
+    <meta name="description" content="Welcome to the Kentucky Division of Child Support mobile friendly website. If you have a case with our agency and wish to obtain payment
+          and balance information from a mobile device, login or register here. If you wish to obtain detailed information about your case or the services provided by our agency,
+          it is best to use the Desktop View from a personal computing device.">
+    <title>Estimate Child Support - Kentucky Child Support</title>
+    <script type="text/javascript" src="/ruxitagentjs_ICA7NVfgqrtux_10349261020121938.js" data-dtconfig="rid=RID_1056265838|rpid=1491883737|domain=ky.gov|reportUrl=/rb_bf55073jwt|app=ea7c4b59f27d43eb|cuc=vpxi9clk|srtbv=4|owasp=1|mel=100000|featureHash=ICA7NVfgqrtux|lastModification=1794188073202|tp=500,50,0|rdnt=1|uxrgce=1|srbbv=3|agentUri=/ruxitagentjs_ICA7NVfgqrtux_10349261020121938.js"></script><link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css">
+
+
+    <link rel="stylesheet" href="/css/chfs.css">
+    <link rel="stylesheet" href="/css/chfs_nav.css">
+    <link href="/lib/datatables/css/jquery.dataTables.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/agency.css">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <link rel="apple-touch-icon-precomposed" href="/icon.png">
+    <script src="/lib/jquery/dist/jquery.min.js"></script>
+    <script src="/lib/datatables/js/jquery.dataTables.js"></script>
+    <link href="/css/skiplinks.css" rel="stylesheet">
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-186620393-4"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date());
+            gtag('config', 'UA-186620393-4');
+        </script>
+    <style>
+        #divSpinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 3em;
+            width: 3em;
+            position: fixed;
+            left: 45%;
+            top: 15em;
+            z-index: 999;
+        }
+    </style>
+    <script>
+        function fnClearErrorSuccessMessages()
+        {
+            $('#lblSuccessMessage').html('');
+            $('#lblErrorMessage').html('');
+            $('#divSuccessMessage').hide();
+            $('#divErrorMessage').hide();
+        }
+
+        function GetToken() {
+
+            return 'CfDJ8OrhwE7NPgdMrdJa87mnZtj-ihFi_B_ngDp2WfyiAiIo6c9T8ppyTZ_3awLbvJLHuxLGfq1X_2cE0hKDZojNQsiDePXjpJGAYb-9o9BLFAJqN9u2OktIX_F9LUkbHyxiAH5y9FYnXWvzCUIWA2NfG4I';
+        }
+        function fnGetErrMsg(xhr, exception) {
+            var msg = '';
+            try {
+                if (xhr.status === 0) {
+                    msg = xhr.statusText + ' : ' + exception + ' : Connection/Network error';
+                } else if (xhr.status == 400) {
+                    msg = xhr.statusText + ' : ' + exception + ' : Bad request / AntiForgery token invalid. [400]';
+                } else if (xhr.status == 404) {
+                    msg = xhr.statusText + ' : ' + exception + ' : Page not found. [404]';
+                } else if (xhr.status == 500) {
+                    msg = xhr.statusText + ' : ' + exception + ' : Internal Server Error [500]';
+                } else if (exception === 'parsererror') {
+                    msg = xhr.statusText + ' : ' + exception + ' : Requested JSON parse failed';
+                } else if (exception === 'timeout') {
+                    msg = xhr.statusText + ' : ' + exception + ' : Time out error';
+                } else if (exception === 'abort') {
+                    msg = xhr.statusText + ' : ' + exception + ' : Ajax request aborted';
+                } else {
+                    msg = xhr.statusText + ' : ' + exception + ' : Unhandled Error.\n' ;
+                }
+            }
+            catch (err) {
+                var guid = fnLogAjaxError('fnGetErrMsg()',err,'_Layout.cshtml')
+                msg = guid + '~Error in method fnGetErrMsg() ' + err;
+            }
+            return msg;
+        }
+
+        function fnLogAjaxError(methodName, errorThrown, appName) {
+            var msg = '';
+            try {
+                var guid;
+                $.ajaxSetup({
+                    async: false
+                });
+                $.post("/ObCalc/LogExceptionFromUI",
+                    {
+                        //__RequestVerificationToken: GetToken(),
+                        errorMessage: errorThrown,
+                        methodName: methodName,
+                        //processName: processName,
+                        appName: appName
+                    }, function (data) {
+                        guid = data;
+                    })
+                $.ajaxSetup({
+                    async: true
+                });
+                return guid;
+            }
+            catch (err) {
+                //var guid = fnLogAjaxError('fnGetErrMsg()', err, '_Layout.cshtml')
+                msg = guid + '~Error in method fnLogAjaxError() ' + err;
+            }
+            return msg;
+
+        }
+
+
+        function fnNumberOnly(evt) {
+            var msg = '';
+            try {
+                var charCode = (evt.which) ? evt.which : event.keyCode
+                if (charCode > 31 && (charCode < 48 || charCode > 57))
+                    return false;
+                return true;
+            }
+            catch (err) {
+                msg = guid + '~Error in method fnNumberOnly() ' + err;
+            }
+            return false;
+
+        }
+
+        function fnCharactersOnly(evt) {
+            var msg = '';
+            try {
+                var vulnerableCharactersList = ["&#", "<!", "</", "<?", "<a", "<b", "<c", "<d", "<e", "<f", "<g", "<h", "<i", "<j", "<k", "<l", "<m", "<n", "<o", "<p", "<q", "<r", "<s", "<t", "<u", "<v", "<w", "<x", "<y", "<z", "<A", "<B", "<C", "<D", "<E", "<F", "<G", "<H", "<I", "<J", "<K", "<L", "<M", "<N", "<O", "<P", "<Q", "<R", "<S", "<T", "<U", "<V", "<W", "<X", "<Y", "<Z"];
+                var charCode = String.fromCharCode(evt.which || event.keyCode);
+                var futureValue = $("#" + evt.id).val() + charCode;
+                for (var i = 0; i < vulnerableCharactersList.length; i++) {
+                    if (futureValue.indexOf(vulnerableCharactersList[i]) != -1) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+            catch (err) {
+                msg = guid + '~Error Occured with the method fnCharactersOnly()' + err;
+            }
+            return false;
+        }
+
+        if('False'=='True' && 'False' == 'False')
+        {
+            fnStartTimeOutTicker();
+        }
+
+        function SessionTimeout() {
+            try {
+                window.location = '/Error/SessionTimeOut';
+            }
+            catch (err) {
+                msg = guid + '~Error in method fnNumberOnly() ' + err;
+            }
+            return false;
+        }
+        var timeOutVal;
+        function fnClearTimeOutTicker()
+        {
+            try {
+                if (timeOutVal != undefined) {
+                    clearTimeout(timeOutVal);
+                }
+            }
+            catch (err) {
+
+            }
+        }
+
+        function fnStartTimeOutTicker()
+        {
+            if ('False' == 'True' && 'False' == 'False') {
+                timeOutVal = setTimeout('SessionTimeout()', (60000 * 20));
+            }
+        }
+
+        function fnRestartTimeOutTicker()
+        {
+            fnClearTimeOutTicker();
+            fnStartTimeOutTicker();
+        }
+
+        function ShowLoading() {
+            $('#divSpinner').removeClass("hidden");
+        }
+        function HideLoading() {
+            $('#divSpinner').addClass("hidden");
+        }
+
+    </script>
+</head>
+<body>
+<form action="/ObCalc/EstimateChildSupport" id="__AjaxAntiForgeryForm" method="post">        <button type="submit" style="display:none"></button>
+<input name="__RequestVerificationToken" type="hidden" value="CfDJ8OrhwE7NPgdMrdJa87mnZtj-ihFi_B_ngDp2WfyiAiIo6c9T8ppyTZ_3awLbvJLHuxLGfq1X_2cE0hKDZojNQsiDePXjpJGAYb-9o9BLFAJqN9u2OktIX_F9LUkbHyxiAH5y9FYnXWvzCUIWA2NfG4I"></form>    <div class="centered">
+    <ul class="ym-skiplinks">
+            <li><a tabindex="1" class="ym-skip text-white" style="font-size:x-small" href="#main-navbar">Skip to Main Navigation (Press Enter)</a></li>
+            <li><a tabindex="2" class="ym-skip text-white" style="font-size:x-small" href="#main">Skip to Main Content (Press Enter)</a></li>
+    </ul>
+    </div>
+    <header>
+        
+
+<nav class="navbar-CHFS navbar-expand-md fixed-top-sm justify-content-between flex-nowrap bg-custom-2 py-0 py-md-0" aria-label="KY Header">
+    <div class="container-fluid">
+        <div>
+            <a href="http://ky.gov" style="padding-top:0.75rem;" class="navbar-brand text-white" aria-label="Kentucky.Gov">Ky.<small>gov</small></a>
+            <p style="font-size:0.75em;" class="navbar-text navbar-text-kytagline hidden-xs text-white">An Official Website of the Commonwealth of Kentucky</p>
+        </div>
+        <div>
+            <ul class="navbar-nav float-right text-right displayinlineul">
+                <li class="nav-item navfontsize displayinlineli">
+                    <a class="nav-link-CHFS-cultureSelected" href="/Home/CultureManagement?culture=en&amp;returnUrl=~%2FObCalc%2FEstimateChildSupport" id="lnkEnglishCulture">English</a>
+                </li>
+                <li class="nav-item navfontsize nav-link-CHFS-culture displayinlineli">
+                    |
+                </li>
+                <li class="nav-item navfontsize displayinlineli">
+                    <a class="nav-link-CHFS-culture" href="/Home/CultureManagement?culture=es&amp;returnUrl=~%2FObCalc%2FEstimateChildSupport" id="lnkSpanishCulture">Español</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<nav class="navbar-CHFS navbar-expand-md navbar-toggleable-sm navbar-dark  box-shadow justify-content-between" id="main-navbar" aria-label="Kentucky Child Support Header">
+    <div class="container">
+        <a class="navbar-brand text-white" style="text-decoration:none" href="/">
+            <img alt="CHFS Logo" class="navbrandimage" src="/Images/chfs_logo_new.png">
+            <img alt="Kentucky Child Support Logo" class="navbrandchild" src="/Images/KY-Child2.png">
+        </a>
+        
+                <button class="navbar-toggler" type="button" data-toggle="collapse" style="float:right;" data-target="#collapsibleNavbarHeader" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-md-inline-flex justify-content-end" id="collapsibleNavbarHeader" style="">
+                    <ul class="navbar-nav float-right text-right dropdownlistmenupadding" style="min-width:4.8em">
+                        <li class="nav-item navfontsize">
+                            <button class="btn text-white btn-clear" role="link" style="text-transform:capitalize;" onclick="location.href='/home/welcome'">Home</button>
+                        </li>
+                        <!-- Dropdown -->
+                        <li class="nav-item dropdown navfontsize">
+                            <button class="btn nav-link-CHFS text-white btn-clear" type="button" role="button" data-toggle="dropdown" aria-expanded="false" style="text-transform:capitalize;">
+                                Menu <span class="caret"></span>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-right">
+                                <a class="dropdown-item dropdownitemsfontsize" href="/Account/MyAccount">My Account - Mobile View</a>
+                                <a class="dropdown-item dropdownitemsfontsize" href="https://kentuckychildsupport.ky.gov/csws/participant/MemberLandingPage.aspx">My Account - Desktop View</a>
+                                <a class="dropdown-item dropdownitemsfontsize" href="/Home/FindOffice">Locate Office</a>
+                                <a class="dropdown-item dropdownitemsfontsize" href="/ObCalc/EstimateSupportDisclaimer">Estimate Support</a>
+                                <a class="dropdown-item dropdownitemsfontsize" href="/Home/Contact">Contact Us</a>
+                                <a class="dropdown-item dropdownitemsfontsize" href="/Home/Help">Help</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+    </div>
+</nav>
+<script>
+    $(document).ready(function () {
+        try {
+            if ('False'!='True') {
+                var isUserAuthenticated = 'False';
+                if (isUserAuthenticated == "True") {
+                    fnSaveAuditDataForLogIn();
+                }
+            }
+        }
+        catch (err) {
+            var guid = fnLogAjaxError('Document.ready()/fnSaveAuditDataForLogIn()', err, '_Header.cshtml');
+            $('#lblErrorMessage').html(err + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+            $('#divErrorMessage').show();
+            $('#divSuccessMessage').hide();
+            $('html, body').animate({
+                scrollTop: $("#main-navbar").offset().top - 50
+            }, 1000);
+        }
+    });
+
+    function fnSaveAuditDataForLogIn() {
+        try {
+            $.ajax({
+                url: '/Account/SaveAuditDataForLogIn',
+                type: "POST",
+                cache: false,
+                data: {
+                    __RequestVerificationToken: GetToken(),
+                },
+                success: function (data) {
+                    fnRestartTimeOutTicker();
+                    if (typeof (data) == 'string' && data.toUpperCase().indexOf('ERROR:') == 0) {
+                        $('#lblErrorMessage').html(data.substring(6));
+                        $('#divErrorMessage').show();
+                        $('#divSuccessMessage').hide();
+                    }
+                },
+                error: function (xhr, exception) {
+                    var errMsg = fnGetErrMsg(xhr, exception);
+                    var guid = fnLogAjaxError('/Account/SaveAuditDataForLogIn', errMsg, 'MyAccount.cshtml');
+                    $('#lblErrorMessage').html(errMsg + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+                    $('#divErrorMessage').show();
+                    $('#divSuccessMessage').hide();
+                    $('html, body').animate({
+                        scrollTop: $("#main-navbar").offset().top - 50
+                    }, 1000);
+                    return;
+                },
+                complete: function () {
+
+                }
+            });
+        }
+        catch (err) {
+            var guid = fnLogAjaxError('fnSaveAuditDataForLogIn()', err, '_Header.cshtml');
+            $('#lblErrorMessage').html(err + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+            $('#divErrorMessage').show();
+            $('#divSuccessMessage').hide();
+            $('html, body').animate({
+                scrollTop: $("#main-navbar").offset().top - 50
+            }, 1000);
+        }
+    };
+</script>                
+    </header>
+
+    <div class="container">
+        <div id="divSuccessMessage" style="display:none">
+            <div class="row">
+                <div class="form-group col-md-12" id="divlblSuccessMessage">
+                    <label id="lblSuccessMessage" class="text-success"></label>
+                </div>
+            </div>
+        </div>
+        <div id="divErrorMessage" style="display:none;">
+            <div class="row">
+                <div class="form-group col-md-12" id="divlblErrorMessage">
+                    <label class="text-danger" id="lblErrorMessage"></label>
+                </div>
+            </div>
+        </div>
+        <div class="spinner-border hidden" role="progressbar" id="divSpinner"></div>
+        <div id="main">
+        <main role="main" class="pb-3">
+            <link href="/css/obligationcalculation.css" rel="stylesheet">
+
+
+<div class="container form-group">
+    <p class="h3"><label>Estimate Child Support</label></p> 
+    <div id="divMain" style="display: none;">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div title="Parent Names and Children information" class="panel-title labelh3 col-md-12">Parent Names and Children information</div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-body" aria-label="body">
+                <div class="row">
+                    <div class="form-group col-md-12">
+                        <div class="col-md-12">
+                            <label for="txtCustodialParentName">Parent A (Custodial Parent)</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input autocomplete="on" class="form-control col-md-4" id="txtCustodialParentName" maxlength="35" name="txtCustodialParentName" onblur="fnUpdateCustodialParentName();" oninput="return fnValidateCustodialParentName();" onkeypress="return fnCharactersOnly(this);" placeholder="Parent A Name" title="Parent A Name" type="text" value="">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group col-md-12">
+                        <div class="col-md-12">
+                            <label for="txtNonCustodialParentName">Parent B (Non-Custodial Parent)</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input autocomplete="on" class="form-control col-md-4" id="txtNonCustodialParentName" maxlength="35" name="txtNonCustodialParentName" onblur="fnUpdateNonCustodialParentName();" oninput="return fnValidateNonCustodialParentName();" onkeypress="return fnCharactersOnly(this);" placeholder="Parent B Name" title="Parent B Name" type="text" value="">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group col-md-12">
+                        <div class="col-md-12"><label for="txtNumberOfChildren">How many children would be involved in this action?</label></div>
+                        <div class="col-md-6">
+                            <input class="form-control col-md-3" id="txtNumberOfChildren" maxlength="2" name="txtNumberOfChildren" oninput="return fnValidateNumberOfChildren(this);" onkeypress="return fnNumberOnly(this);" placeholder="0" required="required" title="Number of Children" type="text" value="">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group col-md-12">
+                        <div class="col-md-12"><label for="txtCurrentObligationSupport">Enter your current child support obligation amount, if any</label></div>
+                        <div class="col-md-6">
+                            <input class="form-control col-md-3 currency-input" id="txtCurrentObligationSupport" maxlength="8" name="txtCurrentObligationSupport" onkeypress="return fnNumberOnly(this);" onkeyup="return fnFormatAndValidateObligationChildSupport(this);" placeholder="0.00" title="Enter your current child support obligation amount, if any" type="text" value="">
+                            <div class="obligationFrequency">
+                                <span class="obligationFrequencyPeriod">Per Month</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group col-md-12">
+                        <div class="col-md-12">
+                            <label>Is shared parenting time court-ordered or approved and consistently exercised?</label>
+                            <div class="form-check form-check-inline">
+                                <input type="radio" id="rdoSharedParentingTimeYes" name="rdoIsSharedParentingApplies" value="true" class="form-check-input" onclick="fnToggleSharedParenting(true)">
+                                <label for="rdoSharedParentingTimeYes" class="form-check-label">Yes</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input type="radio" id="rdoSharedParentingTimeNo" name="rdoIsSharedParentingApplies" value="false" class="form-check-input" onclick="fnToggleSharedParenting(false)" checked="">
+                                <label for="rdoSharedParentingTimeNo" class="form-check-label">No</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="divSharedParentingSection" style="display: none;">
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <div class="col-md-12">
+                                <label for="txtDaysWithCp">Parent A (Custodial Parent)</label>
+                            </div>
+                            <div class="col-md-6">
+                                <input class="form-control col-md-3 currency-input" id="txtDaysWithCp" maxlength="6" name="txtDaysWithCp" onkeypress="return fnNumberOnly(this);" onkeyup="return fnUpdateSharedParentingDays('A');" placeholder="0.00" title="Custodial Parent" type="text" value="">
+                                <div class="obligationFrequency">
+                                    <span class="obligationFrequencyPeriod">Days Per Year</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <div class="col-md-12">
+                                <label for="txtDaysWithNcp">Parent B (Non-Custodial Parent)</label>
+                            </div>
+                            <div class="col-md-6">
+                                <input class="form-control col-md-3 currency-input" id="txtDaysWithNcp" maxlength="6" name="txtDaysWithNcp" onkeypress="return fnNumberOnly(this);" onkeyup="return fnUpdateSharedParentingDays('B');" placeholder="0.00" title="Non-Custodial Parent" type="text" value="">
+                                <div class="obligationFrequency">
+                                    <span class="obligationFrequencyPeriod">Days Per Year</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <div class="row">
+        <div class="col-md-6 panel panel-default" style="padding:0">
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="divEstimateCPInfoText" title="Parent A Financial Information" class="panel-title labelh3 col-md-12">Parent A Financial Information</div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-body" aria-label="body">
+                <div class="row">
+                    <div class="form-group col-md-7">
+                        <div class="form-group">
+                            <label for="txtGrossIncomeOfCp">How much does this parent make (Gross income)?</label>
+                            <div class="financial-input-container">
+                                <input type="text" id="txtGrossIncomeOfCp" name="txtGrossIncomeOfCp" class="form-control currency-input" placeholder="0.00" maxlength="11" onkeypress="return fnNumberOnly(this);">
+                                <span class="incomePeriodPer">per</span>
+                                <select class="form-control incomePeriod" id="ddlGrossIncomeFrequencyOfCp" name="ddlGrossIncomeFrequencyOfCp" title="Frequency"><option value="WKLY">Weekly</option>
+<option value="S-MO">Semi-Monthly</option>
+<option value="BIWK"> Bi-Weekly</option>
+<option value="DAY">Daily</option>
+<option value="QTRY">Quarterly</option>
+<option value="YRLY">Annually</option>
+<option value="MNTH">Monthly</option>
+</select>
+
+                            </div>
+                            <div class="pull-right">
+                                <a href="#/" class="entriesLink no-underline" onclick="fnAddEntry('cpGrossIncome')">+ Add Additional</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label class="h4">Amounts Added (monthly)</label>
+                            <div class="box-header">
+                                <span>Estimator Gross Income</span>
+                            </div>
+                            <div id="divCPGrossIncomeBox" tabindex="0" class="box-container"></div>
+                            <div class="pull-right nowrap">
+                                <a href="#/" class="entriesLink no-underline" onclick="fnRemoveEntry('cpGrossIncome')">- Remove</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-7">
+                        <div class="form-group mb-3">
+                            <label for="txtMaintenancePaymentsOfCp">Enter your deductions for maintenance payments</label>
+                            <div class="financial-input-container">
+                                <input type="text" id="txtMaintenancePaymentsOfCp" name="txtMaintenancePaymentsOfCp" class="form-control currency-input" placeholder="0.00" maxlength="11" onkeypress="return fnNumberOnly(this);">
+                                <span class="incomePeriodPer">per</span>
+                                <select class="form-control incomePeriod" id="ddlMaintenancePaymentsFrequencyOfCp" name="ddlMaintenancePaymentsFrequencyOfCp" title="Frequency"><option value="WKLY">Weekly</option>
+<option value="S-MO">Semi-Monthly</option>
+<option value="BIWK"> Bi-Weekly</option>
+<option value="DAY">Daily</option>
+<option value="QTRY">Quarterly</option>
+<option value="YRLY">Annually</option>
+<option value="MNTH">Monthly</option>
+</select>
+
+                                </div>
+                            </div>
+
+                        <div class="form-group mb-3">
+                            <label for="txtPriorBornChildDeductionOfCp">Deduction for other child support for prior born children</label>
+                            <div class="financial-input-container">
+                                <input type="text" id="txtPriorBornChildDeductionOfCp" name="txtPriorBornChildDeductionOfCp" class="form-control currency-input" placeholder="0.00" maxlength="11" onkeypress="return fnNumberOnly(this);">
+                                <span class="incomePeriodPer">per</span>
+                                <select class="form-control incomePeriod" id="ddlPriorBornDeductionsFrequencyOfCp" name="ddlPriorBornDeductionsFrequencyOfCp" title="Frequency"><option value="WKLY">Weekly</option>
+<option value="S-MO">Semi-Monthly</option>
+<option value="BIWK"> Bi-Weekly</option>
+<option value="DAY">Daily</option>
+<option value="QTRY">Quarterly</option>
+<option value="YRLY">Annually</option>
+<option value="MNTH">Monthly</option>
+</select>
+
+                            </div>
+                            <div class="pull-right">
+                                <a href="#/" class="entriesLink no-underline" onclick="fnAddEntry('cpMaintenance')">+ Add Additional</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label class="h4">Amounts Added (monthly)</label>
+                            <div class="box-header">
+                                <span>Maintenance Amount</span>
+                                <span>Child Support Deductions</span>
+                            </div>
+                            <div id="divCPMaintenanceBox" tabindex="0" class="box-container"></div>
+                            <div class="pull-right nowrap">
+                                <a href="#/" class="entriesLink no-underline" onclick="fnRemoveEntry('cpMaintenance')">- Remove</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-7">
+                        <div class="form-group mb-3">
+                            <label for="txtChildCareSupportOfCp">If this person has child care costs, enter that here</label>
+                            <div class="financial-input-container">
+                                <input type="text" id="txtChildCareSupportOfCp" name="txtChildCareSupportOfCp" class="form-control currency-input" placeholder="0.00" maxlength="11" onkeypress="return fnNumberOnly(this);">
+                                <span class="incomePeriodPer">per</span>
+                                <select class="form-control incomePeriod" id="ddlChildCareSupportFrequencyOfCp" name="ddlChildCareSupportFrequencyOfCp" title="Frequency"><option value="WKLY">Weekly</option>
+<option value="S-MO">Semi-Monthly</option>
+<option value="BIWK"> Bi-Weekly</option>
+<option value="DAY">Daily</option>
+<option value="QTRY">Quarterly</option>
+<option value="YRLY">Annually</option>
+<option value="MNTH">Monthly</option>
+</select>
+
+                                </div>
+                            </div>
+
+                        <div class="form-group mb-3">
+                            <label for="txtHealthInsuranceSupportOfCp">If this person pays for the child(ren)'s health insurance premium enter that here</label>
+                            <div class="financial-input-container">
+                                <input type="text" id="txtHealthInsuranceSupportOfCp" name="txtHealthInsuranceSupportOfCp" class="form-control currency-input" placeholder="0.00" maxlength="11" onkeypress="return fnNumberOnly(this);">
+                                <span class="incomePeriodPer">per</span>
+                                <select class="form-control incomePeriod" id="ddlHealthInsuranceSupportFrequencyOfCp" name="ddlHealthInsuranceSupportFrequencyOfCp" title="Frequency"><option value="WKLY">Weekly</option>
+<option value="S-MO">Semi-Monthly</option>
+<option value="BIWK"> Bi-Weekly</option>
+<option value="DAY">Daily</option>
+<option value="QTRY">Quarterly</option>
+<option value="YRLY">Annually</option>
+<option value="MNTH">Monthly</option>
+</select>
+
+                                </div>
+                                <div class="pull-right">
+                                    <a href="#/" class="entriesLink no-underline" onclick="fnAddEntry('cpChildCare')">+ Add Additional</a>
+                                </div>
+                            </div>
+                        </div>
+
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label class="h4">Amounts Added (monthly)</label>
+                            <div class="box-header">
+                                <span>Child Care Cost</span>
+                                <span>Insurance Premium</span>
+                            </div>
+                                <div id="divCPChildCareBox" tabindex="0" class="box-container"></div>
+                            <div class="pull-right nowrap">
+                                <a href="#/" class="entriesLink no-underline" onclick="fnRemoveEntry('cpChildCare')">- Remove</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 panel panel-default" style="padding:0">
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="divEstimateNonCPInfoText" title="Parent B Financial Information" class="panel-title labelh3 col-md-12">Parent B Financial Information</div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-body" aria-label="body">
+                <div class="row">
+                    <div class="col-md-7">
+                        <div class="form-group mb-3">
+                            <label for="txtGrossIncomeOfNcp">How much does this parent make (Gross income)?</label>
+                            <div class="financial-input-container">
+                                <input type="text" id="txtGrossIncomeOfNcp" name="txtGrossIncomeOfNcp" class="form-control currency-input" placeholder="0.00" maxlength="11" onkeypress="return fnNumberOnly(this);">
+                                <span class="incomePeriodPer">per</span>
+                                <select class="form-control incomePeriod" id="ddlGrossIncomeFrequencyOfNcp" name="ddlGrossIncomeFrequencyOfNcp" title="Frequency"><option value="WKLY">Weekly</option>
+<option value="S-MO">Semi-Monthly</option>
+<option value="BIWK"> Bi-Weekly</option>
+<option value="DAY">Daily</option>
+<option value="QTRY">Quarterly</option>
+<option value="YRLY">Annually</option>
+<option value="MNTH">Monthly</option>
+</select>
+                            </div>
+                            <div class="pull-right">
+                                <a href="#/" class="entriesLink no-underline" onclick="fnAddEntry('ncpGrossIncome')">+ Add Additional</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label class="h4">Amounts Added (monthly)</label>
+                            <div class="box-header">
+                                <span>Estimator Gross Income</span>
+                            </div>
+                                <div id="divNCPGrossIncomeBox" tabindex="0" class="box-container"></div>
+                            <div class="pull-right">
+                                <a href="#/" class="entriesLink no-underline" onclick="fnRemoveEntry('ncpGrossIncome')">- Remove</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-7">
+                        <div class="form-group mb-3">
+                            <label for="txtMaintenancePaymentsOfNcp">Enter your deductions for maintenance payments</label>
+                            <div class="financial-input-container">
+                                <input type="text" id="txtMaintenancePaymentsOfNcp" name="txtMaintenancePaymentsOfNcp" class="form-control currency-input" placeholder="0.00" maxlength="11" onkeypress="return fnNumberOnly(this);">
+                                <span class="incomePeriodPer">per</span>
+                                <select class="form-control incomePeriod" id="ddlMaintenancePaymentsFrequencyOfNcp" name="ddlMaintenancePaymentsFrequencyOfNcp" title="Frequency"><option value="WKLY">Weekly</option>
+<option value="S-MO">Semi-Monthly</option>
+<option value="BIWK"> Bi-Weekly</option>
+<option value="DAY">Daily</option>
+<option value="QTRY">Quarterly</option>
+<option value="YRLY">Annually</option>
+<option value="MNTH">Monthly</option>
+</select>
+
+                                </div>
+                            </div>
+
+                        <div class="form-group mb-3">
+                            <label for="txtPriorBornChildDeductionOfNcp">Deduction for other child support for prior born children</label>
+                            <div class="financial-input-container">
+                                <input type="text" id="txtPriorBornChildDeductionOfNcp" name="txtPriorBornChildDeductionOfNcp" class="form-control currency-input" placeholder="0.00" maxlength="11" onkeypress="return fnNumberOnly(this);">
+                                <span class="incomePeriodPer">per</span>
+                                <select class="form-control incomePeriod" id="ddlPriorBornDeductionsFrequencyOfNcp" name="ddlPriorBornDeductionsFrequencyOfNcp" title="Frequency"><option value="WKLY">Weekly</option>
+<option value="S-MO">Semi-Monthly</option>
+<option value="BIWK"> Bi-Weekly</option>
+<option value="DAY">Daily</option>
+<option value="QTRY">Quarterly</option>
+<option value="YRLY">Annually</option>
+<option value="MNTH">Monthly</option>
+</select>
+
+                            </div>
+                            <div class="pull-right">
+                                <a href="#/" class="entriesLink no-underline" onclick="fnAddEntry('ncpMaintenance')">+ Add Additional</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label class="h4">Amounts Added (monthly)</label>
+                            <div class="box-header">
+                                <span>Maintenance Amount</span>
+                                <span>Child Support Deductions</span>
+                            </div>
+                                <div id="divNCPMaintenanceBox" tabindex="0" class="box-container"></div>
+                            <div class="pull-right nowrap">
+                                <a href="#/" class="entriesLink no-underline" onclick="fnRemoveEntry('ncpMaintenance')">- Remove</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-7">
+                        <div class="form-group mb-3">
+                            <label for="txtChildCareSupportOfNcp">If this person has child care costs, enter that here</label>
+                            <div class="financial-input-container">
+                                <input type="text" id="txtChildCareSupportOfNcp" name="txtChildCareSupportOfNcp" class="form-control currency-input" placeholder="0.00" maxlength="11" onkeypress="return fnNumberOnly(this);">
+                                <span class="incomePeriodPer">per</span>
+                                <select class="form-control incomePeriod" id="ddlChildCareSupportFrequencyOfNcp" name="ddlChildCareSupportFrequencyOfNcp" title="Frequency"><option value="WKLY">Weekly</option>
+<option value="S-MO">Semi-Monthly</option>
+<option value="BIWK"> Bi-Weekly</option>
+<option value="DAY">Daily</option>
+<option value="QTRY">Quarterly</option>
+<option value="YRLY">Annually</option>
+<option value="MNTH">Monthly</option>
+</select>
+
+                                </div>
+                            </div>
+
+                        <div class="form-group mb-3">
+                            <label for="txtHealthInsuranceSupportOfNcp">If this person pays for the child(ren)'s health insurance premium enter that here</label>
+                            <div class="financial-input-container">
+                                <input type="text" id="txtHealthInsuranceSupportOfNcp" name="txtHealthInsuranceSupportOfNcp" class="form-control currency-input" placeholder="0.00" maxlength="11" onkeypress="return fnNumberOnly(this);">
+                                <span class="incomePeriodPer">per</span>
+                                <select class="form-control incomePeriod" id="ddlHealthInsuranceSupportFrequencyOfNcp" name="ddlHealthInsuranceSupportFrequencyOfNcp" title="Frequency"><option value="WKLY">Weekly</option>
+<option value="S-MO">Semi-Monthly</option>
+<option value="BIWK"> Bi-Weekly</option>
+<option value="DAY">Daily</option>
+<option value="QTRY">Quarterly</option>
+<option value="YRLY">Annually</option>
+<option value="MNTH">Monthly</option>
+</select>
+
+
+                                </div>
+                                <div class="pull-right">
+                                    <a href="#/" class="entriesLink no-underline" onclick="fnAddEntry('ncpChildCare')">+ Add Additional</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-5">
+                            <div class="form-group">
+                                <label class="h4">Amounts Added (monthly)</label>
+                                <div class="box-header">
+                                    <span>Child Care Cost</span>
+                                    <span>Insurance Premium</span>
+                                </div>
+                                <div id="divNCPChildCareBox" tabindex="0" class="box-container"></div>
+                                <div class="pull-right nowrap">
+                                    <a href="#/" class="entriesLink no-underline" onclick="fnRemoveEntry('ncpChildCare')">- Remove</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <button type="button" id="btnValidateAndSubmit" class="btn btn-primary" onclick="fnValidateAndSubmitForm()">Estimate Child Support Obligation</button>
+        </div>
+    </div>
+    <div id="divResult">
+<div>
+        <label class="h4">Results</label>
+    <div id="divEstimateResultDetails">
+        <div class="row" style="display:block">
+            <div class="col-md-12 padding5">
+                <div class="panel panel-default" id="dvResultsPaymentDetails" aria-labelledby="dvPaymentFrequencyHeader">
+                    <div class="panel-heading">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div title="Estimate Child Support payments" class="panel-title labelh3 col-md-12" id="dvPaymentFrequencyHeader">
+Amount Parent B (Parent B) pays to Parent A (Parent A)                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-body" aria-label="body">
+                        <div id="divEstimatePaymentDetailsData">
+                            <div style="font-family:Helvetica Neue, Helvetica, Arial, sans-serif; ">
+                                <div id="estimateResults">
+                                    <table class="display Estimate PaymentDetails table table-striped grid-table" title="Estimate Payment Details" style="width: 100%;">
+                                        <thead>
+                                            <tr>
+                                                <th class="tableTextColumnHeader">Frequency</th>
+                                                <th class="tableTextColumnHeader">Monthly</th>
+                                                <th class="tableTextColumnHeader">Semi-Monthly</th>
+                                                <th class="tableTextColumnHeader">Bi-Weekly</th>
+                                                <th class="tableTextColumnHeader">Weekly</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="HideInSmallScreen">
+                                                <td class="tableTotalFooter" data-label="Frequency">Amount Due</td>
+                                                <td class="tableTotalFooter" data-label="Monthly">472</td>
+                                                <td class="tableTotalFooter" data-label="Semi-Monthly">236</td>
+                                                <td class="tableTotalFooter" data-label="Bi-Weekly">217.85</td>
+                                                <td class="tableTotalFooter" data-label="Weekly">108.92</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <p>
+        <label class="h4">Percentage of Change for Non-Custodial Parent:
+Not Applicable        </label>
+    </p>
+    <div class="row">
+        <div class="form-group col-md-8">
+            <label for="txtUserName">Enter your name here if you wish to print it with a copy of your estimate worksheet</label>
+            <input class="form-control col-md-4" id="txtUserName" maxlength="35" name="txtUserName" onkeypress="return fnCharactersOnly(this);" title="Enter your name here if you wish to print it with a copy of your estimate worksheet" type="text" value="">
+            
+        </div>
+        <div class="col-md-6"><p>We will not store this information</p></div>
+    </div>
+    <div class="row">
+        <div class="form-group col-md-12 mt-4">
+            <div class="col-md-6 col-md-12 col-lg-4 col-md-4 mt-3">
+                <button class="btn btn-primary  col-md-9" title="Print Worksheet" id="btnPrintWorksheet" onclick="fnPrintWorkSheet();">    Print Worksheet    </button>
+            </div>
+            <div class="col-md-6 col-md-12 col-lg-4 col-md-4 mt-3">
+                <button class="btn btn-primary col-md-9" title="Go Back" id="btnBack" onclick="fnGoBackToEstimates(1);">    Go Back    </button>
+            </div>
+            <div class="col-md-6 col-md-12 col-lg-4 col-md-4 mt-3">
+                <button class="btn btn-primary col-md-9 " title="Close" id="btnClose" onclick="window.location.href='/Home/Welcome'">    Close    </button>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+
+
+<dialog class="dialogBox" style="box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); border-radius: 8px;    border: none;">
+    <button class="close-btn" onclick="fnClosePopup()">×</button>
+    <div class="popup-content">
+    <h3>Notification</h3>
+    <p>You have entered a gross income less than minimum wage at 40 hours per week ($1256.67). You may proceed with the calculation, but the court may use a higher income when calculating the child support obligation.</p>
+    <div class="popup-actions">
+        <button class="btn btn-primary" title="Cancel" id="btnCancelForChildsupport" onclick="fnClosePopup()" type="button">Cancel</button>
+        <button class="btn btn-primary" title="Continue&gt;" id="btnContinueForChildsupport" onclick="fnSubmitForm()" type="button">Continue&gt;</button>
+    </div>
+    </div>
+</dialog>
+
+        </main>
+        </div>
+    </div>
+
+    <br><br><br><br><br>
+    <footer class="fixed-bottom">
+        <div class="outerContainer footerRow">
+    <div class="container">
+
+
+        <div class="portal-FooterInsert">
+
+            <div class="outerContainer enterpriseFooterRow">
+
+                <nav class="enterprise-footer-links" aria-label="KY Child Support Page Footer">
+
+                    <ul class="list-unstyled list-inline">
+
+                        <li><a href="http://kentucky.gov/policies/Pages/default.aspx">Policies</a></li>
+
+                        <li><a href="http://kentucky.gov/policies/Pages/security.aspx">Security</a></li>
+
+                        <li><a href="http://kentucky.gov/policies/Pages/disclaimer.aspx">Disclaimer</a></li>
+
+                        <li><a href="http://kentucky.gov/policies/Pages/accessibility.aspx">Accessibility</a></li>
+                        <li>
+                            <div class="outerContainer unbridledRow">
+                                <img alt="Kentucky Unbridled Spirit Logo" src="https://secure.kentucky.gov/enterprise/images/agencyBootstrap/unbridledSpirit-black.png">
+                            </div>
+                        </li>
+                        <li><div class="outerContainer copyrightRow"><p><span class="copyright-text">© 2021 Commonwealth of Kentucky. All rights reserved.</span></p></div></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+    </footer>
+
+    <script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/site.js?v=4q1jwFhaPaZgr8WAUSrux6hAuh0XDg9kPS3xIVq36I0"></script>
+
+
+
+    <link href="/lib/bootstrap-datepicker/css/bootstrap-datepicker.css" rel="stylesheet">
+    <script src="/lib/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
+    
+    <script>
+        var MONTHLY = "MNTH";
+
+        $(".incomePeriod option[value='MNTH']").prop("selected", true);
+
+        function fnValidateCustodialParentName() {
+            try {
+                var custodialParentName = $("#txtCustodialParentName").val().trim()
+                var nonCustodialParentName = $("#txtNonCustodialParentName").val().trim();
+                fnUpdateCustodialParentName();
+                if (custodialParentName != '' && nonCustodialParentName != '' && custodialParentName.toUpperCase() == nonCustodialParentName.toUpperCase()) {
+                    $('#lblErrorMessage').html("The Parent A and Parent B cannot be the same. Please enter unique value in each field");
+                    $('#divErrorMessage').show();
+                    $('#txtCustodialParentName').parent().addClass("has-error");
+                    $('#txtNonCustodialParentName').parent().addClass("has-error");
+                    $('#txtCustodialParentName').focus();
+                } else {
+                    $('#txtCustodialParentName').parent().removeClass("has-error");
+                    $('#txtNonCustodialParentName').parent().removeClass("has-error");
+                    $('#divErrorMessage').hide();
+                }
+            }
+            catch (err) {
+                var guid = fnLogAjaxError('fnValidateCustodialParentName()', err, 'EstimateChildSupport.cshtml');
+                $('#lblErrorMessage').html(err + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+                $('#divErrorMessage').show();
+                $('#divSuccessMessage').hide();
+                $('html, body').animate({
+                    scrollTop: $("#main-navbar").offset().top - 50
+                }, 1000);
+            }
+        }
+
+        function fnUpdateCustodialParentName() {
+            try {
+                var custodialParentName = $("#txtCustodialParentName").val().trim();
+                var replacedText = ("Parent A Financial Information").replace("del", "de").replace("Parent A", custodialParentName);
+                $("#divEstimateCPInfoText").html(replacedText); //.attr("title", replacedText);
+
+                if (custodialParentName == '') {
+                    $("#divEstimateCPInfoText").html(replacedText);//.attr("title", "Parent A Financial Information");
+                }
+            }
+            catch (err) {
+                var guid = fnLogAjaxError('fnUpdateCustodialParentName()', err, 'EstimateChildSupport.cshtml');
+                $('#lblErrorMessage').html(err + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+                $('#divErrorMessage').show();
+                $('#divSuccessMessage').hide();
+                $('html, body').animate({
+                    scrollTop: $("#main-navbar").offset().top - 50
+                }, 1000);
+            }
+        }
+
+        function fnValidateNonCustodialParentName() {
+            try {
+                var custodialParentName = $("#txtCustodialParentName").val().trim();
+                var nonCustodialParentName = $("#txtNonCustodialParentName").val().trim()
+                //$("#divEstimateNonCPInfoText").text(nonCustodialParentName).attr("title", nonCustodialParentName);
+                fnUpdateNonCustodialParentName();
+                if (custodialParentName != '' && nonCustodialParentName != '' && custodialParentName.toUpperCase() == nonCustodialParentName.toUpperCase()) {
+                    $('#lblErrorMessage').html("The Parent A and Parent B cannot be the same. Please enter unique value in each field");
+                    $('#divErrorMessage').show();
+                    $('#txtCustodialParentName').parent().addClass("has-error");
+                    $('#txtNonCustodialParentName').parent().addClass("has-error");
+                    $('#txtNonCustodialParentName').focus();
+                } else {
+                    $('#txtCustodialParentName').parent().removeClass("has-error");
+                    $('#txtNonCustodialParentName').parent().removeClass("has-error");
+                    $('#divErrorMessage').hide();
+                }
+            }
+            catch (err) {
+                var guid = fnLogAjaxError('fnValidateNonCustodialParentName()', err, 'EstimateChildSupport.cshtml');
+                $('#lblErrorMessage').html(err + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+                $('#divErrorMessage').show();
+                $('#divSuccessMessage').hide();
+                $('html, body').animate({
+                    scrollTop: $("#main-navbar").offset().top - 50
+                }, 1000);
+            }
+        }
+
+        function fnUpdateNonCustodialParentName() {
+            try {
+                var nonCustodialParentName = $("#txtNonCustodialParentName").val().trim();
+                var replacedText = ("Parent B Financial Information").replace("del", "de").replace("Parent B", nonCustodialParentName);
+                $("#divEstimateNonCPInfoText").html(replacedText); //.attr("title", replacedText);
+
+                if (nonCustodialParentName == '') {
+                    $("#divEstimateNonCPInfoText").html(replacedText);
+                    //$("#divEstimateNonCPInfoText").attr("title", $("#divEstimateNonCPInfoText").html());
+                }
+            }
+            catch (err) {
+                var guid = fnLogAjaxError('fnUpdateNonCustodialParentName()', err, 'EstimateChildSupport.cshtml');
+                $('#lblErrorMessage').html(err + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+                $('#divErrorMessage').show();
+                $('#divSuccessMessage').hide();
+                $('html, body').animate({
+                    scrollTop: $("#main-navbar").offset().top - 50
+                }, 1000);
+            }
+        }
+
+        function fnValidateNumberOfChildren(element) {
+            try {
+                var numberOfChildrenvalue = element.value;
+                if (numberOfChildrenvalue == '' || (numberOfChildrenvalue != '' && (numberOfChildrenvalue < 1 || numberOfChildrenvalue > 24))) {
+                    $('#lblErrorMessage').html("Please enter a valid numeric value ranging between 1 to 24. If the numeric value is greater than 24, please contact your local office.");
+                    $('#divErrorMessage').show();
+                    $('#txtNumberOfChildren').parent().addClass("has-error");
+                    $('#txtNumberOfChildren').focus();
+                }
+                else {
+                    $('#txtNumberOfChildren').parent().removeClass("has-error");
+                    $('#divErrorMessage').hide();
+                }
+            }
+            catch (err) {
+                var guid = fnLogAjaxError('fnValidateNumberOfChildren(' + element + ')', err, 'EstimateChildSupport.cshtml');
+                $('#lblErrorMessage').html(err + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+                $('#divErrorMessage').show();
+                $('#divSuccessMessage').hide();
+                $('html, body').animate({
+                    scrollTop: $("#main-navbar").offset().top - 50
+                }, 1000);
+            }
+        }
+
+        function fnFormatAndValidateObligationChildSupport(element) {
+            try {
+                var obligationAmount = element.value;
+                if (obligationAmount != '' && obligationAmount > 15000.00) {
+                    $('#lblErrorMessage').html("Please enter a positive numeric value ranging between 0 to 180000.00. Not exceeding 180,000.00 per annum.");
+                    $('#divErrorMessage').show();
+                    $('#txtCurrentObligationSupport').parent().addClass("has-error");
+                    $('#txtCurrentObligationSupport').focus();
+                } else {
+                    $('#txtCurrentObligationSupport').parent().removeClass("has-error");
+                    $('#divErrorMessage').hide();
+                }
+            }
+            catch (err) {
+                var guid = fnLogAjaxError('fnFormatAndValidateObligationChildSupport(' + element + ')', err, 'EstimateChildSupport.cshtml');
+                $('#lblErrorMessage').html(err + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+                $('#divErrorMessage').show();
+                $('#divSuccessMessage').hide();
+                $('html, body').animate({
+                    scrollTop: $("#main-navbar").offset().top - 50
+                }, 1000);
+            }
+        }
+
+        function fnToggleSharedParenting(show) {
+            try {
+                if (show) {
+                    $('#divSharedParentingSection').show();
+                }
+                else {
+                    $('#txtDaysWithCp').val('');
+                    $('#txtDaysWithNcp').val('');
+                    $('#txtDaysWithCp').parent().removeClass("has-error");
+                    $('#txtDaysWithNcp').parent().removeClass("has-error");
+                    $('#divErrorMessage').hide();
+                    $('#divSharedParentingSection').hide();
+                }
+            }
+            catch (err) {
+                var guid = fnLogAjaxError('fnToggleSharedParenting(' + show + ')', err, 'EstimateChildSupport.cshtml');
+                $('#lblErrorMessage').html(err + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+                $('#divErrorMessage').show();
+                $('#divSuccessMessage').hide();
+                $('html, body').animate({
+                    scrollTop: $("#main-navbar").offset().top - 50
+                }, 1000);
+            }
+        }
+
+        function fnUpdateSharedParentingDays(changed) {
+            try {
+                var DaysWithCp = $("#txtDaysWithCp");
+                var DaysWithNcp = $("#txtDaysWithNcp");
+                let daysOfCp = parseFloat($("#txtDaysWithCp").val());
+                let daysOfNcp = parseFloat($("#txtDaysWithNcp").val());
+
+                if (changed === 'A') {
+                    $("#txtDaysWithNcp").val('');
+                    if (!isNaN(daysOfCp) && daysOfCp <= 365) {
+                        $("#txtDaysWithNcp").val((365.00 - daysOfCp).toFixed(2));
+                    }
+                } else if (changed === 'B') {
+                    $("#txtDaysWithCp").val('');
+                    if (!isNaN(daysOfNcp) && daysOfNcp <= 365) {
+                        $("#txtDaysWithCp").val((365.00 - daysOfNcp).toFixed(2));
+                    }
+                }
+
+                daysOfCp = parseFloat($("#txtDaysWithCp").val());
+                daysOfNcp = parseFloat($("#txtDaysWithNcp").val());
+
+                if (daysOfCp < 88 || isNaN(daysOfCp)) {
+                    $('#lblErrorMessage').html("The number of shared parenting days per year should be equal to or greater than 88 days not to exceed a total of 365 days.");
+                    $('#divErrorMessage').show();
+                    $('#txtDaysWithCp').parent().addClass("has-error");
+                } else if (daysOfNcp < 88 || isNaN(daysOfNcp)) {
+                    $('#lblErrorMessage').html("The number of shared parenting days per year should be equal to or greater than 88 days not to exceed a total of 365 days.");
+                    $('#divErrorMessage').show();
+                    $('#txtDaysWithNcp').parent().addClass("has-error");
+                } else {
+                    $('#txtDaysWithCp').parent().removeClass("has-error");
+                    $('#txtDaysWithNcp').parent().removeClass("has-error");
+                    $('#divErrorMessage').hide();
+                }
+            }
+            catch (err) {
+                var guid = fnLogAjaxError('fnUpdateSharedParentingDays(' + changed + ')', err, 'EstimateChildSupport.cshtml');
+                $('#lblErrorMessage').html(err + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+                $('#divErrorMessage').show();
+                $('#divSuccessMessage').hide();
+                $('html, body').animate({
+                    scrollTop: $("#main-navbar").offset().top - 50
+                }, 1000);
+            }
+        }
+
+        function fnValidateAndSubmitForm() {
+            try {
+                
+                fnValidateCustodialParentName();
+                if ($('#lblErrorMessage').html() != "" && $('#divErrorMessage').is(':visible')) {
+
+                    $('html, body').animate({
+                        scrollTop: $("#main-navbar").offset().top - 50
+                    }, 1000);
+                    return false;
+                }
+
+                fnValidateNonCustodialParentName();
+                if ($('#lblErrorMessage').html() != "" && $('#divErrorMessage').is(':visible')) {
+
+                    $('html, body').animate({
+                        scrollTop: $("#main-navbar").offset().top - 50
+                    }, 1000);
+                    return false;
+                }
+                fnValidateNumberOfChildren($('#txtNumberOfChildren')[0]);
+                if ($('#lblErrorMessage').html() != "" && $('#divErrorMessage').is(':visible')) {
+
+                    $('html, body').animate({
+                        scrollTop: $("#main-navbar").offset().top - 50
+                    }, 1000);
+                    return false;
+                }
+                
+                fnFormatAndValidateObligationChildSupport($('#txtCurrentObligationSupport')[0]);
+                if ($('#lblErrorMessage').html() != "" && $('#divErrorMessage').is(':visible')) {
+
+                    $('html, body').animate({
+                        scrollTop: $("#main-navbar").offset().top - 50
+                    }, 1000);
+                    return false;
+                }
+
+                if ($("#txtDaysWithCp").is(":visible")) {
+                    fnUpdateSharedParentingDays("A");
+                }
+                if ($('#lblErrorMessage').html() != "" && $('#divErrorMessage').is(':visible')) {
+
+                    $('.has-error').children()[0].focus();
+                    $('html, body').animate({
+                        scrollTop: $("#main-navbar").offset().top - 50
+                    }, 1000);
+                    return false;
+                }
+
+
+                var GrossIncomeOfCp = parseFloat($('#txtGrossIncomeOfCp').val()) || 0;
+                var ncpGrossIncome = parseFloat($('#txtGrossIncomeOfNcp').val()) || 0;
+                $('input[name="hdnAdditionalGrossIncomeOfCp"]').map(function () {
+                    GrossIncomeOfCp = GrossIncomeOfCp + parseFloat($(this).val())
+                }).get();
+
+                $('input[name="hdnAdditionalGrossIncomeOfNcp"]').map(function () {
+                    ncpGrossIncome = ncpGrossIncome + parseFloat($(this).val())
+                }).get();
+
+                if (GrossIncomeOfCp < 1256.67 || ncpGrossIncome < 1256.67) {
+                    fnShowPopup();
+                } else {
+                    // window.location.href = '/Home/EstimateChildSupportObligation';
+                    fnSubmitForm();
+                }
+            }
+            catch (err) {
+                var guid = fnLogAjaxError('fnValidateAndSubmitForm()', err, 'EstimateChildSupport.cshtml');
+                $('#lblErrorMessage').html(err + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+                $('#divErrorMessage').show();
+                $('#divSuccessMessage').hide();
+                $('html, body').animate({
+                    scrollTop: $("#main-navbar").offset().top - 50
+                }, 1000);
+            }
+        }
+
+        function fnGetTotalFromTable(table) {
+            try {
+                var total = 0;
+                for (var i = 1; i < table.rows.length; i++) {
+                    var sumvalue = parseFloat(table.rows[i].cells[0].innerText.replace('$', '')) || 0;
+                    total += sumvalue;
+                }
+                return total;
+            }
+            catch (err) {
+                var guid = fnLogAjaxError('fnGetTotalFromTable(' + table + ')', err, 'EstimateChildSupport.cshtml');
+                $('#lblErrorMessage').html(err + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+                $('#divErrorMessage').show();
+                $('#divSuccessMessage').hide();
+                $('html, body').animate({
+                    scrollTop: $("#main-navbar").offset().top - 50
+                }, 1000);
+            }
+        }
+
+        function fnShowPopup() {
+            try {
+                var dialog= document.querySelector("dialog");
+                dialog.showModal();
+            }
+            catch (err) {
+                var guid = fnLogAjaxError('fnShowPopup()', err, 'EstimateChildSupport.cshtml');
+                $('#lblErrorMessage').html(err + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+                $('#divErrorMessage').show();
+                $('#divSuccessMessage').hide();
+                $('html, body').animate({
+                    scrollTop: $("#main-navbar").offset().top - 50
+                }, 1000);
+            }
+        }
+
+        function fnClosePopup() {
+            try {
+                
+                var dialog =document.querySelector("dialog");
+                dialog.close();
+                $("#btnValidateAndSubmit").focus();
+            }
+            catch (err) {
+                var guid = fnLogAjaxError('fnClosePopup()', err, 'EstimateChildSupport.cshtml');
+                $('#lblErrorMessage').html(err + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+                $('#divErrorMessage').show();
+                $('#divSuccessMessage').hide();
+                $('html, body').animate({
+                    scrollTop: $("#main-navbar").offset().top - 50
+                }, 1000);
+            }
+        }
+
+        function fnSubmitForm() {
+            try {
+
+                var additionalGrossIncomeOfCp = [];
+                var additionalGrossIncomeOfNcp = [];
+                var additionalMaintenancePaymentsOfCp = [];
+                var additionalMaintenancePaymentsOfNcp = [];
+                var additionalPriorBornDeductionsOfCp = [];
+                var additionalPriorBornDeductionsOfNcp = [];
+                var additionalChildCareSupportOfCp = [];
+                var additionalChildCareSupportOfNcp = [];
+                var additionalHealthInsuranceSupportOfCp = [];
+                var additionalHealthInsuranceSupportOfNcp = [];
+
+                var grossIncomeOfCp = $('#txtGrossIncomeOfCp').val();
+                var grossIncomeOfNcp = $('#txtGrossIncomeOfNcp').val();
+                var grossIncomeFrequencyOfCp = $('#ddlGrossIncomeFrequencyOfCp').val();
+                var maintenancePaymentsOfCp = $('#txtMaintenancePaymentsOfCp').val();
+                var grossIncomeFrequencyOfNcp = $('#ddlGrossIncomeFrequencyOfNcp').val();
+                var maintenancePaymentsFrequencyOfCp = $('#ddlMaintenancePaymentsFrequencyOfCp').val();
+                var priorBornChildDeductionOfCp = $('#txtPriorBornChildDeductionOfCp').val();
+                var priorBornDeductionsFrequencyOfCp = $("#ddlPriorBornDeductionsFrequencyOfCp").val()
+                var childCareSupportOfCp = $('#txtChildCareSupportOfCp').val();
+                var childCareSupportFrequencyOfCp = $('#ddlChildCareSupportFrequencyOfCp').val();
+                var isSharedParentingApplies = $("input[name=rdoIsSharedParentingApplies]:checked").val();
+                var healthInsuranceSupportOfCp = $('#txtHealthInsuranceSupportOfCp').val();
+                var healthInsuranceSupportFrequencyOfCp = $('#ddlHealthInsuranceSupportFrequencyOfCp').val();
+
+                var maintenancePaymentsOfNcp = $('#txtMaintenancePaymentsOfNcp').val();
+                var maintenancePaymentsFrequencyOfNcp = $('#ddlMaintenancePaymentsFrequencyOfNcp').val();
+                var priorBornChildDeductionOfNcp = $('#txtPriorBornChildDeductionOfNcp').val();
+                var priorBornDeductionsFrequencyOfNcp = $("#ddlPriorBornDeductionsFrequencyOfNcp").val();
+                var childCareSupportOfNcp = $('#txtChildCareSupportOfNcp').val();
+                var childCareSupportFrequencyOfNcp = $("#ddlChildCareSupportFrequencyOfNcp").val();
+                var healthInsuranceSupportOfNcp = $('#txtHealthInsuranceSupportOfNcp').val();
+                var healthInsuranceSupportFrequencyOfNcp = $("#ddlHealthInsuranceSupportFrequencyOfNcp").val();
+                var daysWithCp = $("#txtDaysWithCp").val() == '' ? 0 : ($("#txtDaysWithCp").val());
+                var daysWithNcp = $("#txtDaysWithNcp").val() == '' ? 0 : ($("#txtDaysWithNcp").val());
+                var currentObligationSupport = $('#txtCurrentObligationSupport').val();
+
+                var numberOfChildren = $('#txtNumberOfChildren').val();
+                var custodialParentName = $('#txtCustodialParentName').val();
+                var nonCustodialParentName = $('#txtNonCustodialParentName').val();
+                $('input[name="hdnAdditionalGrossIncomeOfCp"]').map(function () {
+                    additionalGrossIncomeOfCp.push($(this).val())
+                }).get();
+
+                $('input[name="hdnAdditionalGrossIncomeOfNcp"]').map(function () {
+                    additionalGrossIncomeOfNcp.push($(this).val())
+                }).get();
+
+                $('input[name="hdnAdditionalMaintenancePaymentsOfCp"]').map(function () {
+                    additionalMaintenancePaymentsOfCp.push($(this).val())
+                }).get();
+
+                $('input[name="hdnAdditionalMaintenancePaymentsOfNcp"]').map(function () {
+                    additionalMaintenancePaymentsOfNcp.push($(this).val())
+                }).get();
+
+                $('input[name="hdnAdditionalPriorBornDeductionsOfCp"]').map(function () {
+                    additionalPriorBornDeductionsOfCp.push($(this).val())
+                }).get();
+
+                $('input[name="hdnAdditionalPriorBornDeductionsOfNcp"]').map(function () {
+                    additionalPriorBornDeductionsOfNcp.push($(this).val())
+                }).get();
+
+                $('input[name="hdnAdditionalChildCareSupportOfCp"]').map(function () {
+                    additionalChildCareSupportOfCp.push($(this).val())
+                }).get();
+
+                $('input[name="hdnAdditionalChildCareSupportOfNcp"]').map(function () {
+                    additionalChildCareSupportOfNcp.push($(this).val())
+                }).get();
+
+                $('input[name="hdnAdditionalHealthInsuranceSupportOfCp"]').map(function () {
+                    additionalHealthInsuranceSupportOfCp.push($(this).val())
+                }).get();
+
+                $('input[name="hdnAdditionalHealthInsuranceSupportOfNcp"]').map(function () {
+                    additionalHealthInsuranceSupportOfNcp.push($(this).val())
+                }).get();
+
+                var estimateChildSupportModel = {
+                    "NumberOfChildren": numberOfChildren,
+                    "CustodialParentName": custodialParentName,
+                    "NonCustodialParentName": nonCustodialParentName,
+                    "CurrentObligationSupportInString": currentObligationSupport,
+                    "IsSharedParentingApplies": isSharedParentingApplies,
+                    "DaysWithCpInString": daysWithCp,
+                    "DaysWithNcpInString": daysWithNcp,
+                    "GrossIncomeOfCpInString": grossIncomeOfCp,
+                    "GrossIncomeOfNcpInString": grossIncomeOfNcp,
+                    "MaintenancePaymentsOfCpInString": maintenancePaymentsOfCp,
+                    "MaintenancePaymentsOfNcpInString": maintenancePaymentsOfNcp,
+                    "PriorBornChildDeductionOfCpInString": priorBornChildDeductionOfCp,
+                    "PriorBornChildDeductionOfNcpInString": priorBornChildDeductionOfNcp,
+                    "ChildCareSupportOfCpInString": childCareSupportOfCp,
+                    "ChildCareSupportOfNcpInString": childCareSupportOfNcp,
+                    "HealthInsuranceSupportOfCpInString": healthInsuranceSupportOfCp,
+                    "HealthInsuranceSupportOfNcpInString": healthInsuranceSupportOfNcp,
+
+                    "AdditionalGrossIncomeOfCp": additionalGrossIncomeOfCp,
+                    "AdditionalGrossIncomeOfNcp": additionalGrossIncomeOfNcp,
+                    "AdditionalMaintenancePaymentsOfCp": additionalMaintenancePaymentsOfCp,
+                    "AdditionalMaintenancePaymentsOfNcp": additionalMaintenancePaymentsOfNcp,
+                    "AdditionalPriorBornDeductionsOfCp": additionalPriorBornDeductionsOfCp,
+                    "AdditionalPriorBornDeductionsOfNcp": additionalPriorBornDeductionsOfNcp,
+                    "AdditionalChildCareSupportOfCp": additionalChildCareSupportOfCp,
+                    "AdditionalChildCareSupportOfNcp": additionalChildCareSupportOfNcp,
+                    "AdditionalHealthInsuranceSupportOfCp": additionalHealthInsuranceSupportOfCp,
+                    "AdditionalHealthInsuranceSupportOfNcp": additionalHealthInsuranceSupportOfNcp,
+
+                    "GrossIncomeFrequencyOfCp": grossIncomeFrequencyOfCp,
+                    "GrossIncomeFrequencyOfNcp": grossIncomeFrequencyOfNcp,
+                    "MaintenancePaymentsFrequencyOfCp": maintenancePaymentsFrequencyOfCp,
+                    "MaintenancePaymentsFrequencyOfNcp": maintenancePaymentsFrequencyOfNcp,
+                    "PriorBornDeductionsFrequencyOfCp": priorBornDeductionsFrequencyOfCp,
+                    "PriorBornDeductionsFrequencyOfNcp": priorBornDeductionsFrequencyOfNcp,
+                    "ChildCareSupportFrequencyOfCp": childCareSupportFrequencyOfCp,
+                    "ChildCareSupportFrequencyOfNcp": childCareSupportFrequencyOfNcp,
+                    "HealthInsuranceSupportFrequencyOfCp": healthInsuranceSupportFrequencyOfCp,
+                    "HealthInsuranceSupportFrequencyOfNcp": healthInsuranceSupportFrequencyOfNcp,
+                };
+                fnClosePopup();
+                $.ajax({
+                    url: '/ObCalc/EstimateChildSupportObligation',
+                    type: "POST",
+                    cache: false,
+                    data: {
+                        __RequestVerificationToken: GetToken(),
+                        "estimateChildSupportModel": estimateChildSupportModel
+                    },
+                    success: function (data) {
+
+                        if (typeof (data) == 'string' && data.toUpperCase().indexOf('ERROR:') == 0) {
+
+                            $('#lblErrorMessage').html(data.substring(6));
+                            $('#divErrorMessage').show();
+                            $('#divSuccessMessage').hide();
+                        }
+                        else {
+                            //if (data.match("^SUCCESS")) {
+                            //    window.location.href = '/ObCalc/EstimatorResults';
+                            $('#divMain').hide();
+                            $('#divResult').html(data);
+                            $('#divResult').show();
+                            //}
+
+                        }
+                    },
+                    error: function (xhr, exception) {
+                        var errMsg = fnGetErrMsg(xhr, exception);
+                        var guid = fnLogAjaxError('/ObCalc/EstimateChildSupportObligation', errMsg, 'EstimateChildSupport.cshtml');
+                        $('#lblErrorMessage').html(errMsg + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+                        $('#divErrorMessage').show();
+                        $('#divSuccessMessage').hide();
+                        $('html, body').animate({
+                            scrollTop: $("#main-navbar").offset().top - 50
+                        }, 1000);
+                        $('#btnEmulate').prop('disabled', false);
+                        fnRestartTimeOutTicker();
+                        return;
+                    },
+                    complete: function () {
+                        fnRestartTimeOutTicker();
+                        fnClosePopup();
+                        HideLoading();
+                    }
+                });
+
+            }
+            catch (err) {
+                fnClosePopup();
+                var guid = fnLogAjaxError('fnSubmitForm()', err, 'EstimateChildSupport.cshtml');
+                $('#lblErrorMessage').html(err + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+                $('#divErrorMessage').show();
+                $('#divSuccessMessage').hide();
+                $('html, body').animate({
+                    scrollTop: $("#main-navbar").offset().top - 50
+                }, 1000);
+            }
+        }
+
+        function fnAddEntry(type) {
+            try {
+
+                let box, cpGrossIncomeAmount, cpMaintenancePayments, cpPriorBornDeduction, cpChildCareSupport, cpHelathInsurance, ncpGrossIncomeAmount, ncpMaintenancePayments, ncpPriorBornDeduction, ncpChildCareSupport, ncpHelathInsurance;
+                if (type === 'cpGrossIncome') {
+                    cpGrossIncomeAmount = $('#txtGrossIncomeOfCp').val();
+
+                    if (cpGrossIncomeAmount > 0) {
+                        box = document.getElementById('divCPGrossIncomeBox');
+                        var grossIncomeFrequencyCp = $("#ddlGrossIncomeFrequencyOfCp").val()
+                        let entryDiv = document.createElement('div');
+                        entryDiv.classList.add('box-entry');
+                        entryDiv.setAttribute('tabindex', '0')
+                        var additionalMonthlyIncomeAmountsCp = fnGetMonthlyAmount(cpGrossIncomeAmount, grossIncomeFrequencyCp);
+                        var cpGrossIncomeMonthlyHiddenControl = "<input name='hdnAdditionalGrossIncomeOfCp' type='hidden' value='" + additionalMonthlyIncomeAmountsCp + "' > "
+                        entryDiv.innerHTML = '<span>$' + additionalMonthlyIncomeAmountsCp + cpGrossIncomeMonthlyHiddenControl + '</span>'
+                        entryDiv.onclick = function () {
+                            this.classList.toggle('selected');
+                        };
+                        box.appendChild(entryDiv);
+                        $("#ddlGrossIncomeFrequencyOfCp").val(MONTHLY);
+                        $('#txtGrossIncomeOfCp').val("");
+                    }
+                }
+
+                else if (type === 'cpMaintenance') {
+                    cpMaintenancePayments = $('#txtMaintenancePaymentsOfCp').val();
+                    cpPriorBornDeduction = $('#txtPriorBornChildDeductionOfCp').val();
+                    var maintenanceIncomeFrequencyCp = $("#ddlMaintenancePaymentsFrequencyOfCp").val()
+                    var priorBornDeductionsFrequencyOfCp = $("#ddlPriorBornDeductionsFrequencyOfCp").val()
+                    if (cpMaintenancePayments > 0 || cpPriorBornDeduction > 0) {
+                        box = document.getElementById('divCPMaintenanceBox');
+                        let entryDiv = document.createElement('div');
+                        entryDiv.classList.add('box-entry');
+                        entryDiv.setAttribute('tabindex', '0')
+                        var additionalMaintenancePaymentsMonthlyAmountsCp = fnGetMonthlyAmount(cpMaintenancePayments, maintenanceIncomeFrequencyCp);
+                        var additionalPriorBornDeductionMonthlyAmountsCp = fnGetMonthlyAmount(cpPriorBornDeduction, priorBornDeductionsFrequencyOfCp);
+
+                        var cpMaintenancePaymentsMonthlyHiddenControl = "<input name='hdnAdditionalMaintenancePaymentsOfCp' type='hidden' value='" + additionalMaintenancePaymentsMonthlyAmountsCp + "' > "
+                        var cpPriorBornDeductionMonthlyHiddenControl = "<input name='hdnAdditionalPriorBornDeductionsOfCp' type='hidden' value='" + additionalPriorBornDeductionMonthlyAmountsCp + "' > "
+                        entryDiv.innerHTML = `<span>$${additionalMaintenancePaymentsMonthlyAmountsCp} ${cpMaintenancePaymentsMonthlyHiddenControl}</span><span>$${additionalPriorBornDeductionMonthlyAmountsCp} ${cpPriorBornDeductionMonthlyHiddenControl}</span>`;
+                        entryDiv.onclick = function () {
+                            this.classList.toggle('selected');
+                        };
+                        box.appendChild(entryDiv);
+                        $("#ddlMaintenancePaymentsFrequencyOfCp").val(MONTHLY);
+                        $('#txtMaintenancePaymentsOfCp').val("");
+                        $("#ddlPriorBornDeductionsFrequencyOfCp").val(MONTHLY);
+                        $('#txtPriorBornChildDeductionOfCp').val("");
+                    }
+                } else if (type === 'cpChildCare') {
+                    cpChildCareSupport = $('#txtChildCareSupportOfCp').val();
+                    cpHelathInsurance = $('#txtHealthInsuranceSupportOfCp').val();
+                    var childCareSupportFrequencyOfCp = $("#ddlChildCareSupportFrequencyOfCp").val();
+                    var healthInsuranceSupportFrequencyOfCp = $("#ddlHealthInsuranceSupportFrequencyOfCp").val();
+                    if (cpChildCareSupport > 0 || cpHelathInsurance > 0) {
+                        box = document.getElementById('divCPChildCareBox');
+                        let entryDiv = document.createElement('div');
+                        entryDiv.classList.add('box-entry');
+                        entryDiv.setAttribute('tabindex', '0')
+                        var additionalChildCareMonthlyAmountsCp = fnGetMonthlyAmount(cpChildCareSupport, childCareSupportFrequencyOfCp);
+                        var additionalHealthInsuranceMonthlyAmountsCp = fnGetMonthlyAmount(cpHelathInsurance, healthInsuranceSupportFrequencyOfCp);
+
+                        var cpChildCareMonthlyHiddenControl = "<input name='hdnAdditionalChildCareSupportOfCp' type='hidden' value='" + additionalChildCareMonthlyAmountsCp + "' > "
+                        var cpHealthInsuranceMonthlyHiddenControl = "<input name='hdnAdditionalHealthInsuranceSupportOfCp' type='hidden' value='" + additionalHealthInsuranceMonthlyAmountsCp + "' > "
+                        entryDiv.innerHTML = `<span>$${additionalChildCareMonthlyAmountsCp} ${cpChildCareMonthlyHiddenControl}</span><span>$${additionalHealthInsuranceMonthlyAmountsCp} ${cpHealthInsuranceMonthlyHiddenControl}</span>`;
+                        entryDiv.onclick = function () {
+                            this.classList.toggle('selected');
+                        };
+                        box.appendChild(entryDiv);
+                        $("#ddlChildCareSupportFrequencyOfCp").val(MONTHLY);
+                        $('#txtChildCareSupportOfCp').val("");
+                        $("#ddlHealthInsuranceSupportFrequencyOfCp").val(MONTHLY);
+                        $('#txtHealthInsuranceSupportOfCp').val("");
+                    }
+                }
+                else if (type === 'ncpGrossIncome') {
+                    ncpGrossIncomeAmount = $('#txtGrossIncomeOfNcp').val();
+
+                    if (ncpGrossIncomeAmount > 0) {
+                        box = document.getElementById('divNCPGrossIncomeBox');
+                        var grossIncomeFrequencyNcp = $("#ddlGrossIncomeFrequencyOfNcp").val()
+                        let entryDiv = document.createElement('div');
+                        entryDiv.classList.add('box-entry');
+                        entryDiv.setAttribute('tabindex', '0')
+                        var additionalMonthlyIncomeAmountsNcp = fnGetMonthlyAmount(ncpGrossIncomeAmount, grossIncomeFrequencyNcp);
+                        var ncpGrossIncomeMonthlyHiddenControl = "<input name='hdnAdditionalGrossIncomeOfNcp' type='hidden' value='" + additionalMonthlyIncomeAmountsNcp + "' > "
+                        entryDiv.innerHTML = '<span>$' + additionalMonthlyIncomeAmountsNcp + ncpGrossIncomeMonthlyHiddenControl + '</span>'
+                        entryDiv.onclick = function () {
+                            this.classList.toggle('selected');
+                        };
+                        box.appendChild(entryDiv);
+                        $("#ddlGrossIncomeFrequencyOfNcp").val(MONTHLY);
+                        $('#txtGrossIncomeOfNcp').val("");
+
+                    }
+                }
+                else if (type === 'ncpMaintenance') {
+                    ncpMaintenancePayments = $('#txtMaintenancePaymentsOfNcp').val();
+                    ncpPriorBornDeduction = $('#txtPriorBornChildDeductionOfNcp').val();
+                    var maintenanceIncomeFrequencyNcp = $("#ddlMaintenancePaymentsFrequencyOfNcp").val()
+                    var priorBornDeductionsFrequencyOfNcp = $("#ddlPriorBornDeductionsFrequencyOfNcp").val()
+
+                    if (ncpMaintenancePayments > 0 || ncpPriorBornDeduction > 0) {
+                        box = document.getElementById('divNCPMaintenanceBox');
+                        let entryDiv = document.createElement('div');
+                        entryDiv.classList.add('box-entry');
+                        entryDiv.setAttribute('tabindex', '0')
+                        var additionalMaintenancePaymentsMonthlyAmountsNcp = fnGetMonthlyAmount(ncpMaintenancePayments, maintenanceIncomeFrequencyNcp);
+                        var additionalPriorBornDeductionMonthlyAmountsNcp = fnGetMonthlyAmount(ncpPriorBornDeduction, priorBornDeductionsFrequencyOfNcp);
+
+                        var ncpMaintenancePaymentsMonthlyHiddenControl = "<input name='hdnAdditionalMaintenancePaymentsOfNcp' type='hidden' value='" + additionalMaintenancePaymentsMonthlyAmountsNcp + "' > "
+                        var ncpPriorBornDeductionMonthlyHiddenControl = "<input name='hdnAdditionalPriorBornDeductionsOfNcp' type='hidden' value='" + additionalPriorBornDeductionMonthlyAmountsNcp + "' > "
+                        entryDiv.innerHTML = `<span>$${additionalMaintenancePaymentsMonthlyAmountsNcp} ${ncpMaintenancePaymentsMonthlyHiddenControl}</span><span>$${additionalPriorBornDeductionMonthlyAmountsNcp} ${ncpPriorBornDeductionMonthlyHiddenControl}</span>`;
+
+                        entryDiv.onclick = function () {
+                            this.classList.toggle('selected');
+                        };
+                        box.appendChild(entryDiv);
+                        $("#ddlMaintenancePaymentsFrequencyOfNcp").val(MONTHLY);
+                        $('#txtMaintenancePaymentsOfNcp').val("");
+                        $("#ddlPriorBornDeductionsFrequencyOfNcp").val(MONTHLY);
+                        $('#txtPriorBornChildDeductionOfNcp').val("");
+
+                    }
+                } else if (type === 'ncpChildCare') {
+                    ncpChildCareSupport = $('#txtChildCareSupportOfNcp').val();
+                    ncpHelathInsurance = $('#txtHealthInsuranceSupportOfNcp').val();
+                    var childCareSupportFrequencyOfNcp = $("#ddlChildCareSupportFrequencyOfNcp").val()
+                    var healthInsuranceSupportFrequencyOfNcp = $("#ddlHealthInsuranceSupportFrequencyOfNcp").val()
+
+                    if (ncpChildCareSupport > 0 || ncpHelathInsurance > 0) {
+                        box = document.getElementById('divNCPChildCareBox');
+                        let entryDiv = document.createElement('div');
+                        entryDiv.classList.add('box-entry');
+                        entryDiv.setAttribute('tabindex', '0')
+                        var ncpChildCareSupportMonthlyAmount = fnGetMonthlyAmount(ncpChildCareSupport, childCareSupportFrequencyOfNcp);
+                        var ncpHelathInsuranceMonthlyAmount = fnGetMonthlyAmount(ncpHelathInsurance, healthInsuranceSupportFrequencyOfNcp);
+
+                        var ncpChildCareMonthlyHiddenControl = "<input name='hdnAdditionalChildCareSupportOfNcp' type='hidden' value='" + ncpChildCareSupportMonthlyAmount + "' > "
+                        var ncpHealthInsuranceMonthlyHiddenControl = "<input name='hdnAdditionalHealthInsuranceSupportOfNcp' type='hidden' value='" + ncpHelathInsuranceMonthlyAmount + "' > "
+                        entryDiv.innerHTML = `<span>$${ncpChildCareSupportMonthlyAmount} ${ncpChildCareMonthlyHiddenControl}</span><span>$${ncpHelathInsuranceMonthlyAmount} ${ncpHealthInsuranceMonthlyHiddenControl}</span>`;
+
+                        entryDiv.onclick = function () {
+                            this.classList.toggle('selected');
+                        };
+                        box.appendChild(entryDiv);
+                        $("#ddlChildCareSupportFrequencyOfNcp").val(MONTHLY);
+                        $('#txtChildCareSupportOfNcp').val("");
+                        $("#ddlHealthInsuranceSupportFrequencyOfNcp").val(MONTHLY);
+                        $('#txtHealthInsuranceSupportOfNcp').val("");
+                    }
+                }
+            }
+            catch (err) {
+                var guid = fnLogAjaxError('fnAddEntry(' + type + ')', err, 'EstimateChildSupport.cshtml');
+                $('#lblErrorMessage').html(err + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+                $('#divErrorMessage').show();
+                $('#divSuccessMessage').hide();
+                $('html, body').animate({
+                    scrollTop: $("#main-navbar").offset().top - 50
+                }, 1000);
+            }
+        }
+
+        function fnRemoveEntry(type) {
+            try {
+                let box;
+                if (type === 'cpGrossIncome') {
+                    box = document.getElementById('divCPGrossIncomeBox');
+                } else if (type === 'cpMaintenance') {
+                    box = document.getElementById('divCPMaintenanceBox');
+                }
+                else if (type === 'cpChildCare') {
+                    box = document.getElementById('divCPChildCareBox');
+                } else if (type === 'ncpGrossIncome') {
+                    box = document.getElementById('divNCPGrossIncomeBox');
+                } else if (type === 'ncpMaintenance') {
+                    box = document.getElementById('divNCPMaintenanceBox');
+                } else if (type === 'ncpChildCare') {
+                    box = document.getElementById('divNCPChildCareBox');
+                }
+
+
+                let selectedEntries = box.getElementsByClassName('selected');
+                if (selectedEntries.length > 0) {
+                    for (let i = selectedEntries.length - 1; i >= 0; i--) {
+                        box.removeChild(selectedEntries[i]);
+                    }
+                } else if (box.children.length > 0) {
+                    box.removeChild(box.lastElementChild);
+                }
+            }
+            catch (err) {
+                var guid = fnLogAjaxError('fnRemoveEntry(' + element + ')', err, 'EstimateChildSupport.cshtml');
+                $('#lblErrorMessage').html(err + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+                $('#divErrorMessage').show();
+                $('#divSuccessMessage').hide();
+                $('html, body').animate({
+                    scrollTop: $("#main-navbar").offset().top - 50
+                }, 1000);
+            }
+        }
+
+        document.querySelectorAll('.currency-input').forEach(input => {
+            input.addEventListener('focus', function () {
+                if (this.value === '0.00') {
+                    this.value = '';
+                }
+            });
+
+            input.addEventListener('blur', function () {
+                if (this.value === '') {
+                    this.value = '0.00';
+                }
+            });
+
+            input.addEventListener('input', function () {
+                let value = this.value.replace(/[^0-9]/g, '');
+                if (value.length > 2) {
+                    this.value = (value.slice(0, -2) + '.' + value.slice(-2)).replace(/^0+(?!\.|$)/, '');
+                } else if (value.length === 2) {
+                    this.value = '0.' + value;
+                } else if (value.length === 1) {
+                    this.value = '0.0' + value;
+                } else {
+                    this.value = '0.00';
+                }
+            });
+        });
+
+        document.querySelectorAll('.currency-input').forEach(input => {
+            input.addEventListener('click', function (event) {
+                var { selectionStart, selectionEnd } = event.target;
+                var decimalIndex = this.value.indexOf('.');
+                if (selectionStart === selectionEnd && selectionStart > decimalIndex) {
+                    event.preventDefault();
+                    this.setSelectionRange(decimalIndex, decimalIndex);
+                }
+            });
+        });
+
+        function fnGetMonthlyAmount(income, frequency) {
+            try {
+                // Monthly
+                var monthlyIncome = income != "" ? income : 0;
+
+                if (frequency == "WKLY") {
+                    monthlyIncome = ((income) * 52) / 12;
+                }
+                //Semi-Monthly
+                else if (frequency == "S-MO") {
+                    monthlyIncome = ((income) * 24) / 12;
+                }
+                //Bi-Weekly
+                else if (frequency == "BIWK") {
+                    monthlyIncome = ((income) * 26) / 12;
+                }
+                //Daily
+                else if (frequency == "DAY") {
+                    monthlyIncome = ((income) * 365) / 12;
+                }
+                //Quarterly
+                else if (frequency == "QTRY") {
+                    monthlyIncome = ((income) * 4) / 12;
+                }
+                //Annual
+                else if (frequency == "YRLY") {
+                    monthlyIncome = ((income) * 1) / 12;
+                }
+
+                return parseFloat(monthlyIncome).toFixed(2);
+            }
+            catch (err) {
+                var guid = fnLogAjaxError('fnGetMonthlyAmount(' + income + ',' + frequency + ')', err, 'EstimateChildSupport.cshtml');
+                $('#lblErrorMessage').html(err + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+                $('#divErrorMessage').show();
+                $('#divSuccessMessage').hide();
+                $('html, body').animate({
+                    scrollTop: $("#main-navbar").offset().top - 50
+                }, 1000);
+            }
+
+        }
+        function fnPrintWorkSheet() {
+            try {
+                window.open('/ObCalc/PrintObligationSupportEstimateReport?userName=' + encodeURIComponent($("#txtUserName").val()));
+
+            }
+            catch (err) {
+                var guid = fnLogAjaxError('lnkPrintWorksheet.click()', err, 'EstimatorResults.cshtml');
+                $('#lblErrorMessage').html(err + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+                $('#divErrorMessage').show();
+                $('#divSuccessMessage').hide();
+                $('html, body').animate({
+                    scrollTop: $("#main-navbar").offset().top - 50
+                }, 1000);
+            }
+        }
+
+        function fnGoBackToEstimates() {
+            try {
+                $('#divMain').show();
+                $('#divResult').hide();
+            }
+            catch (err) {
+                var guid = fnLogAjaxError('btnBack.click()', err, 'EstimatorResults.cshtml');
+                $('#lblErrorMessage').html(err + "<br /><font style = 'font-size:12px'> Error Code : " + guid + "</font>");
+                $('#divErrorMessage').show();
+                $('#divSuccessMessage').hide();
+                $('html, body').animate({
+                    scrollTop: $("#main-navbar").offset().top - 50
+                }, 1000);
+            }
+        }
+    </script>
+
+
+
+</body></html>

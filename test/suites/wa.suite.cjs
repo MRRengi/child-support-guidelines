@@ -1,4 +1,4 @@
-// Ported from supportkept.com tests/wa.test.js at commit e056432 by scripts/port-suites.mjs.
+// Ported from supportkept.com tests/wa.test.js at commit 6307133 by scripts/port-suites.mjs.
 // Runs against this package (dist/index.cjs). Run all suites with: node --test
 // Washington calculator tests. Run: node tests/wa.test.js
 // Sources (saved in sources/washington/): RCW 26.19.020 (economic table) and RCW 26.19.065/.071/.080 as amended by Laws of

@@ -1,4 +1,4 @@
-// Ported from supportkept.com tests/az.test.js at commit e056432 by scripts/port-suites.mjs.
+// Ported from supportkept.com tests/az.test.js at commit 6307133 by scripts/port-suites.mjs.
 // Runs against this package (dist/index.cjs). Run all suites with: node --test
 // Tests for the Arizona calculator (site/assets/az.js). Run: node tests/az.test.js
 // Source: Arizona Child Support Guidelines, effective January 1, 2022, as revised September 21, 2022 (Arizona Supreme

@@ -1,0 +1,446 @@
+
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" >
+    <head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" /><title>
+	Child Support Obligation Calculator
+</title><link href="https://dss.sd.gov/inc/styles/styles.css" rel="stylesheet" type="text/css" />
+        
+       <script scr="https://cdn.sd.gov/lib/jquery/jequery.min.js"></script>
+ <link href="https://dss.sd.gov/inc/styles/screenapp.css" rel="stylesheet" type="text/css" /><link rel="stylesheet" href="https://dss.sd.gov/inc/styles/print.css" type="text/css" media="print" />
+
+
+<!--[if lt IE 9]>
+<script src="inc/scripts/html5shiv.js"></script>
+<![endif]-->
+
+
+<SCRIPT language="JAVASCRIPT">
+<!--
+    if (top.frames.length != 0)
+        top.location = self.document.location;
+    // -->
+</SCRIPT>
+
+<meta name="description" content="South Dakota Department of Social Services" /><meta name="keywords" content="south dakota department of social services, social services, sd dss, dss, snap, tanf, medicaid, adult services, behavioral health, economic assistance, licensing, child care, child protection, child safety" /><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta http-equiv="Pragma" content="no-cache" /><meta http-equiv="Cache-Control" content="no-cache,no-Store" /><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" /><link rel="icon" href="favicon.ico" type="image/x-icon" /><link rel="stylesheet" type="text/css" href="inc/styles/site.css" media="screen" /><link rel="stylesheet" type="text/css" href="inc/styles/site.css" media="print" />
+    <meta http-equiv="refresh" content="script‐src 'self';" />
+    <link href="Content‐Security‐Policy" rel="stylesheet" />
+    <style type="text/css">
+        .calculator { border: 5px solid black; margin: 0 auto; overflow: hidden; width: 700px; }
+        .calculator input[type=text] {
+        }
+        .calculator textarea { height: 45px; width: 240px; }
+        .section { border-top: 5px solid black; overflow: hidden; padding: 0.5em; }
+        .section.first { border-top: none; }
+        .section h2 { text-align: center; }
+        .section p { margin: 0; }
+        .section.center {text-align: center;}
+        .col1, .col2, .col3, col5 { float: left; padding-bottom: 0.25em; }
+        .col2, .col3, col6 { padding-left: 1em; width: 15%; }
+        .col5 { padding-left: 1em;  }
+        .col6 {padding-bottom: 0.25em; max-width:20%;
+            height: 20px;
+            width: 84px;
+        }
+        
+        .col1 { font-weight: bold; text-align: right; width: 54%; }
+        .col1 span { vertical-align: top; }
+        .col1.unbold { font-weight: normal; }
+        .col1.left-align { text-align: left; }
+
+
+    </style>
+</head>
+    <body>
+    <div id="sitecontent">
+    <div id="Secretary">Matt Althoff<br />
+Cabinet Secretary</div>
+<header>
+
+<br />
+<a href="http://dss.sd.gov/"><img id="logo" src="http://dss.sd.gov/img/dsslogo.png" alt="DSS Logo" /></a>
+
+
+<nav id="circlenav">
+<ul class="dropdown">
+<li class="ddfix lgreen"><a href="http://dss.sd.gov/behavioralhealth/"><img src="http://dss.sd.gov/img/nav/new/BehavioralHealth.png" alt="Behavioral Health" /><span class="hide">Behavioral Health</span></a>
+		
+</li>
+<li class="ddfix dgreen"><a href="http://dss.sd.gov/childcare/"><img src="http://dss.sd.gov/img/nav/new/ChildCare.png" alt="Child Care" /><span class="hide">Child Care</span></a>
+	
+</li> 
+<li class="ddfix orange"><a href="http://dss.sd.gov/childprotection/"><img src="http://dss.sd.gov/img/nav/new/ChildProtection.png" alt="Child Protection" /><span class="hide">Child Protection</span></a>
+		
+      </li>
+<li class="ddfix blue"><a href="http://dss.sd.gov/childsupport/"><img src="http://dss.sd.gov/img/nav/new/ChildSupport.png" alt="Child Support" /><span class="hide">Child Support</span></a>
+   
+</li>
+
+
+<li class="ddfix lgreen"><a href="http://dss.sd.gov/economicassistance/"><img src="http://dss.sd.gov/img/nav/new/EconomicAssistance.png" alt="Economic Assistance" /><span class="hide">Economic Assistance</span></a>
+   
+</li>
+<li class="ddfix orange"><a href="http://dss.sd.gov/medicaid/"><img src="http://dss.sd.gov/img/nav/new/Medicaid.png" alt="Medical" /><span class="hide">Medicaid</span></a>
+    
+</li>
+<li class="ddfix dgreen"><a href="http://dss.sd.gov/licensingboards/"><img src="http://dss.sd.gov/img/nav/new/LicensingBoards.png" alt="Licensing Board" /><span class="hide">Licensing Boards</span></a>
+       
+</li>
+
+
+</ul>
+</nav>
+
+
+</header>
+    <div id="secondarymaincontent">
+        <div id="content">   
+            
+
+    <script type="text/javascript">
+
+        function checkNcpGrossIncome()
+        {
+            var num = document.getElementById('ctl00_cphBody_txtNcpGrossIncome').value;
+            if (isNaN(num)) {
+                alert("The non-custodial parent's gross monthly income must be numeric.");
+                document.getElementById('ctl00_cphBody_txtNcpGrossIncome').focus();
+                return (false);
+            } 
+            } else {
+                document.getElementById('ctl00_cphBody_txtNcpGrossIncome').value = parseInt(num, 10);
+            }
+            return true;
+        }
+
+        function checkCpGrossIncome()
+        {
+            var num = document.getElementById('ctl00_cphBody_txtCpGrossIncome').value;
+            if (isNaN(num)) {
+                alert("The custodial parent's gross monthly income must be numeric.");
+                document.getElementById('ctl00_cphBody_txtCpGrossIncome').focus();
+                return (false);
+            } 
+            } else {
+                document.getElementById('ctl00_cphBody_txtCpGrossIncome').value = parseInt(num, 10);
+            }
+            return true;
+        }
+
+        function checkNcpRetirementDeduction() {
+            return checkIfNumeric("ctl00_cphBody_txtNcpRetirementDeduction", "The non-custodial parent's retirement deduction must be numeric.");
+        }
+
+        function checkCpRetirementDeduction() {
+            return checkIfNumeric("ctl00_cphBody_txtCpRetirementDeduction", "The custodial parent's retirement deduction must be numeric.");
+        }
+
+        function checkNcpOtherDeduction1() {
+            return checkIfNumeric("ctl00_cphBody_txtNcpOtherDeduction1", "The non-custodial parent's other deduction must be numeric.");
+        }
+
+        function checkCpOtherDeduction1() {
+            return checkIfNumeric("ctl00_cphBody_txtCpOtherDeduction1", "The custodial parent's other deduction must be numeric.");
+        }
+
+        function checkNcpOtherDeduction2() {
+            return checkIfNumeric("ctl00_cphBody_txtNcpOtherDeduction2", "The non-custodial parent's other deduction must be numeric.");
+        }
+
+        function checkCpOtherDeduction2() {
+            return checkIfNumeric("ctl00_cphBody_txtCpOtherDeduction2", "The custodial parent's other deduction must be numeric.");
+        }
+
+        function checkNcpMedicalInsurancePayment() {
+            return checkIfNumeric("ctl00_cphBody_txtNcpMedicalInsurancePayment", "The non-custodial parent's monthly medical insurance payment must be numeric.");
+        }
+
+        function checkCpMedicalInsurancePayment() {
+            return checkIfNumeric("ctl00_cphBody_txtCpMedicalInsurancePayment", "The custodial parent's monthly medical insurance payment must be numeric.");
+        }
+
+        function checkIfNumeric(clientId, alertMessage) {
+            var num = document.getElementById(clientId).value;
+            if (isNaN(num)) {
+                alert(alertMessage);
+                document.getElementById(clientId).focus();
+                return false;
+            }
+        }
+
+        function textboxMultilineMaxNumber(txt, maxLen) {
+            try { if (txt.value.length > (maxLen - 1)) return false; } catch (e) { }
+        } 
+
+    </script>
+
+    <form method="post" action="./Calculator.aspx" id="aspnetForm" autocomplete="off">
+<div class="aspNetHidden">
+<input type="hidden" name="__LASTFOCUS" id="__LASTFOCUS" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="JQpjQm5Vdr4uzzXdk5UInGDexS6R+4QyuMx6ojyp9XXveJfJCHtHq+op58pz4BF+cc2ozhzyKwPUP8E1zAUcLruu6sbXwTfAmQ8jhpx8HC4yvkz88YkczCzDShLDp4LUQn616KC01Axh2+bViLe8JxvYRYhf66ytIuwjE9eHfMw=" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['aspnetForm'];
+if (!theForm) {
+    theForm = document.aspnetForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/SS17PC02CAL/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZNaJ7AZEVmMYq8lmu8cl9Zk1MpP-Iex_iPJxHn62b86XYk3EkGrAF22aot0b48Bdyw2&amp;t=639190664600000000" type="text/javascript"></script>
+
+
+<script src="/SS17PC02CAL/WebResource.axd?d=JoBkLzP19aTuxbWOhHobYtd01b7SI46T1BcOHpDahg4YnmdMr8Qa6OMv7P6phJ-aFLquDWM-DpeuDEYGKpkvBQ2&amp;t=639190664600000000" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="F70491D3" />
+	<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+	<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="Y/egSnEi9Miu+VIrxFedsvPDQ+qEI0iF5IZNqv0pJUJfD/gBe+CVnX9+dB2ULTqA9655fYqaqgjN7QpuefZb8yRqWq8aXe9l0ZSrIbLcNZCMof7kcrre0tF5nSaaHC8e97ARRFKSo2WHmSpA+YderUD+dSzZB6C8I74sGq2CqlJ6gNcdA/W/6RX9M5EBwDiv/nMUJCoRUAH18nbH1WcVWON64Z/QbbEE/dzbUHttMTvgR9seJXmQ1V6DrjddufqQwV3yQ9iFuK7KnQbxbtRYK7sDVemKZBTy7XPNP+nm08RGxA4C2vFTbLpwAksqRD104j/00ka/RuT1lg8QlrgCW2tN6a0IloSNZ6/0cOreell0AC/3DFtUcxMohSicm8B+k5ziDgf3R+c4Zy0VJ7K81oKSNrPsO1E0glWCnkz/Lp/RR74SNUWq2DcnZqEI2MR4aoCrcRn46yZRyiitZyqNi8rkBxXiXb25INoJDW84udxFul6VndLcVwrrkQkpllQIZLygYRbVzyHJflJrdzSd2w==" />
+</div>                   
+
+        <div class="calculator">
+            
+            <div class="section first">
+                <h2>Child Support Obligation Calculator</h2>
+            </div>
+
+            <div class="section">
+                <p>
+                    This child support obligation calculator is based on the South Dakota Child 
+                    Support Guideline laws and is intended to provide the basic support obligation 
+                    for child support for combined monthly Net Income to $30,000. Deviations and 
+                    adjustments (for child care, visitation, or other factors) the court may allow 
+                    are not included in the calculation of the basic support obligation. All 
+                    amounts listed must be monthly.
+                </p>
+                <p>
+                    <br />
+                     
+                    It is presumed a parent is capable of earning at least minimum wage except as provided in SDCL <a href="https://sdlegislature.gov/statutes/Codified_laws/DisplayStatute.aspx?Statute=25-7-6.26&Type=Statute" tabindex="-1" target="_blank" rel="noreferrer">25-7-6.26</a>. If disabled, use actual amount of benefits. 
+                </p>
+                <span id="ctl00_cphBody_lblError" style="display:inline-block;color:Red;font-weight:bold;width:100%;"></span>
+            </div>
+
+            <div class="section">
+                <div>
+                    Select the number of children for this obligation calculation.
+                    <select name="ctl00$cphBody$ddlChildCount" id="ctl00_cphBody_ddlChildCount" tabindex="-1">
+	<option selected="selected" value="1">01</option>
+	<option value="2">02</option>
+	<option value="3">03</option>
+	<option value="4">04</option>
+	<option value="5">05</option>
+	<option value="6">06</option>
+
+</select>
+                    <b>children</b>.
+                </div>
+
+                <br />
+
+                <div class="col1 left-align unbold">
+                    <b>Gross Monthly Income:</b><br />
+                     * Required Field.<b> </b>
+                </div>
+                <div class="col2">Parent 1<br/>Non-Custodial<br />$<input name="ctl00$cphBody$txtNcpGrossIncome" type="text" value="1301" maxlength="5" id="ctl00_cphBody_txtNcpGrossIncome" tabindex="1" size="7" onfocus="this.select();" />*</div>
+                <div class="col3">Parent 2<br />Custodial <br />$<input name="ctl00$cphBody$txtCpGrossIncome" type="text" value="1000" maxlength="5" id="ctl00_cphBody_txtCpGrossIncome" tabindex="2" size="7" />*</div>
+                  <br />
+                </div>
+               
+            
+             
+                
+               
+           
+
+            <div class="section">
+
+                <p>
+                    <b>Deductions to Gross Income:</b> The FIT, Social Security and Medicare 
+                    deductions will automatically formulate when you click on calculate.
+                </p>
+
+                <br />
+
+                <div style="overflow: hidden;">
+                
+                    <div class="col1">FIT (Federal Income Tax Withheld)</div>
+                    <div class="col2"><b>$</b> 0</div>
+                    <div class="col3"><b>$</b> 0</div>
+                
+                    <div class="col1">Social Security</div>
+                    <div class="col2"><b>$</b> 81</div>
+                    <div class="col3"><b>$</b> 62</div>
+                
+                    <div class="col1">Medicare</div>
+                    <div class="col2"><b>$</b> 19</div>
+                    <div class="col3"><b>$</b> 15</div>
+            
+                </div>
+
+                <br />
+
+                <div style="overflow: hidden;">
+                    <div class="col1">Retirement</div>
+                    <div class="col2"><b>$</b> <input name="ctl00$cphBody$txtNcpRetirementDeduction" type="text" value="0" maxlength="4" id="ctl00_cphBody_txtNcpRetirementDeduction" tabindex="3" onblur="checkNcpRetirementDeduction()" size="8" /></div>
+                    <div class="col3"><b>$</b> <input name="ctl00$cphBody$txtCpRetirementDeduction" type="text" value="0" maxlength="4" id="ctl00_cphBody_txtCpRetirementDeduction" tabindex="4" onblur="checkCpRetirementDeduction()" size="8" /></div>
+                </div>
+
+                <br />
+
+                <div style="overflow: hidden;">
+                    <div class="col1 unbold">
+                        Other Allowable Deductions See
+                        <a href="https://sdlegislature.gov/statutes/Codified_laws/DisplayStatute.aspx?Statute=25-7-6.7&Type=Statute" tabindex="-1" target="_blank" rel="noreferrer">SDCL25-7-6.7</a>
+                    </div>
+                </div>
+
+                <br />
+
+                <div style="overflow: hidden; width: 100%;">
+                    <div class="col1 unbold">
+                        <span>Comments:</span>
+                        <textarea name="ctl00$cphBody$txtComment1" rows="2" cols="20" id="ctl00_cphBody_txtComment1" tabindex="5" onkeypress="return textboxMultilineMaxNumber(this,64)">
+</textarea>
+                    </div>
+                    <div class="col2"><b>$</b> <input name="ctl00$cphBody$txtNcpOtherDeduction1" type="text" value="0" maxlength="4" id="ctl00_cphBody_txtNcpOtherDeduction1" tabindex="6" size="8" onblur="checkNcpOtherDeduction1()" /></div>
+                    <div class="col3"><b>$</b> <input name="ctl00$cphBody$txtCpOtherDeduction1" type="text" value="0" maxlength="4" id="ctl00_cphBody_txtCpOtherDeduction1" tabindex="7" size="8" onblur="checkCpOtherDeduction1()" /></div>
+                </div>
+
+                <br />
+
+                <div style="overflow: hidden; width: 100%;">
+                    <div class="col1 unbold">
+                        <span>Comments:</span>
+                        <textarea name="ctl00$cphBody$txtComment2" rows="2" cols="20" id="ctl00_cphBody_txtComment2" tabindex="8" onkeypress="return textboxMultilineMaxNumber(this,64)">
+</textarea>
+                    </div>
+                    <div class="col2"><b>$</b> <input name="ctl00$cphBody$txtNcpOtherDeduction2" type="text" value="0" maxlength="4" id="ctl00_cphBody_txtNcpOtherDeduction2" tabindex="9" size="8" onblur="checkNcpOtherDeduction2()" /></div>
+                    <div class="col3"><b>$</b> <input name="ctl00$cphBody$txtCpOtherDeduction2" type="text" value="0" maxlength="4" id="ctl00_cphBody_txtCpOtherDeduction2" tabindex="10" size="8" onblur="checkCpOtherDeduction2()" /></div>
+                </div>
+
+                <br />
+
+                <div class="col1">Monthly Net Income</div>
+                <div class="col2"><b>$</b> 1201</div>
+                <div class="col3"><b>$</b> 923</div>
+
+                <div class="col1">Combined Monthly Net Income</div>
+                <div class="col2"><b>$</b> 2124</div>
+                <div class="col3"></div>
+
+                <div class="col1">% Combined Income</div>
+                <div class="col2">&nbsp;&nbsp; 57<b>%</b></div>
+                <div class="col3">&nbsp;&nbsp; 43<b>%</b></div>
+
+                <div class="col1">Total Support Obligation</div>
+                <div class="col2"><b>$</b> 536</div>
+                <div class="col3"></div>
+
+                <div class="col1">Individual Parent Support Obligation</div>
+                <div class="col2"><b>$</b> 306</div>
+                <div class="col3"><b>$</b> 230</div>
+
+                <div class="col1">Non-Custodial Parent Net Income Only</div>
+                <div class="col2"><b>$</b> 320</div>
+                <div class="col3"></div>
+
+                <div class="col1">Monthly Child Support Obligation</div>
+                <div class="col2"><b>$ 306</b></div>
+                <div class="col3"></div>
+
+            </div>
+
+            <div class="section">
+
+                <div style="overflow: hidden;">
+                    <div class="col1">Monthly Medical Insurance Payment</div>
+                    <div class="col2"><b>$</b> <input name="ctl00$cphBody$txtNcpMedicalInsurancePayment" type="text" value="0" maxlength="4" id="ctl00_cphBody_txtNcpMedicalInsurancePayment" tabindex="11" size="8" onblur="checkNcpMedicalInsurancePayment()" /></div>
+                    <div class="col3"><b>$</b> <input name="ctl00$cphBody$txtCpMedicalInsurancePayment" type="text" value="0" maxlength="4" id="ctl00_cphBody_txtCpMedicalInsurancePayment" tabindex="12" size="8" onblur="checkCpMedicalInsurancePayment()" /></div>
+                </div>
+
+                <br />
+
+                <div class="col1">Amount Adjusted for Medical</div>
+                <div class="col2"><b>$</b> 0</div>
+                <div class="col3"><b>$</b> 0</div>
+
+                <div class="col1">Adjusted Monthly Child Support Obligation</div>
+                <div class="col2"><b>$ 306</b></div>
+                <div class="col3"></div>
+
+            </div>
+
+            <div class="section">
+
+                <p>
+                    Medical insurance is considered reasonable in cost if the cost 
+                    attributable to the child is equal to or less than 8% of the net 
+                    income, after proportionate medical support credit is applied, 
+                    of the parent ordered to maintain insurance, and the amount is 
+                    specified in the order.<br />
+                    (SDCL 25-7-6.16)
+                </p>
+
+                <div class="col1 unbold">Parent 1 8% Limit</div>
+                <div class="col2"><b>$ 96</b></div>
+                <div class="col3"></div>
+
+                <div class="col1 unbold">Parent 2 8% Limit</div>
+                <div class="col2"><b>$ 74</b></div>
+                <div class="col3"></div>
+            </div>
+
+            <div class="section">
+                <p>
+                    The calculator provides only an estimate and is not a guarantee 
+                    of the amount of child support that may be ordered by the court.
+                    Other factors may affect the amount of child support awarded.
+                </p>
+            </div>
+
+            <div class="section center noprint">
+                <input type="submit" name="ctl00$cphBody$btnCalculate" value="Calculate" onclick="return checkNcpGrossIncome() &amp;&amp; checkCpGrossIncome();" id="ctl00_cphBody_btnCalculate" tabindex="-1" />
+                <input type="submit" name="ctl00$cphBody$btnClear" value="Clear" id="ctl00_cphBody_btnClear" tabindex="-1" />
+            </div>
+
+        </div>
+                          
+    
+
+<script type="text/javascript">
+//<![CDATA[
+WebForm_AutoFocus('ctl00_cphBody_txtNcpGrossIncome');//]]>
+</script>
+</form>
+
+   
+        </div>
+        <footer>
+<div id="copyrightsecondary">
+    &copy; 2018. South Dakota Department<br class="hide" /> of Social Services. <br class="hide" />
+    All Rights Reserved.
+    </div>
+    <a href="http://dss.sd.gov/">Home</a> | <a href="http://sd.gov/">State Home Page</a> | <a href="http://sd.gov/disclaim.aspx">Disclaimer</a> | <a href="http://dss.sd.gov/keyresources/discrimination.aspx">Nondiscrimination</a> | <a href="http://sd.gov/accpolicy.aspx">Accessibility</a> | <a href="http://sd.gov/privacy.aspx">Privacy Policy</a> | <a href="http://intranet.dss.sd.gov/">Intranet</a> | <a href="http://dss.sd.gov/contactus/default.aspx">Contact Us</a> <br />
+    700 Governors Drive | Pierre, SD 57501<br />
+    605.773.3165
+</footer>
+
+</div> <!-- End secondarymaincontent -->
+</div> <!-- End sitecontent -->
+</div> <!-- End JQuery Page Element -->
+    </body>
+</html>

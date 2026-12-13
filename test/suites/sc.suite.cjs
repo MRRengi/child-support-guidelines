@@ -1,4 +1,4 @@
-// Ported from supportkept.com tests/sc.test.js at commit e056432 by scripts/port-suites.mjs.
+// Ported from supportkept.com tests/sc.test.js at commit 6307133 by scripts/port-suites.mjs.
 // Runs against this package (dist/index.cjs). Run all suites with: node --test
 // South Carolina calculator tests. Run: node tests/sc.test.js
 // Sources (sources/south-carolina/): S.C. Code Ann. Regs. 114-4710 to 114-4750 (Code of Regulations Ch. 114 and State Register

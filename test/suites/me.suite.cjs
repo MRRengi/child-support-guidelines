@@ -1,4 +1,4 @@
-// Ported from supportkept.com tests/me.test.js at commit e056432 by scripts/port-suites.mjs.
+// Ported from supportkept.com tests/me.test.js at commit 6307133 by scripts/port-suites.mjs.
 // Runs against this package (dist/index.cjs). Run all suites with: node --test
 // Maine calculator tests. Run: node tests/me.test.js
 // Sources (sources/maine/, see its README): 19-A M.R.S. chapter 63, sections 2001-2012 (Revisor's PDF, current through
